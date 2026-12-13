@@ -120,10 +120,20 @@ function TagRow({
           onBlur={save}
         />
       </form>
-      <button className="icon-btn" aria-label={t.moveTagUp(tag.label)} disabled={first} onClick={() => moveTag(tag.id, -1)}>
+      <button
+        className="icon-btn"
+        aria-label={t.moveTagUp(tag.label)}
+        disabled={first}
+        onClick={() => moveTag(tag.id, -1)}
+      >
         ▲
       </button>
-      <button className="icon-btn" aria-label={t.moveTagDown(tag.label)} disabled={last} onClick={() => moveTag(tag.id, 1)}>
+      <button
+        className="icon-btn"
+        aria-label={t.moveTagDown(tag.label)}
+        disabled={last}
+        onClick={() => moveTag(tag.id, 1)}
+      >
         ▼
       </button>
       <button className="icon-btn danger" aria-label={t.deleteTag(tag.label)} onClick={onDelete}>
@@ -207,11 +217,23 @@ function LanguageSection() {
   )
 }
 
-export function LanguageChips({ value, onChange }: { value: string; onChange: (lang: (typeof LANG_CODES)[number]) => void }) {
+export function LanguageChips({
+  value,
+  onChange,
+}: {
+  value: string
+  onChange: (lang: (typeof LANG_CODES)[number]) => void
+}) {
   return (
     <div className="chips">
       {LANG_CODES.map((code) => (
-        <button key={code} className="chip" lang={code} aria-pressed={value === code} onClick={() => onChange(code)}>
+        <button
+          key={code}
+          className="chip"
+          lang={code}
+          aria-pressed={value === code}
+          onClick={() => onChange(code)}
+        >
           {LANGS[code].langName}
         </button>
       ))}

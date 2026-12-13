@@ -5,11 +5,7 @@
  * v2: swap these for QueryCollections backed by the server; everything else
  * (queries, actions, hooks, UI) keeps talking to the same collection objects.
  */
-import {
-  createCollection,
-  createIndexedDB,
-  indexedDBCollectionOptions,
-} from '@tanstack/react-db'
+import { createCollection, createIndexedDB, indexedDBCollectionOptions } from '@tanstack/react-db'
 import type { Item, ItemTag, LocationCheck, Snapshot, Tag, TagSet } from './types'
 
 const STORES = ['tagSets', 'tags', 'items', 'itemTags', 'locationChecks'] as const

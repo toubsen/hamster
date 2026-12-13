@@ -1,7 +1,15 @@
 import { useT } from '../i18n'
 import { useMemo, useState } from 'react'
 import { AmountEditor } from './AmountEditor'
-import { type RenameError, setAmount, deleteItem, moveItemInTag, renameItem, setItemTag, setNeeded } from '../data/actions'
+import {
+  type RenameError,
+  setAmount,
+  deleteItem,
+  moveItemInTag,
+  renameItem,
+  setItemTag,
+  setNeeded,
+} from '../data/actions'
 import { useHomeGroups, useItemTagMap, useItems, useTagSets } from '../data/hooks'
 import { Sheet } from './Sheet'
 import { TagPicker } from './TagPicker'
@@ -56,10 +64,18 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
           onBlur={saveName}
         />
       </form>
-      {error && <p className="error">{error.kind === 'empty' ? t.errEmptyName : t.errNameExists(error.name)}</p>}
+      {error && (
+        <p className="error">
+          {error.kind === 'empty' ? t.errEmptyName : t.errNameExists(error.name)}
+        </p>
+      )}
 
       <label className="switch-row">
-        <input type="checkbox" checked={item.needed} onChange={(e) => setNeeded(item.id, e.target.checked)} />
+        <input
+          type="checkbox"
+          checked={item.needed}
+          onChange={(e) => setNeeded(item.id, e.target.checked)}
+        />
         <span>{t.onShoppingList}</span>
       </label>
 
@@ -79,9 +95,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
 
       {placement && locationLink && (
         <div className="move">
-          <span>
-            {t.position(placement.index + 1, placement.count, placement.label)}
-          </span>
+          <span>{t.position(placement.index + 1, placement.count, placement.label)}</span>
           <button
             className="icon-btn"
             aria-label={t.moveUp}

@@ -36,7 +36,8 @@ export function parseBackup(text: string): Snapshot {
     throw new Error('Not a JSON file')
   }
   if (!isObj(data) || data.format !== BACKUP_FORMAT) throw new Error('Not a Hamster backup')
-  if (data.version !== BACKUP_VERSION) throw new Error(`Unsupported backup version ${String(data.version)}`)
+  if (data.version !== BACKUP_VERSION)
+    throw new Error(`Unsupported backup version ${String(data.version)}`)
 
   const list = (key: keyof Snapshot, ok: (r: Record<string, unknown>) => boolean) => {
     const arr = data[key]

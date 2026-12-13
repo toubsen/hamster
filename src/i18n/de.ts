@@ -61,7 +61,16 @@ export const de: Messages = {
 
   amount: 'Menge',
   pieces: 'Stk.',
-  units: { g: 'g', kg: 'kg', ml: 'ml', l: 'l', pack: 'Pck.', bottle: 'Fl.', jar: 'Glas', can: 'Dose' },
+  units: {
+    g: 'g',
+    kg: 'kg',
+    ml: 'ml',
+    l: 'l',
+    pack: 'Pck.',
+    bottle: 'Fl.',
+    jar: 'Glas',
+    can: 'Dose',
+  },
   less: 'Weniger',
   more: 'Mehr',
   clearAmount: 'Keine Menge',
@@ -85,7 +94,8 @@ export const de: Messages = {
   languageNote: 'Ändert nur die App-Texte; Artikel und Tags behalten ihre Namen.',
 
   welcomeTitle: 'Willkommen bei Hamster',
-  welcomeText: 'Wähle eine Sprache. Hamster startet mit einer Beispielliste in dieser Sprache – umbenennen, löschen oder eigene Liste importieren geht jederzeit.',
+  welcomeText:
+    'Wähle eine Sprache. Hamster startet mit einer Beispielliste in dieser Sprache – umbenennen, löschen oder eigene Liste importieren geht jederzeit.',
   startExample: 'Mit Beispielliste starten',
   startEmpty: 'Mit leerer Liste starten',
 }

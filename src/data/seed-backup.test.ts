@@ -13,13 +13,16 @@ import { findTagSet, groupByTag } from './queries'
 describe('seed', () => {
   const s = buildSeed(defaultSeed, '2026-01-01T00:00:00.000Z')
 
-  it.each(Object.entries(seeds))('%s seed is valid: department + location, unique names', (_lang, seed) => {
-    const built = buildSeed(seed)
-    expect(built.tagSets.map((t) => t.key)).toEqual(['department', 'location'])
-    expect(built.tags.length).toBeGreaterThan(0)
-    expect(built.items.length).toBeGreaterThan(0)
-    expect(new Set(built.items.map((i) => i.name.toLowerCase())).size).toBe(built.items.length)
-  })
+  it.each(Object.entries(seeds))(
+    '%s seed is valid: department + location, unique names',
+    (_lang, seed) => {
+      const built = buildSeed(seed)
+      expect(built.tagSets.map((t) => t.key)).toEqual(['department', 'location'])
+      expect(built.tags.length).toBeGreaterThan(0)
+      expect(built.items.length).toBeGreaterThan(0)
+      expect(new Set(built.items.map((i) => i.name.toLowerCase())).size).toBe(built.items.length)
+    },
+  )
 
   it('keeps seed order as position inside a tag', () => {
     const loc = findTagSet(s.tagSets, 'location')!
@@ -31,7 +34,10 @@ describe('seed', () => {
 
   it('rejects unknown tag labels', () => {
     expect(() =>
-      buildSeed({ tagSets: [{ key: 'department', label: 'D', singleValued: true, tags: [] }], items: [{ name: 'x', department: 'Nope' }] }),
+      buildSeed({
+        tagSets: [{ key: 'department', label: 'D', singleValued: true, tags: [] }],
+        items: [{ name: 'x', department: 'Nope' }],
+      }),
     ).toThrow(/unknown department/)
   })
 })
@@ -47,7 +53,9 @@ describe('backup', () => {
   it('rejects garbage with a readable message', () => {
     expect(() => parseBackup('nope')).toThrow('Not a JSON file')
     expect(() => parseBackup('{}')).toThrow('Not a Hamster backup')
-    expect(() => parseBackup('{"format":"hamster-backup","version":1}')).toThrow(/missing "tagSets"/)
+    expect(() => parseBackup('{"format":"hamster-backup","version":1}')).toThrow(
+      /missing "tagSets"/,
+    )
   })
 
   it('drops dangling links', () => {

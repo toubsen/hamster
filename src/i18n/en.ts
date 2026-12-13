@@ -58,7 +58,8 @@ export const en = {
   name: 'Name',
   none: 'None',
   onShoppingList: 'On the shopping list',
-  position: (index: number, count: number, label: string) => `Position ${index} of ${count} in ${label}`,
+  position: (index: number, count: number, label: string) =>
+    `Position ${index} of ${count} in ${label}`,
   moveUp: 'Move up',
   moveDown: 'Move down',
   delete: 'Delete',
@@ -69,10 +70,16 @@ export const en = {
   // amounts
   amount: 'Amount',
   pieces: 'pcs',
-  units: { g: 'g', kg: 'kg', ml: 'ml', l: 'l', pack: 'pack', bottle: 'bottle', jar: 'jar', can: 'can' } as Record<
-    UnitKey,
-    string
-  >,
+  units: {
+    g: 'g',
+    kg: 'kg',
+    ml: 'ml',
+    l: 'l',
+    pack: 'pack',
+    bottle: 'bottle',
+    jar: 'jar',
+    can: 'can',
+  } as Record<UnitKey, string>,
   less: 'Less',
   more: 'More',
   clearAmount: 'No amount',
@@ -98,7 +105,8 @@ export const en = {
 
   // welcome (first run)
   welcomeTitle: 'Welcome to Hamster',
-  welcomeText: 'Pick a language. Hamster starts with an example list in that language – rename, delete or import your own any time.',
+  welcomeText:
+    'Pick a language. Hamster starts with an example list in that language – rename, delete or import your own any time.',
   startExample: 'Start with example list',
   startEmpty: 'Start with an empty list',
 }

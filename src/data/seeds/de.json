@@ -29,11 +29,7 @@
       "ui": {
         "groupsView": "home"
       },
-      "tags": [
-        "Kühlschrank",
-        "Tiefkühler",
-        "Vorratsschrank"
-      ]
+      "tags": ["Kühlschrank", "Tiefkühler", "Vorratsschrank"]
     }
   ],
   "items": [

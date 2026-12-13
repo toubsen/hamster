@@ -4,7 +4,13 @@ import { initData, seedDatabase } from './init'
 import { buildSeed, type SeedFile } from './seed'
 import fixture from './test-seed.json'
 import * as A from './actions'
-import { itemTagsCollection, itemsCollection, locationChecksCollection, tagSetsCollection, tagsCollection } from './collections'
+import {
+  itemTagsCollection,
+  itemsCollection,
+  locationChecksCollection,
+  tagSetsCollection,
+  tagsCollection,
+} from './collections'
 import { findByName } from './queries'
 
 const byName = (n: string) => findByName(itemsCollection.values(), n)!
@@ -12,7 +18,7 @@ const setId = (key: string) => [...tagSetsCollection.values()].find((s) => s.key
 const tagId = (label: string) => [...tagsCollection.values()].find((t) => t.label === label)!.id
 
 beforeAll(async () => {
-  expect((await initData()).isEmpty).toBe(true)
+  if (!(await initData()).isEmpty) throw new Error('expected a fresh, empty database')
   // a small fixture, independent of the shipped example lists
   A.insertSnapshot(buildSeed(fixture as SeedFile))
 })
@@ -85,7 +91,9 @@ describe('actions', () => {
     expect([...itemTagsCollection.values()].filter((l) => l.itemId === cheese.id)).toHaveLength(0)
     undo()
     expect(byName('Cheese')).toBeTruthy()
-    expect([...itemTagsCollection.values()].filter((l) => l.itemId === cheese.id)).toHaveLength(before)
+    expect([...itemTagsCollection.values()].filter((l) => l.itemId === cheese.id)).toHaveLength(
+      before,
+    )
   })
 
   it('completeCheck marks missing items and records the check', () => {
@@ -110,7 +118,8 @@ describe('actions', () => {
     expect(ordered().at(-1)).toBe('Frozen')
     A.moveTag(t.id, -1)
     expect(ordered().at(-2)).toBe('Frozen')
-    const dairyLinks = () => [...itemTagsCollection.values()].filter((l) => l.tagId === tagId('Dairy')).length
+    const dairyLinks = () =>
+      [...itemTagsCollection.values()].filter((l) => l.tagId === tagId('Dairy')).length
     const n = dairyLinks()
     const dairy = tagId('Dairy')
     const undo = A.deleteTag(dairy)
@@ -122,7 +131,13 @@ describe('actions', () => {
 
   it('import replaces everything and undo brings it back', async () => {
     const before = A.snapshot()
-    const undo = await A.importSnapshot({ tagSets: [], tags: [], items: [], itemTags: [], locationChecks: [] })
+    const undo = await A.importSnapshot({
+      tagSets: [],
+      tags: [],
+      items: [],
+      itemTags: [],
+      locationChecks: [],
+    })
     expect(itemsCollection.size).toBe(0)
     undo()
     await new Promise((r) => setTimeout(r, 50))

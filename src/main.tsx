@@ -6,7 +6,9 @@ import { I18nProvider, LANGS, initialLang } from './i18n'
 import './styles.css'
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch((e: unknown) => console.warn('SW registration failed', e))
+  navigator.serviceWorker
+    .register('./sw.js')
+    .catch((e: unknown) => console.warn('SW registration failed', e))
 }
 // Ask the browser not to evict our IndexedDB data under storage pressure.
 void navigator.storage?.persist?.()

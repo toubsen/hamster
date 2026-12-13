@@ -26,7 +26,11 @@ export function HomeView({
           <header className="group-head">
             <div className="group-title">
               <h2>{g.tag?.label ?? t.noLocation}</h2>
-              {g.tag && <span className="group-sub">{t.lastChecked(daysSince(checks.get(g.tag.id)?.lastChecked))}</span>}
+              {g.tag && (
+                <span className="group-sub">
+                  {t.lastChecked(daysSince(checks.get(g.tag.id)?.lastChecked))}
+                </span>
+              )}
             </div>
             {g.tag && g.entries.length > 0 && (
               <button className="btn btn-small" onClick={() => onCheck(g.tag!.id)}>

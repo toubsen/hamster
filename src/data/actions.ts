@@ -30,19 +30,22 @@ function track<T extends { when(state: 'settled'): Promise<unknown> }>(tx: T): T
 
 /** Resolves when every write issued so far has been persisted. */
 export async function settled(): Promise<void> {
-  while (pending.size) await Promise.all([...pending])
+  while (pending.size) await Promise.all(pending)
 }
 
 const now = () => new Date().toISOString()
 const uuid = () => crypto.randomUUID()
 
-const itemTagsOf = (itemId: string) => [...itemTagsCollection.values()].filter((l) => l.itemId === itemId)
+const itemTagsOf = (itemId: string) =>
+  [...itemTagsCollection.values()].filter((l) => l.itemId === itemId)
 
 function patchItem(id: string, patch: Partial<Omit<Item, 'id'>>) {
   if (!itemsCollection.has(id)) return
-  track(itemsCollection.update(id, (d) => {
-    Object.assign(d, patch, { updatedAt: now() })
-  }))
+  track(
+    itemsCollection.update(id, (d) => {
+      Object.assign(d, patch, { updatedAt: now() })
+    }),
+  )
 }
 
 /** Current data as plain rows (for export and import-undo). */
@@ -94,7 +97,10 @@ export function markBought(id: string): Undo {
  * Quick add: an existing name (case-insensitive) is marked needed,
  * otherwise a new needed item is created.
  */
-export function addOrNeed(rawName: string, amount?: Amount): { item: Item; created: boolean } | undefined {
+export function addOrNeed(
+  rawName: string,
+  amount?: Amount,
+): { item: Item; created: boolean } | undefined {
   const name = cleanName(rawName)
   if (!name) return undefined
   const existing = findByName(itemsCollection.values(), name)
@@ -130,14 +136,16 @@ export function setItemTag(itemId: string, tagSetId: string, tagId: string | nul
   if (tagId && current.length === 1 && current[0]!.tagId === tagId) return
   if (current.length) track(itemTagsCollection.delete(current.map((l) => l.id)))
   if (!tagId) return
-  track(itemTagsCollection.insert({
-    id: uuid(),
-    itemId,
-    tagId,
-    tagSetId,
-    position: nextPosition(itemTagsCollection.values(), tagId),
-    updatedAt: now(),
-  }))
+  track(
+    itemTagsCollection.insert({
+      id: uuid(),
+      itemId,
+      tagId,
+      tagSetId,
+      position: nextPosition(itemTagsCollection.values(), tagId),
+      updatedAt: now(),
+    }),
+  )
 }
 
 /** Move an item up (-1) or down (+1) inside one of its tags. */
@@ -150,10 +158,12 @@ export function moveItemInTag(itemId: string, tagId: string, dir: -1 | 1) {
   if (!link) return
   const t = now()
   for (const { id, position } of moveInList(links, link.id, dir)) {
-    track(itemTagsCollection.update(id, (d) => {
-      d.position = position
-      d.updatedAt = t
-    }))
+    track(
+      itemTagsCollection.update(id, (d) => {
+        d.position = position
+        d.updatedAt = t
+      }),
+    )
   }
 }
 
@@ -187,20 +197,24 @@ export function completeCheck(locationTagId: string, missingItemIds: Iterable<st
   const prev = prevCheck ? plain(prevCheck) : undefined
   const t = now()
   if (prev) {
-    track(locationChecksCollection.update(locationTagId, (d) => {
-      d.lastChecked = t
-      d.updatedAt = t
-    }))
+    track(
+      locationChecksCollection.update(locationTagId, (d) => {
+        d.lastChecked = t
+        d.updatedAt = t
+      }),
+    )
   } else {
     track(locationChecksCollection.insert({ tagId: locationTagId, lastChecked: t, updatedAt: t }))
   }
   return () => {
     for (const [id, needed] of prevNeeded) patchItem(id, { needed })
     if (prev) {
-      track(locationChecksCollection.update(locationTagId, (d) => {
-        d.lastChecked = prev.lastChecked
-        d.updatedAt = now()
-      }))
+      track(
+        locationChecksCollection.update(locationTagId, (d) => {
+          d.lastChecked = prev.lastChecked
+          d.updatedAt = now()
+        }),
+      )
     } else if (locationChecksCollection.has(locationTagId)) {
       track(locationChecksCollection.delete(locationTagId))
     }
@@ -222,10 +236,12 @@ export function addTag(tagSetId: string, rawLabel: string): Tag | undefined {
 export function renameTag(id: string, rawLabel: string) {
   const label = cleanName(rawLabel)
   if (!label || !tagsCollection.has(id)) return
-  track(tagsCollection.update(id, (d) => {
-    d.label = label
-    d.updatedAt = now()
-  }))
+  track(
+    tagsCollection.update(id, (d) => {
+      d.label = label
+      d.updatedAt = now()
+    }),
+  )
 }
 
 export function moveTag(id: string, dir: -1 | 1) {
@@ -239,10 +255,12 @@ export function moveTag(id: string, dir: -1 | 1) {
   )
   const t = now()
   for (const c of changes) {
-    track(tagsCollection.update(c.id, (d) => {
-      d.sortOrder = c.position
-      d.updatedAt = t
-    }))
+    track(
+      tagsCollection.update(c.id, (d) => {
+        d.sortOrder = c.position
+        d.updatedAt = t
+      }),
+    )
   }
 }
 
@@ -261,7 +279,8 @@ export function deleteTag(id: string): Undo {
     if (!tagsCollection.has(saved.id)) track(tagsCollection.insert(saved))
     const missing = links.filter((l) => !itemTagsCollection.has(l.id))
     if (missing.length) track(itemTagsCollection.insert(missing))
-    if (savedCheck && !locationChecksCollection.has(id)) track(locationChecksCollection.insert(savedCheck))
+    if (savedCheck && !locationChecksCollection.has(id))
+      track(locationChecksCollection.insert(savedCheck))
   }
 }
 

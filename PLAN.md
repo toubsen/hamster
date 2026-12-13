@@ -1,11 +1,13 @@
 # Kickoff: Shopping list app (v1, local-only, single HTML file)
 
 ## Goal
+
 A minimal, mobile-first shopping list PWA replacing my Google Keep checklist.
 One master list of all items I ever buy. At home I mark what I need; in the
 store I walk through it in department order and tick things off.
 
 ## Constraints
+
 - TypeScript only. Vite + React. No backend in v1.
 - Primary target: Firefox on Android. Must work offline.
 - Build output: ONE self-contained `index.html` (use `vite-plugin-singlefile`).
@@ -15,6 +17,7 @@ store I walk through it in department order and tick things off.
   IndexedDB collection API before using it, since the API is evolving.
 
 ## Data model (TanStack DB collections, persisted to IndexedDB)
+
 All ids are client-generated UUIDs (`crypto.randomUUID()`). Every row has
 `updatedAt` (ISO string) to prepare for server sync in v2.
 
@@ -33,6 +36,7 @@ components unaware of storage, because in v2 these become QueryCollections
 backed by a Cloudflare Workers + D1 server. UI code should not change then.
 
 ## Screens (bottom tab bar: Home · Shop)
+
 1. **Home**: all items grouped by location (tag order, then position).
    Tap an item to toggle `needed`. Needed items are clearly highlighted.
    Each location header has a "Check" button.
@@ -52,6 +56,7 @@ backed by a Cloudflare Workers + D1 server. UI code should not change then.
    set using up/down buttons. JSON export (download) and import (replace all).
 
 ## UX rules
+
 - Touch targets ≥ 48px, generous row height, no drag-and-drop in lists
   (accidental moves were my main pain with Keep).
 - Undo instead of confirm dialogs, everywhere.
@@ -60,14 +65,17 @@ backed by a Cloudflare Workers + D1 server. UI code should not change then.
 - Add a web app manifest so it can be added to the home screen.
 
 ## Seed data
+
 Create `src/data/seed.json` with a small example (about 15 items, 5 departments,
 4 locations). I will replace it with my real list later. Load the seed only
 when the database is empty.
 
 ## Out of scope for v1
+
 Server/sync, auth, photo recognition, tag hierarchies, multiple lists.
 
 ## Milestones (one commit or PR each)
+
 1. Project scaffold, single-file build, GitHub Pages deploy workflow, README.
 2. Data layer: collections, seed loading, export/import + Vitest unit tests
    for the grouping/sorting queries.

@@ -12,7 +12,12 @@
   --tap: 52px;
   --radius: 12px;
   --tabbar-h: 60px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   font-size: 17px;
   line-height: 1.35;
   color: var(--text);
@@ -386,16 +391,24 @@ h2 {
 }
 
 /* ---------- sheet */
-.sheet-backdrop {
+.sheet-layer {
   position: fixed;
   inset: 0;
   z-index: 30;
-  background: rgb(0 0 0 / 0.4);
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgb(0 0 0 / 0.4);
+  cursor: default;
+}
 .sheet {
+  position: relative;
   width: 100%;
   max-width: 640px;
   max-height: 90dvh;

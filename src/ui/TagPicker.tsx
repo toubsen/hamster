@@ -29,7 +29,12 @@ export function TagPicker({
             {tag.label}
           </button>
         ))}
-        <button type="button" className="chip chip-none" aria-pressed={value === null} onClick={() => onChange(null)}>
+        <button
+          type="button"
+          className="chip chip-none"
+          aria-pressed={value === null}
+          onClick={() => onChange(null)}
+        >
           {t.none}
         </button>
       </div>

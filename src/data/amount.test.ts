@@ -25,7 +25,10 @@ describe('parseQuickAdd', () => {
   })
 
   it('keeps unknown words after a number in the name', () => {
-    expect(parseQuickAdd('3 Musketiere Riegel')).toEqual({ name: 'Musketiere Riegel', amount: { qty: 3 } })
+    expect(parseQuickAdd('3 Musketiere Riegel')).toEqual({
+      name: 'Musketiere Riegel',
+      amount: { qty: 3 },
+    })
   })
 })
 

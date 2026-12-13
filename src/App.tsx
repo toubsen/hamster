@@ -55,10 +55,16 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
               )}
             </main>
             <nav className="tabbar">
-              <button aria-current={tab === 'home' ? 'page' : undefined} onClick={() => setTab('home')}>
+              <button
+                aria-current={tab === 'home' ? 'page' : undefined}
+                onClick={() => setTab('home')}
+              >
                 <span aria-hidden="true">🏠</span> {t.tabHome}
               </button>
-              <button aria-current={tab === 'shop' ? 'page' : undefined} onClick={() => setTab('shop')}>
+              <button
+                aria-current={tab === 'shop' ? 'page' : undefined}
+                onClick={() => setTab('shop')}
+              >
                 <span aria-hidden="true">🛒</span> {t.tabShop}
                 {neededCount > 0 && <span className="tab-count">{neededCount}</span>}
               </button>
@@ -66,7 +72,9 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
           </>
         )}
         {newItemId && <NewItemSheet itemId={newItemId} onClose={() => setNewItemId(null)} />}
-        {editItemId && <EditItemSheet key={editItemId} itemId={editItemId} onClose={() => setEditItemId(null)} />}
+        {editItemId && (
+          <EditItemSheet key={editItemId} itemId={editItemId} onClose={() => setEditItemId(null)} />
+        )}
       </div>
     </ToastProvider>
   )

@@ -13,7 +13,12 @@ import {
 import type { Item, ItemTag, Tag } from './types'
 
 const T = '2026-01-01T00:00:00.000Z'
-const item = (id: string, name: string, needed = false): Item => ({ id, name, needed, updatedAt: T })
+const item = (id: string, name: string, needed = false): Item => ({
+  id,
+  name,
+  needed,
+  updatedAt: T,
+})
 const tag = (id: string, label: string, sortOrder: number, tagSetId = 'dept'): Tag => ({
   id,
   tagSetId,
@@ -125,7 +130,12 @@ describe('names', () => {
   })
 
   it('autocomplete ranks word-prefix matches before inner matches', () => {
-    const items = [item('1', 'Buttermilk'), item('2', 'Milk'), item('3', 'Oat milk'), item('4', 'Bread')]
+    const items = [
+      item('1', 'Buttermilk'),
+      item('2', 'Milk'),
+      item('3', 'Oat milk'),
+      item('4', 'Bread'),
+    ]
     expect(matchItems(items, 'mil').map((i) => i.name)).toEqual(['Milk', 'Oat milk', 'Buttermilk'])
     expect(matchItems(items, '')).toEqual([])
     expect(matchItems(items, 'mil', 1)).toHaveLength(1)

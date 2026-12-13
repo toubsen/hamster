@@ -35,7 +35,11 @@ export function ItemRow({
         {trailing}
       </button>
       {onMore && (
-        <button className="row-more icon-btn" aria-label={t.editItemLabel(item.name)} onClick={onMore}>
+        <button
+          className="row-more icon-btn"
+          aria-label={t.editItemLabel(item.name)}
+          onClick={onMore}
+        >
           ⋯
         </button>
       )}

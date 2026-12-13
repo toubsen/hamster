@@ -70,16 +70,25 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
           onBlur={() => setTimeout(() => setFocused(false), 150)}
         />
         {text && (
-          <button type="button" className="icon-btn" aria-label={t.clear} onClick={() => setText('')}>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={t.clear}
+            onClick={() => setText('')}
+          >
             ✕
           </button>
         )}
       </form>
       {open && (
-        <ul className="suggestions" role="listbox">
+        <ul className="suggestions">
           {suggestions.map((s) => (
             <li key={s.id}>
-              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => submit(s.name)}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => submit(s.name)}
+              >
                 <span>
                   {s.name}
                   {amountLabel && <span className="amount">{amountLabel}</span>}

@@ -16,8 +16,23 @@ npm run dev        # dev server (add --host to open it from your phone on the LA
 npm run typecheck
 npm test
 npm run build      # -> dist/index.html
-npm run check      # all three
+npm run lint       # oxlint (type-aware, warnings fail)
+npm run format     # prettier --write (format:check in CI)
+npm run test:e2e   # Playwright against the production build (run `npm run build` first)
+npm run check      # lint + format check + typecheck + unit tests + build
 ```
+
+Linting uses [oxlint](https://oxc.rs) with type-aware rules, because
+typescript-eslint does not support TypeScript 7 yet. E2E tests run in
+Chromium and Firefox on a 360px touch viewport; locally
+`npx playwright test --project=chromium` is enough.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push and on PRs from forks:
+lint, format check, typecheck, unit tests and build, then the E2E suite in
+Chromium and Firefox against the built `dist/`. On `main` the same `dist/` is
+deployed to GitHub Pages once everything is green.
 
 ## Structure
 
@@ -57,8 +72,8 @@ existing install use Manage → Import instead.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages on
-every push to `main`.
+The CI workflow publishes `dist/` to GitHub Pages on every green push to
+`main`.
 
 One-time setup: in the repo on GitHub go to **Settings → Pages → Build and
 deployment → Source** and choose **GitHub Actions**.

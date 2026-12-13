@@ -1,5 +1,13 @@
 import { useT } from '../i18n'
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 
 interface ToastState {
   id: number
@@ -25,16 +33,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (!toast) return
-    const t = setTimeout(() => setToast((cur) => (cur?.id === toast.id ? null : cur)), DURATION)
-    return () => clearTimeout(t)
+    if (!toast) return undefined
+    const timer = setTimeout(() => setToast((cur) => (cur?.id === toast.id ? null : cur)), DURATION)
+    return () => clearTimeout(timer)
   }, [toast])
 
   return (
     <ToastContext.Provider value={show}>
       {children}
       {toast && (
-        <div className="toast" role="status" key={toast.id}>
+        <div className="toast" aria-live="polite" key={toast.id}>
           <span className="toast-msg">{toast.message}</span>
           {toast.undo && (
             <button

@@ -3,7 +3,15 @@
  * a `Messages` object and a seed file, then registering both below / in seed.ts.
  * The UI language is a per-device preference (localStorage), not synced data.
  */
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
 import { de } from './de'
 import { en, type Messages } from './en'
 import type { UnitKey } from '../data/types'
@@ -48,10 +56,11 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
     } catch {
       // ignore
     }
-    document.documentElement.lang = l
   }, [])
   const value = useMemo(() => ({ lang, t: LANGS[lang], setLang }), [lang, setLang])
-  document.documentElement.lang = lang
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 
@@ -72,5 +81,8 @@ export function formatAmount(
 
 export function useFormatAmount() {
   const { lang, t } = useContext(I18nContext)
-  return useCallback((a: { qty?: number; unit?: UnitKey } | undefined) => formatAmount(lang, t, a), [lang, t])
+  return useCallback(
+    (a: { qty?: number; unit?: UnitKey } | undefined) => formatAmount(lang, t, a),
+    [lang, t],
+  )
 }

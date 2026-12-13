@@ -29,11 +29,7 @@
       "ui": {
         "groupsView": "home"
       },
-      "tags": [
-        "Fridge",
-        "Freezer",
-        "Cupboard"
-      ]
+      "tags": ["Fridge", "Freezer", "Cupboard"]
     }
   ],
   "items": [
