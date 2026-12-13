@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { useTags } from '../data/hooks'
 import type { TagSet } from '../data/types'
 
@@ -12,23 +13,24 @@ export function TagPicker({
   onChange: (tagId: string | null) => void
 }) {
   const tags = useTags(tagSet.id)
+  const t = useT()
   return (
     <fieldset className="picker">
       <legend>{tagSet.label}</legend>
       <div className="chips">
-        {tags.map((t) => (
+        {tags.map((tag) => (
           <button
-            key={t.id}
+            key={tag.id}
             type="button"
             className="chip"
-            aria-pressed={value === t.id}
-            onClick={() => onChange(value === t.id ? null : t.id)}
+            aria-pressed={value === tag.id}
+            onClick={() => onChange(value === tag.id ? null : tag.id)}
           >
-            {t.label}
+            {tag.label}
           </button>
         ))}
         <button type="button" className="chip chip-none" aria-pressed={value === null} onClick={() => onChange(null)}>
-          None
+          {t.none}
         </button>
       </div>
     </fieldset>

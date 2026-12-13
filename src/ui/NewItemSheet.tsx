@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { setItemTag } from '../data/actions'
 import { useItemTagMap, useItems, useTagSets } from '../data/hooks'
 import { Sheet } from './Sheet'
@@ -8,10 +9,11 @@ export function NewItemSheet({ itemId, onClose }: { itemId: string; onClose: () 
   const item = useItems().find((i) => i.id === itemId)
   const tagSets = useTagSets().filter((s) => s.key === 'department' || s.key === 'location')
   const current = useItemTagMap(itemId)
+  const t = useT()
   if (!item) return null
 
   return (
-    <Sheet title={`Where does “${item.name}” go?`} onClose={onClose}>
+    <Sheet title={t.whereDoesItGo(item.name)} onClose={onClose}>
       {tagSets.map((ts) => (
         <TagPicker
           key={ts.id}
@@ -22,7 +24,7 @@ export function NewItemSheet({ itemId, onClose }: { itemId: string; onClose: () 
       ))}
       <div className="sheet-actions">
         <button className="btn btn-primary" onClick={onClose}>
-          Done
+          {t.done}
         </button>
       </div>
     </Sheet>

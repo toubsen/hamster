@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { initData } from './data/init'
+import { I18nProvider, LANGS, initialLang } from './i18n'
 import './styles.css'
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -13,14 +14,16 @@ void navigator.storage?.persist?.()
 const root = createRoot(document.getElementById('root')!)
 
 initData().then(
-  () =>
+  ({ isEmpty }) =>
     root.render(
       <StrictMode>
-        <App />
+        <I18nProvider>
+          <App isEmpty={isEmpty} />
+        </I18nProvider>
       </StrictMode>,
     ),
   (err: unknown) => {
     console.error(err)
-    root.render(<p style={{ padding: 24 }}>Could not open the local database: {String(err)}</p>)
+    root.render(<p style={{ padding: 24 }}>{LANGS[initialLang()].dbError(String(err))}</p>)
   },
 )

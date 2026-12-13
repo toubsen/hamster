@@ -8,10 +8,15 @@ import { NewItemSheet } from './ui/NewItemSheet'
 import { QuickAdd } from './ui/QuickAdd'
 import { ShopView } from './ui/ShopView'
 import { ToastProvider } from './ui/Toast'
+import { WelcomeView } from './ui/WelcomeView'
+import { seedDatabase } from './data/init'
+import { useI18n } from './i18n'
 
 type Tab = 'home' | 'shop'
 
-export function App() {
+export function App({ isEmpty }: { isEmpty: boolean }) {
+  const { t, lang } = useI18n()
+  const [welcome, setWelcome] = useState(isEmpty)
   const [tab, setTab] = useState<Tab>('home')
   const [newItemId, setNewItemId] = useState<string | null>(null)
   const [editItemId, setEditItemId] = useState<string | null>(null)
@@ -22,15 +27,22 @@ export function App() {
   return (
     <ToastProvider>
       <div className="app">
-        {checkTagId ? (
+        {welcome ? (
+          <WelcomeView
+            onStart={(withExample) => {
+              seedDatabase(lang, withExample)
+              setWelcome(false)
+            }}
+          />
+        ) : checkTagId ? (
           <CheckView tagId={checkTagId} onDone={() => setCheckTagId(null)} />
         ) : manage ? (
           <ManageView onClose={() => setManage(false)} />
         ) : (
           <>
             <header className="topbar">
-              <h1>{tab === 'home' ? 'At home' : 'Shopping'}</h1>
-              <button className="icon-btn" aria-label="Manage" onClick={() => setManage(true)}>
+              <h1>{tab === 'home' ? t.titleHome : t.titleShop}</h1>
+              <button className="icon-btn" aria-label={t.manage} onClick={() => setManage(true)}>
                 ⚙
               </button>
             </header>
@@ -44,10 +56,10 @@ export function App() {
             </main>
             <nav className="tabbar">
               <button aria-current={tab === 'home' ? 'page' : undefined} onClick={() => setTab('home')}>
-                <span aria-hidden="true">🏠</span> Home
+                <span aria-hidden="true">🏠</span> {t.tabHome}
               </button>
               <button aria-current={tab === 'shop' ? 'page' : undefined} onClick={() => setTab('shop')}>
-                <span aria-hidden="true">🛒</span> Shop
+                <span aria-hidden="true">🛒</span> {t.tabShop}
                 {neededCount > 0 && <span className="tab-count">{neededCount}</span>}
               </button>
             </nav>

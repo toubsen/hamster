@@ -1,6 +1,7 @@
+import { useT } from '../i18n'
 import { toggleNeeded } from '../data/actions'
 import { useHomeGroups, useLocationChecks } from '../data/hooks'
-import { lastCheckedLabel } from '../data/queries'
+import { daysSince } from '../data/queries'
 import { ItemRow } from './ItemRow'
 
 export function HomeView({
@@ -12,23 +13,24 @@ export function HomeView({
 }) {
   const groups = useHomeGroups()
   const checks = useLocationChecks()
+  const t = useT()
   const neededCount = new Set(
     groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
   ).size
 
   return (
     <div className="view">
-      <p className="summary">{neededCount ? `${neededCount} on the list` : 'Nothing on the list'}</p>
+      <p className="summary">{t.neededSummary(neededCount)}</p>
       {groups.map((g) => (
         <section key={g.tag?.id ?? 'none'} className="group">
           <header className="group-head">
             <div className="group-title">
-              <h2>{g.tag?.label ?? 'No location'}</h2>
-              {g.tag && <span className="group-sub">{lastCheckedLabel(checks.get(g.tag.id)?.lastChecked)}</span>}
+              <h2>{g.tag?.label ?? t.noLocation}</h2>
+              {g.tag && <span className="group-sub">{t.lastChecked(daysSince(checks.get(g.tag.id)?.lastChecked))}</span>}
             </div>
             {g.tag && g.entries.length > 0 && (
               <button className="btn btn-small" onClick={() => onCheck(g.tag!.id)}>
-                Check
+                {t.check}
               </button>
             )}
           </header>
@@ -45,7 +47,7 @@ export function HomeView({
               ))}
             </ul>
           ) : (
-            <p className="empty-group">No items here yet</p>
+            <p className="empty-group">{t.emptyGroup}</p>
           )}
         </section>
       ))}

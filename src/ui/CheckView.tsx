@@ -1,7 +1,8 @@
+import { useT } from '../i18n'
 import { useState } from 'react'
 import { completeCheck } from '../data/actions'
 import { useHomeGroups, useLocationChecks } from '../data/hooks'
-import { lastCheckedLabel } from '../data/queries'
+import { daysSince } from '../data/queries'
 import { useToast } from './Toast'
 
 /**
@@ -12,6 +13,7 @@ export function CheckView({ tagId, onDone }: { tagId: string; onDone: () => void
   const group = useHomeGroups().find((g) => g.tag?.id === tagId)
   const check = useLocationChecks().get(tagId)
   const toast = useToast()
+  const t = useT()
   const [missing, setMissing] = useState<Set<string>>(
     () => new Set(group?.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
   )
@@ -30,22 +32,22 @@ export function CheckView({ tagId, onDone }: { tagId: string; onDone: () => void
   const finish = () => {
     const added = group.entries.filter((e) => missing.has(e.item.id) && !e.item.needed).length
     const undo = completeCheck(tagId, missing)
-    toast(`${label} checked${added ? ` · ${added} added` : ''}`, undo)
+    toast(t.checked(label, added), undo)
     onDone()
   }
 
   return (
     <div className="check">
       <header className="topbar">
-        <button className="icon-btn" aria-label="Cancel" onClick={onDone}>
+        <button className="icon-btn" aria-label={t.cancel} onClick={onDone}>
           ←
         </button>
         <div className="check-title">
           <h1>{label}</h1>
-          <span className="group-sub">{lastCheckedLabel(check?.lastChecked)}</span>
+          <span className="group-sub">{t.lastChecked(daysSince(check?.lastChecked))}</span>
         </div>
       </header>
-      <p className="hint">Tap everything that is missing or running low.</p>
+      <p className="hint">{t.checkHint}</p>
       {group.entries.length ? (
         <ul className="check-list">
           {group.entries.map(({ item }) => {
@@ -57,21 +59,21 @@ export function CheckView({ tagId, onDone }: { tagId: string; onDone: () => void
                     {on ? '✓' : ''}
                   </span>
                   <span className="row-name">{item.name}</span>
-                  {on && <span className="check-state">missing</span>}
+                  {on && <span className="check-state">{t.missing}</span>}
                 </button>
               </li>
             )
           })}
         </ul>
       ) : (
-        <p className="empty-view">No items in {label}</p>
+        <p className="empty-view">{t.noItemsIn(label)}</p>
       )}
       <div className="check-footer">
         <button className="btn" onClick={onDone}>
-          Cancel
+          {t.cancel}
         </button>
         <button className="btn btn-primary" onClick={finish}>
-          Done{missing.size ? ` (${missing.size} missing)` : ''}
+          {t.checkDone(missing.size)}
         </button>
       </div>
     </div>

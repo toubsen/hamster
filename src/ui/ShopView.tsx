@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { markBought } from '../data/actions'
 import { useShopGroups } from '../data/hooks'
 import { ItemRow } from './ItemRow'
@@ -6,11 +7,12 @@ import { useToast } from './Toast'
 export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
   const groups = useShopGroups()
   const toast = useToast()
+  const t = useT()
 
   if (!groups.length) {
     return (
       <div className="view">
-        <p className="empty-view">Nothing to buy 🎉</p>
+        <p className="empty-view">{t.nothingToBuy}</p>
       </div>
     )
   }
@@ -20,7 +22,7 @@ export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
       {groups.map((g) => (
         <section key={g.tag?.id ?? 'none'} className="group">
           <header className="group-head">
-            <h2>{g.tag?.label ?? 'Other'}</h2>
+            <h2>{g.tag?.label ?? t.otherDepartment}</h2>
             <span className="count">{g.entries.length}</span>
           </header>
           <ul className="rows">
@@ -31,7 +33,7 @@ export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
                 highlight={false}
                 onTap={() => {
                   const undo = markBought(item.id)
-                  toast(`Bought ${item.name}`, undo)
+                  toast(t.bought(item.name), undo)
                 }}
                 onMore={() => onEdit(item.id)}
               />

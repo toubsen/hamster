@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { useEffect, type ReactNode } from 'react'
 
 /** Bottom sheet with a backdrop. Tapping the backdrop or Escape closes it. */
@@ -10,6 +11,7 @@ export function Sheet({
   onClose: () => void
   children: ReactNode
 }) {
+  const t = useT()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -27,7 +29,7 @@ export function Sheet({
       >
         <div className="sheet-head">
           <h2>{title}</h2>
-          <button className="icon-btn" aria-label="Close" onClick={onClose}>
+          <button className="icon-btn" aria-label={t.close} onClick={onClose}>
             ✕
           </button>
         </div>

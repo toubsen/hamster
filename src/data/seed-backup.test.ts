@@ -1,23 +1,32 @@
 import { describe, expect, it } from 'vitest'
-import { buildSeed, defaultSeed } from './seed'
+import { buildSeed, seeds } from './seed'
+
+const defaultSeed = seeds.en!
+
+it('DE and EN example lists line up item by item', () => {
+  expect(seeds.de!.items.length).toBe(seeds.en!.items.length)
+  expect(seeds.de!.tagSets[0]!.tags.length).toBe(seeds.en!.tagSets[0]!.tags.length)
+})
 import { parseBackup, toBackup } from './backup'
 import { findTagSet, groupByTag } from './queries'
 
 describe('seed', () => {
   const s = buildSeed(defaultSeed, '2026-01-01T00:00:00.000Z')
 
-  it('builds the default seed with department + location tag sets', () => {
-    expect(s.tagSets.map((t) => t.key)).toEqual(['department', 'location'])
-    expect(s.tags.filter((t) => t.tagSetId === s.tagSets[0]!.id)).toHaveLength(5)
-    expect(s.tags.filter((t) => t.tagSetId === s.tagSets[1]!.id)).toHaveLength(4)
-    expect(s.items.length).toBeGreaterThanOrEqual(15)
-    expect(new Set(s.items.map((i) => i.name.toLowerCase())).size).toBe(s.items.length)
+  it.each(Object.entries(seeds))('%s seed is valid: department + location, unique names', (_lang, seed) => {
+    const built = buildSeed(seed)
+    expect(built.tagSets.map((t) => t.key)).toEqual(['department', 'location'])
+    expect(built.tags.length).toBeGreaterThan(0)
+    expect(built.items.length).toBeGreaterThan(0)
+    expect(new Set(built.items.map((i) => i.name.toLowerCase())).size).toBe(built.items.length)
   })
 
   it('keeps seed order as position inside a tag', () => {
     const loc = findTagSet(s.tagSets, 'location')!
     const fridge = groupByTag({ ...s, tagSetId: loc.id }).find((g) => g.tag?.label === 'Fridge')!
-    expect(fridge.entries.map((e) => e.item.name)).toEqual(['Tomatoes', 'Milk', 'Butter', 'Yoghurt', 'Cheese'])
+    expect(fridge.entries.map((e) => e.item.name)).toEqual(
+      seeds.en!.items.filter((i) => i.location === 'Fridge').map((i) => i.name),
+    )
   })
 
   it('rejects unknown tag labels', () => {

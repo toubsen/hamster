@@ -101,12 +101,14 @@ export function addOrNeed(rawName: string): { item: Item; created: boolean } | u
   return { item, created: true }
 }
 
-/** Returns an error message, or undefined on success. */
-export function renameItem(id: string, rawName: string): string | undefined {
+export type RenameError = { kind: 'empty' } | { kind: 'exists'; name: string }
+
+/** Returns an error (for the UI to phrase), or undefined on success. */
+export function renameItem(id: string, rawName: string): RenameError | undefined {
   const name = cleanName(rawName)
-  if (!name) return 'Name cannot be empty'
+  if (!name) return { kind: 'empty' }
   const clash = findByName(itemsCollection.values(), name)
-  if (clash && clash.id !== id) return `"${clash.name}" already exists`
+  if (clash && clash.id !== id) return { kind: 'exists', name: clash.name }
   patchItem(id, { name })
   return undefined
 }

@@ -26,8 +26,9 @@ src/data/collections.ts  the ONLY storage-aware module (TanStack DB + IndexedDB)
 src/data/actions.ts      all writes (optimistic; destructive ones return undo)
 src/data/hooks.ts        read-side React hooks used by components
 src/data/queries.ts      pure grouping/sorting logic (unit tested)
-src/data/seed.json       first-run example data (loaded only into an empty DB)
+src/data/seeds/*.json    first-run example lists per language (empty DB only)
 src/data/backup.ts       JSON export/import format + validation
+src/i18n/                UI strings (en.ts is the reference, de.ts must match)
 src/ui/                  screens and components, plain CSS in src/styles.css
 public/                  manifest, icons, service worker (offline)
 ```
@@ -35,9 +36,19 @@ public/                  manifest, icons, service worker (offline)
 In v2 the collections become server-backed QueryCollections; only
 `collections.ts` should need to change.
 
-## Seed data
+## Seed data & languages
 
-Edit `src/data/seed.json`. Each item may name a tag per tag set by its key,
+On first start (empty database) Hamster asks for a language and offers the
+example list for it, or an empty list with just the departments/locations.
+Example lists live in `src/data/seeds/<lang>.json` (DE is based on the real
+Keep list, EN is a translation). The UI language can be changed later under
+Manage; that only changes the app's texts, not item or tag names.
+
+To add a language: copy `src/i18n/de.ts` (TypeScript enforces every key),
+register it in `src/i18n/index.tsx`, add `src/data/seeds/<lang>.json` and
+register it in `src/data/seed.ts`.
+
+Seed format: Each item may name a tag per tag set by its key,
 e.g. `{ "name": "Milk", "department": "Dairy", "location": "Fridge" }`.
 Tag order in the file is the initial sort order (departments = walking
 route). The seed is only used when the local database is empty; on an

@@ -1,6 +1,8 @@
 /** Integration tests against real collections on fake-indexeddb. */
 import { beforeAll, describe, expect, it } from 'vitest'
-import { initData } from './init'
+import { initData, seedDatabase } from './init'
+import { buildSeed, type SeedFile } from './seed'
+import fixture from './test-seed.json'
 import * as A from './actions'
 import { itemTagsCollection, itemsCollection, locationChecksCollection, tagSetsCollection, tagsCollection } from './collections'
 import { findByName } from './queries'
@@ -10,14 +12,17 @@ const setId = (key: string) => [...tagSetsCollection.values()].find((s) => s.key
 const tagId = (label: string) => [...tagsCollection.values()].find((t) => t.label === label)!.id
 
 beforeAll(async () => {
-  await initData()
+  expect((await initData()).isEmpty).toBe(true)
+  // a small fixture, independent of the shipped example lists
+  A.insertSnapshot(buildSeed(fixture as SeedFile))
 })
 
 describe('actions', () => {
   it('seeds an empty database once', async () => {
     const n = itemsCollection.size
     expect(n).toBeGreaterThan(0)
-    await initData()
+    expect((await initData()).isEmpty).toBe(false)
+    seedDatabase('de')
     expect(itemsCollection.size).toBe(n)
   })
 
@@ -41,7 +46,8 @@ describe('actions', () => {
   })
 
   it('rename refuses duplicates', () => {
-    expect(A.renameItem(byName('Butter').id, 'MILK')).toMatch(/already exists/)
+    expect(A.renameItem(byName('Butter').id, 'MILK')).toEqual({ kind: 'exists', name: 'Milk' })
+    expect(A.renameItem(byName('Butter').id, '  ')).toEqual({ kind: 'empty' })
     expect(A.renameItem(byName('Butter').id, 'Salted butter')).toBeUndefined()
     expect(byName('Salted butter')).toBeTruthy()
   })

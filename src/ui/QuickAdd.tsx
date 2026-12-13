@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { useMemo, useRef, useState } from 'react'
 import { addOrNeed } from '../data/actions'
 import { useItems } from '../data/hooks'
@@ -11,6 +12,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
   const inputRef = useRef<HTMLInputElement>(null)
   const items = useItems()
   const toast = useToast()
+  const t = useT()
 
   const suggestions = useMemo(() => matchItems(items, text), [items, text])
   const exact = findByName(items, text)
@@ -24,7 +26,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
       inputRef.current?.blur()
       onCreated(result.item.id)
     } else {
-      toast(`${result.item.name} added to the list`)
+      toast(t.addedToList(result.item.name))
       inputRef.current?.focus()
     }
   }
@@ -47,8 +49,8 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
           enterKeyHint="done"
           autoComplete="off"
           autoCapitalize="sentences"
-          placeholder="Add item…"
-          aria-label="Add item"
+          placeholder={t.addPlaceholder}
+          aria-label={t.addLabel}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onFocus={() => setFocused(true)}
@@ -56,7 +58,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
           onBlur={() => setTimeout(() => setFocused(false), 150)}
         />
         {text && (
-          <button type="button" className="icon-btn" aria-label="Clear" onClick={() => setText('')}>
+          <button type="button" className="icon-btn" aria-label={t.clear} onClick={() => setText('')}>
             ✕
           </button>
         )}
@@ -67,7 +69,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
             <li key={s.id}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => submit(s.name)}>
                 <span>{s.name}</span>
-                {s.needed && <span className="badge">on list</span>}
+                {s.needed && <span className="badge">{t.onList}</span>}
               </button>
             </li>
           ))}
@@ -79,7 +81,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => submit(text)}
               >
-                + Add “{trimmed}”
+                {t.addNew(trimmed)}
               </button>
             </li>
           )}

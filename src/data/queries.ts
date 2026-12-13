@@ -155,19 +155,14 @@ export function moveInList(
 }
 
 /** Whole days between an ISO timestamp and `now` (calendar days, local time). */
-export function daysSince(iso: string, now: Date = new Date()): number {
+export function daysSince(iso: string, now?: Date): number
+export function daysSince(iso: string | undefined, now?: Date): number | undefined
+export function daysSince(iso: string | undefined, now: Date = new Date()): number | undefined {
+  if (!iso) return undefined
   const then = new Date(iso)
   const a = Date.UTC(then.getFullYear(), then.getMonth(), then.getDate())
   const b = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())
   return Math.max(0, Math.round((b - a) / 86_400_000))
-}
-
-export function lastCheckedLabel(iso: string | undefined, now: Date = new Date()): string {
-  if (!iso) return 'never checked'
-  const d = daysSince(iso, now)
-  if (d === 0) return 'checked today'
-  if (d === 1) return 'checked yesterday'
-  return `checked ${d} days ago`
 }
 
 /** Remove TanStack DB virtual props ($key, $origin, …) before export/storage. */

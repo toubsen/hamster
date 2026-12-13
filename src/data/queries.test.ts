@@ -4,7 +4,6 @@ import {
   daysSince,
   findByName,
   groupByTag,
-  lastCheckedLabel,
   matchItems,
   moveInList,
   nextPosition,
@@ -160,10 +159,7 @@ describe('dates', () => {
     const now = new Date(2026, 5, 10, 8, 0)
     expect(daysSince(new Date(2026, 5, 9, 23, 0).toISOString(), now)).toBe(1)
     expect(daysSince(new Date(2026, 5, 10, 1, 0).toISOString(), now)).toBe(0)
-    expect(lastCheckedLabel(undefined, now)).toBe('never checked')
-    expect(lastCheckedLabel(new Date(2026, 5, 10).toISOString(), now)).toBe('checked today')
-    expect(lastCheckedLabel(new Date(2026, 5, 9).toISOString(), now)).toBe('checked yesterday')
-    expect(lastCheckedLabel(new Date(2026, 5, 3).toISOString(), now)).toBe('checked 7 days ago')
+    expect(daysSince(undefined, now)).toBeUndefined()
   })
 })
 

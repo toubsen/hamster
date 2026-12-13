@@ -1,5 +1,6 @@
+import { useT } from '../i18n'
 import { useMemo, useState } from 'react'
-import { deleteItem, moveItemInTag, renameItem, setItemTag, setNeeded } from '../data/actions'
+import { type RenameError, deleteItem, moveItemInTag, renameItem, setItemTag, setNeeded } from '../data/actions'
 import { useHomeGroups, useItemTagMap, useItems, useTagSets } from '../data/hooks'
 import { Sheet } from './Sheet'
 import { TagPicker } from './TagPicker'
@@ -11,8 +12,9 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
   const tagMap = useItemTagMap(itemId)
   const homeGroups = useHomeGroups()
   const toast = useToast()
+  const t = useT()
   const [name, setName] = useState(item?.name ?? '')
-  const [error, setError] = useState<string>()
+  const [error, setError] = useState<RenameError>()
 
   const location = tagSets.find((s) => s.key === 'location')
   const locationLink = location ? tagMap.get(location.id) : undefined
@@ -34,7 +36,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
   }
 
   return (
-    <Sheet title="Edit item" onClose={() => saveName() && onClose()}>
+    <Sheet title={t.editItem} onClose={() => saveName() && onClose()}>
       <form
         className="field"
         onSubmit={(e) => {
@@ -43,7 +45,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
         }}
       >
         <input
-          aria-label="Name"
+          aria-label={t.name}
           value={name}
           enterKeyHint="done"
           onChange={(e) => {
@@ -53,11 +55,11 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
           onBlur={saveName}
         />
       </form>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error">{error.kind === 'empty' ? t.errEmptyName : t.errNameExists(error.name)}</p>}
 
       <label className="switch-row">
         <input type="checkbox" checked={item.needed} onChange={(e) => setNeeded(item.id, e.target.checked)} />
-        <span>On the shopping list</span>
+        <span>{t.onShoppingList}</span>
       </label>
 
       {tagSets.map((ts) => (
@@ -72,11 +74,11 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
       {placement && locationLink && (
         <div className="move">
           <span>
-            Position {placement.index + 1} of {placement.count} in {placement.label}
+            {t.position(placement.index + 1, placement.count, placement.label)}
           </span>
           <button
             className="icon-btn"
-            aria-label="Move up"
+            aria-label={t.moveUp}
             disabled={placement.index <= 0}
             onClick={() => moveItemInTag(item.id, locationLink.tagId, -1)}
           >
@@ -84,7 +86,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
           </button>
           <button
             className="icon-btn"
-            aria-label="Move down"
+            aria-label={t.moveDown}
             disabled={placement.index >= placement.count - 1}
             onClick={() => moveItemInTag(item.id, locationLink.tagId, 1)}
           >
@@ -98,15 +100,15 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
           className="btn btn-danger"
           onClick={() => {
             const undo = deleteItem(item.id)
-            toast(`Deleted ${item.name}`, undo)
+            toast(t.deleted(item.name), undo)
             onClose()
           }}
         >
-          Delete
+          {t.delete}
         </button>
         <span className="spacer" />
         <button className="btn btn-primary" onClick={() => saveName() && onClose()}>
-          Done
+          {t.done}
         </button>
       </div>
     </Sheet>

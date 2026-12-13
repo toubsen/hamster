@@ -3,21 +3,24 @@ import { addTag, deleteTag, exportJson, importJson, moveTag, renameTag } from '.
 import { useItems, useTagSets, useTags } from '../data/hooks'
 import type { Tag, TagSet } from '../data/types'
 import { useToast } from './Toast'
+import { LANG_CODES, LANGS, useI18n, useT } from '../i18n'
 
 export function ManageView({ onClose }: { onClose: () => void }) {
   const tagSets = useTagSets()
+  const t = useT()
   return (
     <div className="manage">
       <header className="topbar">
-        <button className="icon-btn" aria-label="Back" onClick={onClose}>
+        <button className="icon-btn" aria-label={t.back} onClick={onClose}>
           ←
         </button>
-        <h1 className="grow">Manage</h1>
+        <h1 className="grow">{t.manage}</h1>
       </header>
       <div className="view">
         {tagSets.map((ts) => (
           <TagSetSection key={ts.id} tagSet={ts} />
         ))}
+        <LanguageSection />
         <DataSection />
         <p className="version">Hamster v{__APP_VERSION__}</p>
       </div>
@@ -28,31 +31,32 @@ export function ManageView({ onClose }: { onClose: () => void }) {
 function TagSetSection({ tagSet }: { tagSet: TagSet }) {
   const tags = useTags(tagSet.id)
   const toast = useToast()
+  const t = useT()
   const [label, setLabel] = useState('')
   const hint =
     tagSet.ui.groupsView === 'shopping'
-      ? 'Order = your walking route through the store.'
+      ? t.hintShopping
       : tagSet.ui.groupsView === 'home'
-        ? 'Groups the Home and Check views.'
+        ? t.hintHome
         : undefined
 
   return (
     <section className="group">
       <header className="group-head">
         <div className="group-title">
-          <h2>{tagSet.label}s</h2>
+          <h2>{tagSet.label}</h2>
           {hint && <span className="group-sub">{hint}</span>}
         </div>
       </header>
       <ul className="rows">
-        {tags.map((t, i) => (
+        {tags.map((tag, i) => (
           <TagRow
             // remount when the label changes elsewhere (e.g. import, undo)
-            key={`${t.id}:${t.label}`}
-            tag={t}
+            key={`${tag.id}:${tag.label}`}
+            tag={tag}
             first={i === 0}
             last={i === tags.length - 1}
-            onDelete={() => toast(`Deleted ${t.label}`, deleteTag(t.id))}
+            onDelete={() => toast(t.deleted(tag.label), deleteTag(tag.id))}
           />
         ))}
         <li className="row">
@@ -65,14 +69,14 @@ function TagSetSection({ tagSet }: { tagSet: TagSet }) {
           >
             <input
               className="text-input"
-              placeholder={`New ${tagSet.label.toLowerCase()}…`}
-              aria-label={`New ${tagSet.label.toLowerCase()}`}
+              placeholder={t.newTag(tagSet.label)}
+              aria-label={t.newTag(tagSet.label)}
               value={label}
               enterKeyHint="done"
               onChange={(e) => setLabel(e.target.value)}
             />
             <button className="btn" disabled={!label.trim()}>
-              Add
+              {t.add}
             </button>
           </form>
         </li>
@@ -93,6 +97,7 @@ function TagRow({
   onDelete: () => void
 }) {
   const [label, setLabel] = useState(tag.label)
+  const t = useT()
   const save = () => {
     if (label.trim() && label !== tag.label) renameTag(tag.id, label)
     else setLabel(tag.label)
@@ -108,20 +113,20 @@ function TagRow({
       >
         <input
           className="tag-input"
-          aria-label={`Rename ${tag.label}`}
+          aria-label={t.renameTag(tag.label)}
           value={label}
           enterKeyHint="done"
           onChange={(e) => setLabel(e.target.value)}
           onBlur={save}
         />
       </form>
-      <button className="icon-btn" aria-label={`Move ${tag.label} up`} disabled={first} onClick={() => moveTag(tag.id, -1)}>
+      <button className="icon-btn" aria-label={t.moveTagUp(tag.label)} disabled={first} onClick={() => moveTag(tag.id, -1)}>
         ▲
       </button>
-      <button className="icon-btn" aria-label={`Move ${tag.label} down`} disabled={last} onClick={() => moveTag(tag.id, 1)}>
+      <button className="icon-btn" aria-label={t.moveTagDown(tag.label)} disabled={last} onClick={() => moveTag(tag.id, 1)}>
         ▼
       </button>
-      <button className="icon-btn danger" aria-label={`Delete ${tag.label}`} onClick={onDelete}>
+      <button className="icon-btn danger" aria-label={t.deleteTag(tag.label)} onClick={onDelete}>
         🗑
       </button>
     </li>
@@ -132,6 +137,7 @@ function DataSection() {
   const toast = useToast()
   const fileRef = useRef<HTMLInputElement>(null)
   const itemCount = useItems().length
+  const t = useT()
 
   const doExport = () => {
     const blob = new Blob([exportJson()], { type: 'application/json' })
@@ -148,9 +154,9 @@ function DataSection() {
   const doImport = async (file: File) => {
     try {
       const undo = await importJson(await file.text())
-      toast('Imported backup', undo)
+      toast(t.imported, undo)
     } catch (e) {
-      toast(`Import failed: ${e instanceof Error ? e.message : String(e)}`)
+      toast(t.importFailed(e instanceof Error ? e.message : String(e)))
     }
   }
 
@@ -158,16 +164,16 @@ function DataSection() {
     <section className="group">
       <header className="group-head">
         <div className="group-title">
-          <h2>Data</h2>
-          <span className="group-sub">{itemCount} items, stored on this device only</span>
+          <h2>{t.data}</h2>
+          <span className="group-sub">{t.dataSummary(itemCount)}</span>
         </div>
       </header>
       <div className="data-actions">
         <button className="btn" onClick={doExport}>
-          Export JSON
+          {t.exportJson}
         </button>
         <button className="btn" onClick={() => fileRef.current?.click()}>
-          Import JSON…
+          {t.importJson}
         </button>
         <input
           ref={fileRef}
@@ -181,7 +187,34 @@ function DataSection() {
           }}
         />
       </div>
-      <p className="group-sub data-note">Import replaces everything (you can undo right after).</p>
+      <p className="group-sub data-note">{t.importNote}</p>
     </section>
+  )
+}
+
+function LanguageSection() {
+  const { t, lang, setLang } = useI18n()
+  return (
+    <section className="group">
+      <header className="group-head">
+        <div className="group-title">
+          <h2>{t.language}</h2>
+          <span className="group-sub">{t.languageNote}</span>
+        </div>
+      </header>
+      <LanguageChips value={lang} onChange={setLang} />
+    </section>
+  )
+}
+
+export function LanguageChips({ value, onChange }: { value: string; onChange: (lang: (typeof LANG_CODES)[number]) => void }) {
+  return (
+    <div className="chips">
+      {LANG_CODES.map((code) => (
+        <button key={code} className="chip" lang={code} aria-pressed={value === code} onClick={() => onChange(code)}>
+          {LANGS[code].langName}
+        </button>
+      ))}
+    </div>
   )
 }

@@ -1,5 +1,6 @@
 import type { ItemTag, Snapshot, Tag, TagSet, TagSetUi } from './types'
-import seedJson from './seed.json'
+import deSeed from './seeds/de.json'
+import enSeed from './seeds/en.json'
 
 /** Human-friendly seed format (see seed.json). */
 export interface SeedFile {
@@ -14,7 +15,11 @@ export interface SeedFile {
   items: Array<{ name: string; needed?: boolean } & Record<string, string | boolean | undefined>>
 }
 
-export const defaultSeed = seedJson as SeedFile
+/** Example lists per language code (keep in sync with src/i18n). */
+export const seeds: Record<string, SeedFile> = {
+  en: enSeed as SeedFile,
+  de: deSeed as SeedFile,
+}
 
 /** Expand a seed file into full rows with fresh UUIDs. */
 export function buildSeed(

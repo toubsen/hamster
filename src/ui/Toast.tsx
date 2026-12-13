@@ -1,3 +1,4 @@
+import { useT } from '../i18n'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 interface ToastState {
@@ -15,6 +16,7 @@ export const useToast = () => useContext(ToastContext)
 const DURATION = 5000
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const t = useT()
   const [toast, setToast] = useState<ToastState | null>(null)
   const nextId = useRef(0)
 
@@ -42,7 +44,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 setToast(null)
               }}
             >
-              Undo
+              {t.undo}
             </button>
           )}
         </div>
