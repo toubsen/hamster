@@ -8,6 +8,16 @@ department order and tick things off. See [PLAN.md](PLAN.md) for the full brief.
 - No backend (v1); all data lives in the browser
 - Builds to a single self-contained `dist/index.html`
 
+## Try it
+
+**👉 https://toubsen.github.io/hamster/**
+
+Open it on your phone (made for Firefox on Android, works in any modern
+browser), pick a language and start with the example list. Use **Add to
+Home screen** / **Install** to get an app icon; after the first visit it also
+works offline. Everything stays on your device: there is no server and no
+account, so use Manage → Export JSON for backups.
+
 ## Develop
 
 ```sh
