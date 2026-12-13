@@ -1,45 +1,28 @@
 import { useT } from '../i18n'
 import { toggleNeeded } from '../data/actions'
-import { useHomeGroups, useLocationChecks } from '../data/hooks'
-import { daysSince } from '../data/queries'
+import { useHomeGroups } from '../data/hooks'
+import type { Group } from '../data/queries'
 import { ItemRow } from './ItemRow'
+import { Card, SectionHeader } from './kit'
 
-export function HomeView({
-  onEdit,
-  onCheck,
-}: {
-  onEdit: (itemId: string) => void
-  onCheck: (locationTagId: string) => void
-}) {
+/** DOM id of a Home section, used by the jump bar. */
+export const sectionId = (g: Group) => `section-${g.tag?.id ?? 'none'}`
+
+export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
   const groups = useHomeGroups()
-  const checks = useLocationChecks()
   const t = useT()
   const neededCount = new Set(
     groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
   ).size
 
   return (
-    <div className="view">
-      <p className="summary">{t.neededSummary(neededCount)}</p>
+    <div className="px-3">
+      <p className="mx-1 mt-1 mb-2 text-sm text-muted">{t.neededSummary(neededCount)}</p>
       {groups.map((g) => (
-        <section key={g.tag?.id ?? 'none'} className="group">
-          <header className="group-head">
-            <div className="group-title">
-              <h2>{g.tag?.label ?? t.noLocation}</h2>
-              {g.tag && (
-                <span className="group-sub">
-                  {t.lastChecked(daysSince(checks.get(g.tag.id)?.lastChecked))}
-                </span>
-              )}
-            </div>
-            {g.tag && g.entries.length > 0 && (
-              <button type="button" className="btn btn-small" onClick={() => onCheck(g.tag!.id)}>
-                {t.check}
-              </button>
-            )}
-          </header>
+        <section key={sectionId(g)} id={sectionId(g)} className="mb-[18px]">
+          <SectionHeader title={g.tag?.label ?? t.noLocation} />
           {g.entries.length ? (
-            <ul className="rows">
+            <Card>
               {g.entries.map(({ item }) => (
                 <ItemRow
                   key={item.id}
@@ -50,9 +33,9 @@ export function HomeView({
                   onMore={() => onEdit(item.id)}
                 />
               ))}
-            </ul>
+            </Card>
           ) : (
-            <p className="empty-group">{t.emptyGroup}</p>
+            <p className="mx-1 text-sm text-muted">{t.emptyGroup}</p>
           )}
         </section>
       ))}

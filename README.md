@@ -2,9 +2,9 @@
 
 A minimal, mobile-first shopping list PWA. One master list of everything you
 buy: at home you mark what you need, in the store you walk through it in
-department order and tick things off. See [PLAN.md](PLAN.md) for the full brief.
+department order and tick things off. It replaces a Google Keep checklist.
 
-- Vite + React + TypeScript, TanStack DB persisted to IndexedDB
+- Vite + React + TypeScript + Tailwind CSS, TanStack DB persisted to IndexedDB
 - No backend (v1); all data lives in the browser
 - Builds to a single self-contained `dist/index.html`
 
@@ -12,11 +12,51 @@ department order and tick things off. See [PLAN.md](PLAN.md) for the full brief.
 
 **👉 https://toubsen.github.io/hamster/**
 
-Open it on your phone (made for Firefox on Android, works in any modern
-browser), pick a language and start with the example list. Use **Add to
+Open it on your phone in any modern browser, pick a language and start with the example list. Use **Add to
 Home screen** / **Install** to get an app icon; after the first visit it also
 works offline. Everything stays on your device: there is no server and no
 account, so use Manage → Export JSON for backups.
+
+## Features
+
+- **Home**: every item, grouped by where it lives at home (location, in your
+  shelf order). Tap to put it on the list; needed items are highlighted. A
+  jump bar under the input field scrolls to a location and shows how many
+  items there are needed.
+- **Shop**: only needed items, grouped by store department in your walking
+  route; items without a department come last. Tap = bought, with a 5 s undo.
+- **Quick add** (Home and Shop): autocomplete over all items; understands
+  amounts like "2 Milch", "500 g Mehl", "Butter 6". A new name opens a small
+  sheet to pick department and location (optional).
+- **Edit** (long-press or ⋯): rename, amount and unit, tags, move up/down
+  within its location, delete.
+- **Manage** (⚙): rename, reorder, add and delete departments/locations;
+  language; JSON export and import.
+- Undo instead of confirmation dialogs everywhere; no drag-and-drop (no
+  accidental reordering); works offline; English and German.
+
+## Data model
+
+TanStack DB collections, persisted to IndexedDB. All ids are client-side
+UUIDs and every row has `updatedAt`, ready for server sync.
+
+- `tagSets`: `key` (`department`, `location`), `label`, `singleValued`,
+  `sortOrder`, `ui` hints (`groupsView: 'shopping' | 'home'`)
+- `tags`: `tagSetId`, `label`, `sortOrder` (department order = walking route)
+- `items`: `name` (unique, case-insensitive), `needed`, `qty?`, `unit?`
+  (amount for next time, kept after buying), `lastBought?`
+- `itemTags`: `itemId`, `tagId`, `tagSetId`, `position` (order within the
+  tag, e.g. shelf order in a location); one tag per single-valued tag set
+
+## Roadmap
+
+- **Next step: TanStack Start.** Move the app onto TanStack Start (deployed
+  to Cloudflare Workers) to get server functions and routing. This ends the
+  single-file, static-only build.
+- **v2 sync** on top of that: Cloudflare D1 behind the server functions. The
+  collections become server-backed; the UI should not change.
+- Not planned for now: accounts, photo recognition, tag hierarchies,
+  multiple lists.
 
 ## Develop
 
@@ -55,7 +95,8 @@ src/data/queries.ts      pure grouping/sorting logic (unit tested)
 src/data/seeds/*.json    first-run example lists per language (empty DB only)
 src/data/backup.ts       JSON export/import format + validation
 src/i18n/                UI strings (en.ts is the reference, de.ts must match)
-src/ui/                  screens and components, plain CSS in src/styles.css
+src/ui/                  screens and components (Tailwind); shared controls in kit.tsx
+src/styles.css           Tailwind theme tokens (colours, light/dark, type scale)
 public/                  manifest, icons, service worker (offline)
 ```
 

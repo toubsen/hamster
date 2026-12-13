@@ -1,6 +1,7 @@
 import { useT } from '../i18n'
 import { useTags } from '../data/hooks'
 import type { TagSet } from '../data/types'
+import { Chip, ChipRow, Field } from './kit'
 
 /** Single-select chips for one tag set, plus "None". */
 export function TagPicker({
@@ -15,29 +16,21 @@ export function TagPicker({
   const tags = useTags(tagSet.id)
   const t = useT()
   return (
-    <fieldset className="picker">
-      <legend>{tagSet.label}</legend>
-      <div className="chips">
+    <Field legend={tagSet.label}>
+      <ChipRow>
         {tags.map((tag) => (
-          <button
+          <Chip
             key={tag.id}
-            type="button"
-            className="chip"
             aria-pressed={value === tag.id}
             onClick={() => onChange(value === tag.id ? null : tag.id)}
           >
             {tag.label}
-          </button>
+          </Chip>
         ))}
-        <button
-          type="button"
-          className="chip chip-none"
-          aria-pressed={value === null}
-          onClick={() => onChange(null)}
-        >
+        <Chip className="text-muted" aria-pressed={value === null} onClick={() => onChange(null)}>
           {t.none}
-        </button>
-      </div>
-    </fieldset>
+        </Chip>
+      </ChipRow>
+    </Field>
   )
 }

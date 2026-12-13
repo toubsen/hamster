@@ -7,7 +7,6 @@ import * as A from './actions'
 import {
   itemTagsCollection,
   itemsCollection,
-  locationChecksCollection,
   tagSetsCollection,
   tagsCollection,
 } from './collections'
@@ -96,17 +95,6 @@ describe('actions', () => {
     )
   })
 
-  it('completeCheck marks missing items and records the check', () => {
-    const bathroom = tagId('Bathroom')
-    const tp = byName('Toilet paper')
-    const undo = A.completeCheck(bathroom, [tp.id])
-    expect(byName('Toilet paper').needed).toBe(true)
-    expect(locationChecksCollection.get(bathroom)?.lastChecked).toBeTruthy()
-    undo()
-    expect(byName('Toilet paper').needed).toBe(false)
-    expect(locationChecksCollection.has(bathroom)).toBe(false)
-  })
-
   it('tags: add, move, delete with undo', () => {
     const dept = setId('department')
     const t = A.addTag(dept, 'Frozen')!
@@ -136,7 +124,6 @@ describe('actions', () => {
       tags: [],
       items: [],
       itemTags: [],
-      locationChecks: [],
     })
     expect(itemsCollection.size).toBe(0)
     undo()

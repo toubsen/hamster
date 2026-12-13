@@ -20,7 +20,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium', ...phone } },
-    // Primary target is Firefox (Android); desktop Firefox shares the engine.
+    // Gecko and Blink both: mobile users are on either engine.
     { name: 'firefox', use: { browserName: 'firefox', ...phone } },
   ],
 })

@@ -3,24 +3,30 @@ import { expect, type Page } from '@playwright/test'
 /** Fresh browser context = empty IndexedDB → welcome screen. Start with the example list. */
 export async function start(page: Page, lang: 'en' | 'de' = 'en') {
   await page.goto('/')
-  await page.locator('.chip', { hasText: lang === 'de' ? 'Deutsch' : 'English' }).click()
+  await page.getByRole('button', { name: lang === 'de' ? 'Deutsch' : 'English' }).click()
   await page
     .getByRole('button', {
       name: lang === 'de' ? 'Mit Beispielliste starten' : 'Start with example list',
     })
     .click()
-  await expect(page.locator('.row').first()).toBeVisible()
+  await expect(page.getByTestId('item-row').first()).toBeVisible()
 }
 
+// Selectors use roles and data-testid, never CSS classes (styling is Tailwind).
 export const row = (page: Page, name: string) =>
   page
-    .locator('.row')
-    .filter({ has: page.locator('.row-name', { hasText: new RegExp(`^${name}$`) }) })
+    .getByTestId('item-row')
+    .filter({ has: page.getByTestId('item-name').getByText(name, { exact: true }) })
 
-export const groupNames = (page: Page) => page.locator('.group-head h2').allTextContents()
+/** Tap target of an item row (toggles "needed"). */
+export const toggle = (page: Page, name: string) => row(page, name).getByTestId('item-toggle')
+
+/** Section headings of the current list view (Home or Shop). */
+export const groupNames = (page: Page) =>
+  page.locator('main').getByRole('heading', { level: 2 }).allTextContents()
 
 export async function shopRows(page: Page) {
-  return page.locator('.rows .row-name').allTextContents()
+  return page.locator('main').getByTestId('item-name').allTextContents()
 }
 
 export async function noHorizontalOverflow(page: Page) {
@@ -28,9 +34,9 @@ export async function noHorizontalOverflow(page: Page) {
   expect(width).toBeLessThanOrEqual(360)
 }
 
-/** Touch long-press via pointer events (what Firefox on Android sends). */
+/** Touch long-press via pointer events (what mobile browsers send). */
 export async function longPress(page: Page, name: string) {
-  const target = row(page, name).locator('.row-main')
+  const target = toggle(page, name)
   const box = (await target.boundingBox())!
   const at = {
     clientX: box.x + 40,

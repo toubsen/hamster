@@ -2,6 +2,7 @@ import { useT } from '../i18n'
 import { markBought } from '../data/actions'
 import { useShopGroups } from '../data/hooks'
 import { ItemRow } from './ItemRow'
+import { Card, SectionHeader } from './kit'
 import { useToast } from './Toast'
 
 export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
@@ -11,21 +12,21 @@ export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
 
   if (!groups.length) {
     return (
-      <div className="view">
-        <p className="empty-view">{t.nothingToBuy}</p>
-      </div>
+      <p data-testid="shop-empty" className="mt-[25dvh] text-center text-xl text-muted">
+        {t.nothingToBuy}
+      </p>
     )
   }
 
   return (
-    <div className="view">
+    <div className="px-3">
       {groups.map((g) => (
-        <section key={g.tag?.id ?? 'none'} className="group">
-          <header className="group-head">
-            <h2>{g.tag?.label ?? t.otherDepartment}</h2>
-            <span className="count">{g.entries.length}</span>
-          </header>
-          <ul className="rows">
+        <section key={g.tag?.id ?? 'none'} className="mb-[18px]">
+          <SectionHeader
+            title={g.tag?.label ?? t.otherDepartment}
+            aside={<span className="text-sm text-muted">{g.entries.length}</span>}
+          />
+          <Card>
             {g.entries.map(({ item }) => (
               <ItemRow
                 key={item.id}
@@ -39,7 +40,7 @@ export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
                 onMore={() => onEdit(item.id)}
               />
             ))}
-          </ul>
+          </Card>
         </section>
       ))}
     </div>

@@ -4,25 +4,22 @@ import { useItems, useTagSets, useTags } from '../data/hooks'
 import type { Tag, TagSet } from '../data/types'
 import { useToast } from './Toast'
 import { LANG_CODES, LANGS, useI18n, useT } from '../i18n'
+import { Button, Card, Chip, ChipRow, IconButton, SectionHeader, TextInput } from './kit'
+import { TopBar } from './TopBar'
 
 export function ManageView({ onClose }: { onClose: () => void }) {
   const tagSets = useTagSets()
   const t = useT()
   return (
-    <div className="manage">
-      <header className="topbar">
-        <button type="button" className="icon-btn" aria-label={t.back} onClick={onClose}>
-          ←
-        </button>
-        <h1 className="grow">{t.manage}</h1>
-      </header>
-      <div className="view">
+    <div className="pb-6">
+      <TopBar title={t.manage} onBack={onClose} backLabel={t.back} />
+      <div className="px-3">
         {tagSets.map((ts) => (
           <TagSetSection key={ts.id} tagSet={ts} />
         ))}
         <LanguageSection />
         <DataSection />
-        <p className="version">Hamster v{__APP_VERSION__}</p>
+        <p className="text-center text-xs text-muted">Hamster v{__APP_VERSION__}</p>
       </div>
     </div>
   )
@@ -41,14 +38,9 @@ function TagSetSection({ tagSet }: { tagSet: TagSet }) {
         : undefined
 
   return (
-    <section className="group">
-      <header className="group-head">
-        <div className="group-title">
-          <h2>{tagSet.label}</h2>
-          {hint && <span className="group-sub">{hint}</span>}
-        </div>
-      </header>
-      <ul className="rows">
+    <section className="mb-[18px]">
+      <SectionHeader title={tagSet.label} sub={hint} />
+      <Card>
         {tags.map((tag, i) => (
           <TagRow
             // remount when the label changes elsewhere (e.g. import, undo)
@@ -59,28 +51,27 @@ function TagSetSection({ tagSet }: { tagSet: TagSet }) {
             onDelete={() => toast(t.deleted(tag.label), deleteTag(tag.id))}
           />
         ))}
-        <li className="row">
+        <li className="border-t border-line first:border-t-0">
           <form
-            className="tag-add"
+            className="flex min-w-0 gap-2 p-2"
             onSubmit={(e) => {
               e.preventDefault()
               if (addTag(tagSet.id, label)) setLabel('')
             }}
           >
-            <input
-              className="text-input"
+            <TextInput
               placeholder={t.newTag(tagSet.label)}
               aria-label={t.newTag(tagSet.label)}
               value={label}
               enterKeyHint="done"
               onChange={(e) => setLabel(e.target.value)}
             />
-            <button type="submit" className="btn" disabled={!label.trim()}>
+            <Button type="submit" disabled={!label.trim()}>
               {t.add}
-            </button>
+            </Button>
           </form>
         </li>
-      </ul>
+      </Card>
     </section>
   )
 }
@@ -103,8 +94,9 @@ function TagRow({
     else setLabel(tag.label)
   }
   return (
-    <li className="row tag-row">
+    <li className="flex items-center border-t border-line pr-1 first:border-t-0">
       <form
+        className="flex min-w-0 flex-1"
         onSubmit={(e) => {
           e.preventDefault()
           save()
@@ -112,7 +104,7 @@ function TagRow({
         }}
       >
         <input
-          className="tag-input"
+          className="h-14 w-full min-w-0 bg-transparent px-3.5 outline-none focus:shadow-[inset_0_-2px_0_var(--color-accent)]"
           aria-label={t.renameTag(tag.label)}
           value={label}
           enterKeyHint="done"
@@ -120,32 +112,29 @@ function TagRow({
           onBlur={save}
         />
       </form>
-      <button
-        type="button"
-        className="icon-btn"
+      <IconButton
+        className="text-base!"
         aria-label={t.moveTagUp(tag.label)}
         disabled={first}
         onClick={() => moveTag(tag.id, -1)}
       >
         ▲
-      </button>
-      <button
-        type="button"
-        className="icon-btn"
+      </IconButton>
+      <IconButton
+        className="text-base!"
         aria-label={t.moveTagDown(tag.label)}
         disabled={last}
         onClick={() => moveTag(tag.id, 1)}
       >
         ▼
-      </button>
-      <button
-        type="button"
-        className="icon-btn danger"
+      </IconButton>
+      <IconButton
+        className="text-base! text-danger"
         aria-label={t.deleteTag(tag.label)}
         onClick={onDelete}
       >
         🗑
-      </button>
+      </IconButton>
     </li>
   )
 }
@@ -178,20 +167,11 @@ function DataSection() {
   }
 
   return (
-    <section className="group">
-      <header className="group-head">
-        <div className="group-title">
-          <h2>{t.data}</h2>
-          <span className="group-sub">{t.dataSummary(itemCount)}</span>
-        </div>
-      </header>
-      <div className="data-actions">
-        <button type="button" className="btn" onClick={doExport}>
-          {t.exportJson}
-        </button>
-        <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
-          {t.importJson}
-        </button>
+    <section className="mb-[18px]">
+      <SectionHeader title={t.data} sub={t.dataSummary(itemCount)} />
+      <div className="flex flex-wrap gap-2 px-1">
+        <Button onClick={doExport}>{t.exportJson}</Button>
+        <Button onClick={() => fileRef.current?.click()}>{t.importJson}</Button>
         <input
           ref={fileRef}
           type="file"
@@ -204,7 +184,7 @@ function DataSection() {
           }}
         />
       </div>
-      <p className="group-sub data-note">{t.importNote}</p>
+      <p className="mx-1 mt-2 text-sm text-muted">{t.importNote}</p>
     </section>
   )
 }
@@ -212,13 +192,8 @@ function DataSection() {
 function LanguageSection() {
   const { t, lang, setLang } = useI18n()
   return (
-    <section className="group">
-      <header className="group-head">
-        <div className="group-title">
-          <h2>{t.language}</h2>
-          <span className="group-sub">{t.languageNote}</span>
-        </div>
-      </header>
+    <section className="mb-[18px]">
+      <SectionHeader title={t.language} sub={t.languageNote} />
       <LanguageChips value={lang} onChange={setLang} />
     </section>
   )
@@ -232,19 +207,12 @@ export function LanguageChips({
   onChange: (lang: (typeof LANG_CODES)[number]) => void
 }) {
   return (
-    <div className="chips">
+    <ChipRow>
       {LANG_CODES.map((code) => (
-        <button
-          type="button"
-          key={code}
-          className="chip"
-          lang={code}
-          aria-pressed={value === code}
-          onClick={() => onChange(code)}
-        >
+        <Chip key={code} lang={code} aria-pressed={value === code} onClick={() => onChange(code)}>
           {LANGS[code].langName}
-        </button>
+        </Chip>
       ))}
-    </div>
+    </ChipRow>
   )
 }

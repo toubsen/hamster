@@ -1,7 +1,22 @@
 # AGENTS.md
 
-Guidance for coding agents working on Hamster. Read [PLAN.md](PLAN.md) (the
-product brief) and [README.md](README.md) (structure, commands) first.
+Guidance for coding agents working on Hamster. Read [README.md](README.md)
+(features, data model, structure, commands) first.
+
+## Constraints
+
+- Mobile browsers, portrait first, must work offline.
+- TypeScript, Vite + React, TanStack DB. Keep runtime dependencies minimal;
+  ask before adding one.
+- Styling is Tailwind v4 (`@tailwindcss/vite`), utility classes in the
+  components. No other CSS frameworks or CSS-in-JS.
+- No backend in v1, so the build is **one self-contained `index.html`**
+  (plus manifest, icons and service worker). The planned next step is
+  **TanStack Start** (on Cloudflare Workers, then D1 for sync), which will
+  replace the single-file build; keep code portable to it (no reliance on
+  the single-file setup beyond `vite.config.ts`).
+- Out of scope unless the owner asks: accounts/auth, photo recognition, tag
+  hierarchies, multiple lists.
 
 ## Before you push
 
@@ -32,12 +47,27 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
 - `items.qty`/`unit` mean "amount for next time" and are **sticky**: buying
   keeps them. `unit` is a fixed key (`UnitKey`); display names come from i18n.
 
-## UX rules (from the brief, enforced in review)
+## UX rules (enforced in review)
 
 - Touch targets ≥ 48px, no drag-and-drop anywhere, must fit 360px width
   (E2E checks horizontal overflow).
 - Instant UI; nothing waits on storage after startup.
 - Every `<button>` declares `type` (lint rule `react/button-has-type`).
+
+## Styling
+
+- Design tokens live in the `@theme` block of `src/styles.css`: the default
+  palette is cleared, so only the app's colours exist (`bg`, `surface`,
+  `ink`, `muted`, `line`, `accent`, `needed`, `danger`, …). Dark mode
+  overrides the same variables in `@layer base`; components need no `dark:`.
+  `--spacing` is 4px (`p-3` = 12px, `min-h-12` = 48px); root font is 17px.
+- Repeated controls are components in `src/ui/kit.tsx` (`Button`,
+  `IconButton`, `Chip`, `TextInput`, `Field`, `SectionHeader`, `Card`, …),
+  not `@apply`. They give the 48px touch sizes; use them before writing new
+  button styles.
+- `className` overrides on kit components don't merge conflicting
+  utilities; mark the override with `!` (e.g. `text-base!`).
+- E2E tests select by role, label or `data-testid`, never by class name.
 
 ## i18n
 

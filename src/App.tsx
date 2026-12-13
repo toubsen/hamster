@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useItems } from './data/hooks'
-import { CheckView } from './ui/CheckView'
 import { EditItemSheet } from './ui/EditItemSheet'
 import { HomeView } from './ui/HomeView'
+import { JumpBar } from './ui/JumpBar'
 import { ManageView } from './ui/ManageView'
 import { NewItemSheet } from './ui/NewItemSheet'
 import { QuickAdd } from './ui/QuickAdd'
 import { ShopView } from './ui/ShopView'
 import { ToastProvider } from './ui/Toast'
 import { WelcomeView } from './ui/WelcomeView'
+import { CountBadge, IconButton } from './ui/kit'
+import { TopBar } from './ui/TopBar'
 import { seedDatabase } from './data/init'
 import { useI18n } from './i18n'
 
@@ -20,13 +22,12 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
   const [tab, setTab] = useState<Tab>('home')
   const [newItemId, setNewItemId] = useState<string | null>(null)
   const [editItemId, setEditItemId] = useState<string | null>(null)
-  const [checkTagId, setCheckTagId] = useState<string | null>(null)
   const [manage, setManage] = useState(false)
   const neededCount = useItems().filter((i) => i.needed).length
 
   return (
     <ToastProvider>
-      <div className="app">
+      <div className="mx-auto min-h-dvh max-w-[640px] pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+16px)]">
         {welcome ? (
           <WelcomeView
             onStart={(withExample) => {
@@ -34,47 +35,34 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
               setWelcome(false)
             }}
           />
-        ) : checkTagId ? (
-          <CheckView tagId={checkTagId} onDone={() => setCheckTagId(null)} />
         ) : manage ? (
           <ManageView onClose={() => setManage(false)} />
         ) : (
           <>
-            <header className="topbar">
-              <h1>{tab === 'home' ? t.titleHome : t.titleShop}</h1>
-              <button
-                type="button"
-                className="icon-btn"
-                aria-label={t.manage}
-                onClick={() => setManage(true)}
-              >
+            <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
+              <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
                 ⚙
-              </button>
-            </header>
-            <QuickAdd onCreated={setNewItemId} />
+              </IconButton>
+            </TopBar>
+            <div data-sticky-top data-testid="sticky-top" className="sticky top-0 z-10 bg-bg">
+              <QuickAdd onCreated={setNewItemId} />
+              {tab === 'home' && <JumpBar />}
+            </div>
             <main>
               {tab === 'home' ? (
-                <HomeView onEdit={setEditItemId} onCheck={setCheckTagId} />
+                <HomeView onEdit={setEditItemId} />
               ) : (
                 <ShopView onEdit={setEditItemId} />
               )}
             </main>
-            <nav className="tabbar">
-              <button
-                type="button"
-                aria-current={tab === 'home' ? 'page' : undefined}
-                onClick={() => setTab('home')}
-              >
+            <nav className="fixed inset-x-0 bottom-0 z-20 flex justify-center border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+              <TabButton current={tab === 'home'} onClick={() => setTab('home')}>
                 <span aria-hidden="true">🏠</span> {t.tabHome}
-              </button>
-              <button
-                type="button"
-                aria-current={tab === 'shop' ? 'page' : undefined}
-                onClick={() => setTab('shop')}
-              >
+              </TabButton>
+              <TabButton current={tab === 'shop'} onClick={() => setTab('shop')}>
                 <span aria-hidden="true">🛒</span> {t.tabShop}
-                {neededCount > 0 && <span className="tab-count">{neededCount}</span>}
-              </button>
+                {neededCount > 0 && <CountBadge data-testid="shop-count">{neededCount}</CountBadge>}
+              </TabButton>
             </nav>
           </>
         )}
@@ -84,5 +72,26 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
         )}
       </div>
     </ToastProvider>
+  )
+}
+
+function TabButton({
+  current,
+  onClick,
+  children,
+}: {
+  current: boolean
+  onClick: () => void
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      aria-current={current ? 'page' : undefined}
+      onClick={onClick}
+      className="flex h-tabbar max-w-80 flex-1 items-center justify-center gap-2 font-semibold text-muted aria-[current=page]:text-accent aria-[current=page]:shadow-[inset_0_3px_0_var(--color-accent)]"
+    >
+      {children}
+    </button>
   )
 }
