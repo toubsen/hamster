@@ -1,0 +1,639 @@
+{
+  "tagSets": [
+    {
+      "key": "department",
+      "label": "Abteilung",
+      "singleValued": true,
+      "ui": {
+        "groupsView": "shopping"
+      },
+      "tags": [
+        "Frisches Brot",
+        "Tiere",
+        "Gemüse",
+        "Cerealien",
+        "Kühlregal",
+        "Vorräte",
+        "Drogerie",
+        "Süßes",
+        "Putzmittel",
+        "Getränke",
+        "TK",
+        "Backen"
+      ]
+    },
+    {
+      "key": "location",
+      "label": "Ort",
+      "singleValued": true,
+      "ui": {
+        "groupsView": "home"
+      },
+      "tags": ["Kühlschrank", "Tiefkühler", "Vorratsschrank"]
+    }
+  ],
+  "items": [
+    {
+      "name": "Semmeln",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Brezen",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Brot",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Aufbackbrötchen",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Toastbrot",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Käsestange",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Simit",
+      "department": "Frisches Brot",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Leckerli Buddy",
+      "department": "Tiere",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Äpfel",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Bananen",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Gurken",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Paprika",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Cherrytomaten",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Tomaten",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Bio Kartoffeln",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Salat",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Champignons",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Trauben",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Zitronen",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Zucchini",
+      "department": "Gemüse",
+      "location": "Kühlschrank",
+      "qty": 3
+    },
+    {
+      "name": "Pflaumen",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Kartoffeln",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Zwiebeln",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Karotten",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Dill",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Petersilie",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Aubergine",
+      "department": "Gemüse",
+      "location": "Kühlschrank",
+      "qty": 1
+    },
+    {
+      "name": "Rote Zwiebeln",
+      "department": "Gemüse",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Rotkohl",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Rucola",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Brokkoli",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Kohlrabi",
+      "department": "Gemüse",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Nutella",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Honig",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Würfelzucker",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Chips",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Kaffee Espresso",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Kaffee Prodomo",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Schokokränze",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Schokokekse",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Schoko-Creme-Kuchen",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Schoko-Eier",
+      "department": "Cerealien",
+      "location": "Vorratsschrank",
+      "qty": 3
+    },
+    {
+      "name": "Schokostäbchen",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Nüsse in Schoko",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Cappuccino",
+      "department": "Cerealien",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Bio Joghurt",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Bio Pudding",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Fetakäse",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Weißer Käse",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 4
+    },
+    {
+      "name": "Fruchtjoghurt",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Kinderjoghurt",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Käse gelb",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Salami",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Putenbrust",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Frischkäse",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Frischkäse Kräuter",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Ziegenkäse",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Milch",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 2
+    },
+    {
+      "name": "Eier",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 20
+    },
+    {
+      "name": "Butter",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 6
+    },
+    {
+      "name": "Parmesan",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Quark",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Geriebener Käse",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 3
+    },
+    {
+      "name": "Hefe",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 2
+    },
+    {
+      "name": "Hähnchenbrust",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Hähnchenkeulen",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Putenschnitzel",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Pingui",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Milchschnitte",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Mascarpone",
+      "department": "Kühlregal",
+      "location": "Kühlschrank",
+      "qty": 4
+    },
+    {
+      "name": "Mozzarella",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "Sprühsahne",
+      "department": "Kühlregal",
+      "location": "Kühlschrank"
+    },
+    {
+      "name": "H-Milch",
+      "department": "Vorräte",
+      "location": "Vorratsschrank",
+      "qty": 2
+    },
+    {
+      "name": "H-Sahne",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Eiswaffeln",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Rote Linsen",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Salz",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Erbsen & Möhren (Glas)",
+      "department": "Vorräte",
+      "location": "Vorratsschrank",
+      "qty": 2,
+      "unit": "jar"
+    },
+    {
+      "name": "Essiggurken",
+      "department": "Vorräte",
+      "location": "Vorratsschrank",
+      "qty": 4,
+      "unit": "jar"
+    },
+    {
+      "name": "Nudeln",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Spaghetti",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Lasagneplatten",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Reisnudeln",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Curry",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Tomatensauce",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Mehl Bio Weizen",
+      "department": "Vorräte",
+      "location": "Vorratsschrank",
+      "qty": 2,
+      "unit": "kg"
+    },
+    {
+      "name": "Mehl Bio Roggen",
+      "department": "Vorräte",
+      "location": "Vorratsschrank",
+      "qty": 2,
+      "unit": "kg"
+    },
+    {
+      "name": "Vanillinzucker",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Senf scharf",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Süßer Senf",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Kartoffelbrei",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Sonnenblumenöl",
+      "department": "Vorräte",
+      "location": "Vorratsschrank",
+      "qty": 2,
+      "unit": "bottle"
+    },
+    {
+      "name": "Brotgewürz",
+      "department": "Vorräte",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Kukident",
+      "department": "Drogerie",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Wattestäbchen",
+      "department": "Drogerie",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Gummibärchen",
+      "department": "Süßes",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Yogurette",
+      "department": "Süßes",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Weiße Crisp-Schoko",
+      "department": "Süßes",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Spülmittel",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Handseife",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Toilettenpapier",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Küchenrolle",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank",
+      "qty": 3,
+      "unit": "pack"
+    },
+    {
+      "name": "Müllbeutel 35 l",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Bio-Mülltüten",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Taschentücher",
+      "department": "Putzmittel",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Wasser still",
+      "department": "Getränke",
+      "location": "Vorratsschrank",
+      "qty": 3
+    },
+    {
+      "name": "Sprudel",
+      "department": "Getränke",
+      "location": "Vorratsschrank",
+      "qty": 3
+    },
+    {
+      "name": "Pfirsichsaft",
+      "department": "Getränke",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Apfelsaft",
+      "department": "Getränke",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Capri-Sonne",
+      "department": "Getränke",
+      "location": "Vorratsschrank",
+      "qty": 4,
+      "unit": "pack"
+    },
+    {
+      "name": "Spezi / Cola",
+      "department": "Getränke",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Eis",
+      "department": "TK",
+      "location": "Tiefkühler"
+    },
+    {
+      "name": "Fischstäbchen",
+      "department": "TK",
+      "location": "Tiefkühler"
+    },
+    {
+      "name": "Tortenguss rot",
+      "department": "Backen",
+      "location": "Vorratsschrank"
+    },
+    {
+      "name": "Geriebene Zitronenschale",
+      "department": "Backen",
+      "location": "Vorratsschrank"
+    }
+  ]
+}

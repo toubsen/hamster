@@ -1,0 +1,36 @@
+{
+  "tagSets": [
+    {
+      "key": "department",
+      "label": "Department",
+      "singleValued": true,
+      "ui": { "groupsView": "shopping" },
+      "tags": ["Produce", "Bakery", "Dairy", "Pantry", "Household"]
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "singleValued": true,
+      "ui": { "groupsView": "home" },
+      "tags": ["Fridge", "Pantry shelf", "Bathroom", "Cleaning cupboard"]
+    }
+  ],
+  "items": [
+    { "name": "Apples", "department": "Produce", "location": "Pantry shelf" },
+    { "name": "Bananas", "department": "Produce", "location": "Pantry shelf" },
+    { "name": "Tomatoes", "department": "Produce", "location": "Fridge" },
+    { "name": "Bread", "department": "Bakery", "location": "Pantry shelf" },
+    { "name": "Croissants", "department": "Bakery" },
+    { "name": "Milk", "department": "Dairy", "location": "Fridge" },
+    { "name": "Butter", "department": "Dairy", "location": "Fridge" },
+    { "name": "Yoghurt", "department": "Dairy", "location": "Fridge" },
+    { "name": "Cheese", "department": "Dairy", "location": "Fridge" },
+    { "name": "Pasta", "department": "Pantry", "location": "Pantry shelf" },
+    { "name": "Rice", "department": "Pantry", "location": "Pantry shelf" },
+    { "name": "Coffee", "department": "Pantry", "location": "Pantry shelf" },
+    { "name": "Toilet paper", "department": "Household", "location": "Bathroom" },
+    { "name": "Toothpaste", "department": "Household", "location": "Bathroom" },
+    { "name": "Dish soap", "department": "Household", "location": "Cleaning cupboard" },
+    { "name": "Batteries" }
+  ]
+}

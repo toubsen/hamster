@@ -1,0 +1,85 @@
+# Hamster 🐹
+
+A minimal, mobile-first shopping list PWA. One master list of everything you
+buy: at home you mark what you need, in the store you walk through it in
+department order and tick things off. See [PLAN.md](PLAN.md) for the full brief.
+
+- Vite + React + TypeScript, TanStack DB persisted to IndexedDB
+- No backend (v1); all data lives in the browser
+- Builds to a single self-contained `dist/index.html`
+
+## Develop
+
+```sh
+npm install
+npm run dev        # dev server (add --host to open it from your phone on the LAN)
+npm run typecheck
+npm test
+npm run build      # -> dist/index.html
+npm run lint       # oxlint (type-aware, warnings fail)
+npm run format     # oxfmt (format:check in CI)
+npm run test:e2e   # Playwright against the production build (run `npm run build` first)
+npm run check      # lint + format check + typecheck + unit tests + build
+```
+
+Linting uses [oxlint](https://oxc.rs) with type-aware rules, because
+typescript-eslint does not support TypeScript 7 yet. Formatting uses
+oxfmt (Prettier-compatible output, config in `.oxfmtrc.json`). E2E tests run in
+Chromium and Firefox on a 360px touch viewport; locally
+`npx playwright test --project=chromium` is enough.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push and on PRs from forks:
+lint, format check, typecheck, unit tests and build, then the E2E suite in
+Chromium and Firefox against the built `dist/`. On `main` the same `dist/` is
+deployed to GitHub Pages once everything is green.
+
+## Structure
+
+```
+src/data/collections.ts  the ONLY storage-aware module (TanStack DB + IndexedDB)
+src/data/actions.ts      all writes (optimistic; destructive ones return undo)
+src/data/hooks.ts        read-side React hooks used by components
+src/data/queries.ts      pure grouping/sorting logic (unit tested)
+src/data/seeds/*.json    first-run example lists per language (empty DB only)
+src/data/backup.ts       JSON export/import format + validation
+src/i18n/                UI strings (en.ts is the reference, de.ts must match)
+src/ui/                  screens and components, plain CSS in src/styles.css
+public/                  manifest, icons, service worker (offline)
+```
+
+In v2 the collections become server-backed QueryCollections; only
+`collections.ts` should need to change.
+
+## Seed data & languages
+
+On first start (empty database) Hamster asks for a language and offers the
+example list for it, or an empty list with just the departments/locations.
+Example lists live in `src/data/seeds/<lang>.json` (DE is based on the real
+Keep list, EN is a translation). The UI language can be changed later under
+Manage; that only changes the app's texts, not item or tag names.
+
+To add a language: copy `src/i18n/de.ts` (TypeScript enforces every key),
+register it in `src/i18n/index.tsx`, add `src/data/seeds/<lang>.json` and
+register it in `src/data/seed.ts`.
+
+Seed format (optional `qty` and `unit`, one of g, kg, ml, l, pack, bottle,
+jar, can; no unit = pieces): Each item may name a tag per tag set by its key,
+e.g. `{ "name": "Milk", "department": "Dairy", "location": "Fridge", "qty": 2 }`.
+Tag order in the file is the initial sort order (departments = walking
+route). The seed is only used when the local database is empty; on an
+existing install use Manage → Import instead.
+
+## Deploy
+
+The CI workflow publishes `dist/` to GitHub Pages on every green push to
+`main`.
+
+One-time setup: in the repo on GitHub go to **Settings → Pages → Build and
+deployment → Source** and choose **GitHub Actions**.
+
+The app itself is a single self-contained `index.html`. Next to it the build
+ships `manifest.webmanifest`, the icons and `sw.js` (a tiny service worker):
+browsers require those as separate files for "Add to Home screen" and for
+offline start.

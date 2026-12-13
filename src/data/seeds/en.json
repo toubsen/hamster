@@ -1,0 +1,639 @@
+{
+  "tagSets": [
+    {
+      "key": "department",
+      "label": "Department",
+      "singleValued": true,
+      "ui": {
+        "groupsView": "shopping"
+      },
+      "tags": [
+        "Bakery",
+        "Pets",
+        "Produce",
+        "Breakfast & snacks",
+        "Chilled",
+        "Pantry",
+        "Drugstore",
+        "Sweets",
+        "Cleaning & paper",
+        "Drinks",
+        "Frozen",
+        "Baking"
+      ]
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "singleValued": true,
+      "ui": {
+        "groupsView": "home"
+      },
+      "tags": ["Fridge", "Freezer", "Cupboard"]
+    }
+  ],
+  "items": [
+    {
+      "name": "Bread rolls",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Pretzels",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Bread",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Bake-at-home rolls",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Toast bread",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Cheese stick",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Simit",
+      "department": "Bakery",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Dog treats",
+      "department": "Pets",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Apples",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Bananas",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Cucumbers",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Bell peppers",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Cherry tomatoes",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Tomatoes",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Organic potatoes",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Lettuce",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Mushrooms",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Grapes",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Lemons",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Zucchini",
+      "department": "Produce",
+      "location": "Fridge",
+      "qty": 3
+    },
+    {
+      "name": "Plums",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Potatoes",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Onions",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Carrots",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Dill",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Parsley",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Aubergine",
+      "department": "Produce",
+      "location": "Fridge",
+      "qty": 1
+    },
+    {
+      "name": "Red onions",
+      "department": "Produce",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Red cabbage",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Rocket",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Broccoli",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Kohlrabi",
+      "department": "Produce",
+      "location": "Fridge"
+    },
+    {
+      "name": "Nutella",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Honey",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Sugar cubes",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Crisps",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Espresso coffee",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Filter coffee",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Chocolate rings",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Chocolate biscuits",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Chocolate cream cake",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Chocolate eggs",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard",
+      "qty": 3
+    },
+    {
+      "name": "Chocolate sticks",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Chocolate nuts",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Cappuccino powder",
+      "department": "Breakfast & snacks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Organic yoghurt",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Organic pudding",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Feta",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "White cheese",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 4
+    },
+    {
+      "name": "Fruit yoghurt",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Kids' yoghurt",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Sliced cheese",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Salami",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Turkey breast slices",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Cream cheese",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Herb cream cheese",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Goat cheese",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Milk",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 2
+    },
+    {
+      "name": "Eggs",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 20
+    },
+    {
+      "name": "Butter",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 6
+    },
+    {
+      "name": "Parmesan",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Quark",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Grated cheese",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 3
+    },
+    {
+      "name": "Yeast",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 2
+    },
+    {
+      "name": "Chicken breast",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Chicken legs",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Turkey escalope",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Pingui",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Milchschnitte",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Mascarpone",
+      "department": "Chilled",
+      "location": "Fridge",
+      "qty": 4
+    },
+    {
+      "name": "Mozzarella",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Whipped cream (can)",
+      "department": "Chilled",
+      "location": "Fridge"
+    },
+    {
+      "name": "Long-life milk",
+      "department": "Pantry",
+      "location": "Cupboard",
+      "qty": 2
+    },
+    {
+      "name": "Long-life cream",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Ice cream cones",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Red lentils",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Salt",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Peas & carrots (jar)",
+      "department": "Pantry",
+      "location": "Cupboard",
+      "qty": 2,
+      "unit": "jar"
+    },
+    {
+      "name": "Pickles",
+      "department": "Pantry",
+      "location": "Cupboard",
+      "qty": 4,
+      "unit": "jar"
+    },
+    {
+      "name": "Pasta",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Spaghetti",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Lasagne sheets",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Rice noodles",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Curry powder",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Tomato sauce",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Organic wheat flour",
+      "department": "Pantry",
+      "location": "Cupboard",
+      "qty": 2,
+      "unit": "kg"
+    },
+    {
+      "name": "Organic rye flour",
+      "department": "Pantry",
+      "location": "Cupboard",
+      "qty": 2,
+      "unit": "kg"
+    },
+    {
+      "name": "Vanilla sugar",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Hot mustard",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Sweet mustard",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Mashed potato mix",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Sunflower oil",
+      "department": "Pantry",
+      "location": "Cupboard",
+      "qty": 2,
+      "unit": "bottle"
+    },
+    {
+      "name": "Bread spice",
+      "department": "Pantry",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Denture tablets",
+      "department": "Drugstore",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Cotton buds",
+      "department": "Drugstore",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Gummy bears",
+      "department": "Sweets",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Yogurette",
+      "department": "Sweets",
+      "location": "Cupboard"
+    },
+    {
+      "name": "White crisp chocolate",
+      "department": "Sweets",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Dish soap",
+      "department": "Cleaning & paper",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Hand soap",
+      "department": "Cleaning & paper",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Toilet paper",
+      "department": "Cleaning & paper",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Kitchen roll",
+      "department": "Cleaning & paper",
+      "location": "Cupboard",
+      "qty": 3,
+      "unit": "pack"
+    },
+    {
+      "name": "Bin bags 35 l",
+      "department": "Cleaning & paper",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Compost bags",
+      "department": "Cleaning & paper",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Tissues",
+      "department": "Cleaning & paper",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Still water",
+      "department": "Drinks",
+      "location": "Cupboard",
+      "qty": 3
+    },
+    {
+      "name": "Sparkling water",
+      "department": "Drinks",
+      "location": "Cupboard",
+      "qty": 3
+    },
+    {
+      "name": "Peach juice",
+      "department": "Drinks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Apple juice",
+      "department": "Drinks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Capri-Sun",
+      "department": "Drinks",
+      "location": "Cupboard",
+      "qty": 4,
+      "unit": "pack"
+    },
+    {
+      "name": "Cola",
+      "department": "Drinks",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Ice cream",
+      "department": "Frozen",
+      "location": "Freezer"
+    },
+    {
+      "name": "Fish fingers",
+      "department": "Frozen",
+      "location": "Freezer"
+    },
+    {
+      "name": "Red cake glaze",
+      "department": "Baking",
+      "location": "Cupboard"
+    },
+    {
+      "name": "Grated lemon zest",
+      "department": "Baking",
+      "location": "Cupboard"
+    }
+  ]
+}
