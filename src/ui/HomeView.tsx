@@ -1,10 +1,11 @@
 import { useT, type Messages } from '../i18n'
-import { toggleNeeded } from '../data/actions'
+import { clearNeeded, toggleNeeded } from '../data/actions'
 import { useHomeGroups } from '../data/hooks'
 import type { Group, GroupEntry, SubgroupMode } from '../data/queries'
 import type { TagSet } from '../data/types'
 import { ItemRow } from './ItemRow'
-import { Card, SectionHeader } from './kit'
+import { Button, Card, SectionHeader } from './kit'
+import { useToast } from './Toast'
 
 /** DOM id of a Home section, used by the jump bar. */
 export const sectionId = (g: Group) => `section-${g.tag?.id ?? 'none'}`
@@ -26,6 +27,7 @@ export function HomeView({
 }) {
   const groups = useHomeGroups(groupBy, { mode: subgroupMode, by: subgroupBy })
   const t = useT()
+  const toast = useToast()
   const neededCount = new Set(
     groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
   ).size
@@ -44,7 +46,19 @@ export function HomeView({
 
   return (
     <div className="px-3">
-      <p className="mx-1 mt-1 mb-2 text-sm text-muted">{t.neededSummary(neededCount)}</p>
+      <div className="mx-1 mt-1 mb-2 flex min-h-12 items-center justify-between gap-2">
+        <p className="text-sm text-muted">{t.neededSummary(neededCount)}</p>
+        {neededCount > 0 && (
+          <Button
+            onClick={() => {
+              const { count, undo } = clearNeeded()
+              toast(t.clearedList(count), undo)
+            }}
+          >
+            {t.clearList}
+          </Button>
+        )}
+      </div>
       {groups.map((g) => (
         <section key={sectionId(g)} id={sectionId(g)} className="mb-[18px]">
           <SectionHeader title={g.tag?.label ?? untaggedLabel(t, groupBy)} />

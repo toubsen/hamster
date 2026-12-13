@@ -76,6 +76,28 @@ export function toggleNeeded(id: string) {
   if (item) patchItem(id, { needed: !item.needed })
 }
 
+/** Set `needed` on several items in one write. */
+function setNeededMany(ids: string[], needed: boolean) {
+  const existing = ids.filter((id) => itemsCollection.has(id))
+  if (!existing.length) return
+  const at = now()
+  track(
+    itemsCollection.update(existing, (drafts) => {
+      for (const d of drafts) Object.assign(d, { needed, updatedAt: at })
+    }),
+  )
+}
+
+/**
+ * Take every item off the list (not bought: `lastBought` stays). Returns how
+ * many were cleared and an undo that puts exactly those back.
+ */
+export function clearNeeded(): { count: number; undo: Undo } {
+  const ids = [...itemsCollection.values()].filter((i) => i.needed).map((i) => i.id)
+  setNeededMany(ids, false)
+  return { count: ids.length, undo: () => setNeededMany(ids, true) }
+}
+
 /** Set or clear (undefined) the amount to buy. */
 export function setAmount(id: string, amount: Amount | undefined) {
   patchItem(id, { qty: amount?.qty, unit: amount?.unit })

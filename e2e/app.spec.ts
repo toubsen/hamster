@@ -456,3 +456,25 @@ test('delete all data needs the typed word and returns to the welcome screen (#3
   ).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(() => history.state?.depth ?? 0)).toBe(0)
 })
+
+test('Clear takes everything off the list, with undo (#16)', async ({ page }) => {
+  await start(page)
+  const clear = page.getByRole('button', { name: 'Clear list' })
+  await expect(clear).toBeHidden()
+  for (const name of ['Milk', 'Butter', 'Ice cream']) await toggle(page, name).click()
+  await expect(page.getByText('3 on the list')).toBeVisible()
+  await noHorizontalOverflow(page)
+
+  await clear.click()
+  await expect(page.getByText('Nothing on the list')).toBeVisible()
+  await expect(toggle(page, 'Milk')).toHaveAttribute('aria-pressed', 'false')
+  await expect(clear).toBeHidden()
+
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByText('3 on the list')).toBeVisible()
+  await expect(toggle(page, 'Ice cream')).toHaveAttribute('aria-pressed', 'true')
+
+  await clear.click()
+  await page.getByRole('button', { name: 'Shop' }).click()
+  await expect(page.getByTestId('shop-empty')).toBeVisible()
+})

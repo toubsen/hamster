@@ -23,6 +23,9 @@ export const de: Messages = {
   addedToList: (name) => `${name} steht auf der Liste`,
 
   neededSummary: (n) => (n === 0 ? 'Nichts auf der Liste' : `${n} auf der Liste`),
+  clearList: 'Liste leeren',
+  clearedList: (n) =>
+    n === 1 ? '1 Artikel von der Liste genommen' : `${n} Artikel von der Liste genommen`,
   noLocation: 'Ohne Ort',
   groupBy: 'Gruppieren nach',
   emptyGroup: 'Noch keine Artikel',
