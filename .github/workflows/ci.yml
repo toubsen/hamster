@@ -67,8 +67,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: [checks, e2e]
-    # also on a manual run of main: retries a failed deploy with fresh artifacts
-    # (re-running only the failed job leaves a duplicate "github-pages" artifact)
+    # also on a manual run of main (Actions → CI → Run workflow)
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -76,7 +75,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -85,8 +84,24 @@ jobs:
         with:
           name: dist
           path: dist
+      # One artifact name per attempt: a re-run of this job would otherwise find
+      # the earlier attempt's "github-pages" artifact too, and deploy-pages
+      # refuses when a name matches more than one artifact.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
+      # Pages occasionally fails a deployment on GitHub's side ("Deployment
+      # failed, try again later"): try once more after a pause.
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
