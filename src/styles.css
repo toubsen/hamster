@@ -492,3 +492,126 @@ h2 {
 .chip-none {
   color: var(--muted);
 }
+
+/* ---------- home headers */
+.group-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+.group-title h2 {
+  flex: none;
+}
+
+/* ---------- check mode */
+.check {
+  padding-bottom: 96px;
+}
+.check .topbar {
+  padding-left: 4px;
+  justify-content: flex-start;
+}
+.check-title {
+  display: flex;
+  flex-direction: column;
+}
+.hint {
+  margin: 0 16px 12px;
+  color: var(--muted);
+}
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check-toggle {
+  width: 100%;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  font-size: 1.1rem;
+  user-select: none;
+}
+.check-toggle[aria-pressed='true'] {
+  background: var(--needed-bg);
+  border-color: var(--needed-line);
+  font-weight: 600;
+}
+.check-box {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 8px;
+  border: 2px solid var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.check-toggle[aria-pressed='true'] .check-box {
+  background: var(--needed-line);
+  border-color: var(--needed-line);
+  color: #fff;
+}
+.check-state {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.check-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.check-footer .btn-primary {
+  flex: 1;
+  max-width: 360px;
+}
+
+/* ---------- edit sheet */
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 12px;
+}
+.switch-row input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+}
+.move {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.move span {
+  flex: 1;
+}
+.spacer {
+  flex: 1;
+}

@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
 import type { Item } from '../data/types'
+import { useLongPress } from './useLongPress'
 
-/** A big tappable row with an optional ⋯ button. */
+/** A big tappable row. Long-press or the ⋯ button opens the editor. */
 export function ItemRow({
   item,
   onTap,
@@ -12,11 +14,12 @@ export function ItemRow({
   onTap: () => void
   onMore?: () => void
   highlight?: boolean
-  trailing?: React.ReactNode
+  trailing?: ReactNode
 }) {
+  const press = useLongPress(onTap, onMore)
   return (
     <li className={`row${highlight ? ' row-needed' : ''}`}>
-      <button className="row-main" onClick={onTap} aria-pressed={highlight}>
+      <button className="row-main" aria-pressed={highlight} {...press}>
         <span className="row-mark" aria-hidden="true">
           {highlight ? '●' : '○'}
         </span>

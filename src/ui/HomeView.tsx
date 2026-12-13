@@ -1,10 +1,20 @@
 import { toggleNeeded } from '../data/actions'
-import { useHomeGroups } from '../data/hooks'
+import { useHomeGroups, useLocationChecks } from '../data/hooks'
+import { lastCheckedLabel } from '../data/queries'
 import { ItemRow } from './ItemRow'
 
-export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
+export function HomeView({
+  onEdit,
+  onCheck,
+}: {
+  onEdit: (itemId: string) => void
+  onCheck: (locationTagId: string) => void
+}) {
   const groups = useHomeGroups()
-  const neededCount = new Set(groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id))).size
+  const checks = useLocationChecks()
+  const neededCount = new Set(
+    groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
+  ).size
 
   return (
     <div className="view">
@@ -12,7 +22,15 @@ export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
       {groups.map((g) => (
         <section key={g.tag?.id ?? 'none'} className="group">
           <header className="group-head">
-            <h2>{g.tag?.label ?? 'No location'}</h2>
+            <div className="group-title">
+              <h2>{g.tag?.label ?? 'No location'}</h2>
+              {g.tag && <span className="group-sub">{lastCheckedLabel(checks.get(g.tag.id)?.lastChecked)}</span>}
+            </div>
+            {g.tag && g.entries.length > 0 && (
+              <button className="btn btn-small" onClick={() => onCheck(g.tag!.id)}>
+                Check
+              </button>
+            )}
           </header>
           {g.entries.length ? (
             <ul className="rows">
