@@ -14,6 +14,24 @@ export interface Group {
   /** null = items without a tag in this tag set. */
   tag: Tag | null
   entries: GroupEntry[]
+  /** Set by withSubgroups for long groups: the same entries, split further. */
+  subgroups?: SubGroup[]
+}
+
+/** How long Home groups are split: not at all, by first letter, or by another tag set. */
+export type SubgroupMode = 'none' | 'letter' | 'tagset'
+export const SUBGROUP_MODES: readonly SubgroupMode[] = ['none', 'letter', 'tagset']
+export const isSubgroupMode = (v: string): v is SubgroupMode =>
+  (SUBGROUP_MODES as readonly string[]).includes(v)
+
+/** Groups up to this many items stay unsplit: sub-headers would only add noise. */
+export const SUBGROUP_MIN_ITEMS = 13
+
+export interface SubGroup {
+  key: string
+  /** Letter or tag label; null = items without a tag in the sub-grouping tag set. */
+  label: string | null
+  entries: GroupEntry[]
 }
 
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true })
@@ -85,6 +103,62 @@ export function groupByTag(opts: GroupOptions): Group[] {
   }
   if (untagged.length) groups.push({ tag: null, entries: untagged.sort(cmp) })
   return groups
+}
+
+/** Index letter of a name: base letter without accents ("Äpfel" → "A"), "#" for non-letters. */
+export function letterOf(name: string): string {
+  const first = name.trim().normalize('NFD').replace(/\p{M}/gu, '').charAt(0)
+  return /\p{L}/u.test(first) ? first.toLocaleUpperCase() : '#'
+}
+
+export interface SubgroupOptions {
+  mode: SubgroupMode
+  itemTags: Iterable<ItemTag>
+  tags: Iterable<Tag>
+  /** Tag set to split by in 'tagset' mode. */
+  tagSetId: string | undefined
+  /** Split only groups with at least this many entries. */
+  minItems?: number
+}
+
+/**
+ * Split long groups into sub-groups (A–Z letters, or another tag set in its
+ * own order with untagged items last). Entries keep their A–Z order. A group
+ * is left as is when it is short or would end up with a single sub-group.
+ */
+export function withSubgroups(groups: Group[], opts: SubgroupOptions): Group[] {
+  const { mode, minItems = SUBGROUP_MIN_ITEMS } = opts
+  if (mode === 'none') return groups
+  const itemTags = [...opts.itemTags]
+  const tags = [...opts.tags]
+  return groups.map((g) => {
+    if (g.entries.length < minItems) return g
+    const subgroups = mode === 'letter' ? byLetter(g.entries) : byTagSet(g.entries)
+    return subgroups.length > 1 ? { ...g, subgroups } : g
+  })
+
+  function byTagSet(entries: GroupEntry[]): SubGroup[] {
+    const items = entries.map((e) => e.item)
+    const inner = groupByTag({ items, itemTags, tags, tagSetId: opts.tagSetId })
+    // keep the outer group's links on the entries
+    const outer = new Map(entries.map((e) => [e.item.id, e]))
+    return inner.map((sg) => ({
+      key: sg.tag?.id ?? 'none',
+      label: sg.tag?.label ?? null,
+      entries: sg.entries.map((e) => outer.get(e.item.id)!),
+    }))
+  }
+}
+
+function byLetter(entries: GroupEntry[]): SubGroup[] {
+  const byKey = new Map<string, SubGroup>()
+  for (const e of entries) {
+    const letter = letterOf(e.item.name)
+    let sg = byKey.get(letter)
+    if (!sg) byKey.set(letter, (sg = { key: letter, label: letter, entries: [] }))
+    sg.entries.push(e)
+  }
+  return [...byKey.values()]
 }
 
 /** Name normalisation used for uniqueness: trimmed, single-spaced. */

@@ -265,3 +265,33 @@ test('Home can be grouped by department; the choice survives a reload (#8)', asy
   )
   expect(await groupNames(page)).toEqual(departments)
 })
+
+test('long Home sections are split into sub-groups, configurable in Manage (#8)', async ({
+  page,
+}) => {
+  await start(page)
+  const section = (name: string) =>
+    page.locator('section', { has: page.getByRole('heading', { level: 2, name }) })
+  const subheaders = (name: string) =>
+    section(name).getByRole('heading', { level: 3 }).allTextContents()
+
+  // default: by the other tag set (departments under locations); short Freezer stays flat
+  expect(await subheaders('Fridge')).toEqual(['Produce', 'Chilled'])
+  expect(await subheaders('Freezer')).toEqual([])
+  expect((await subheaders('Cupboard')).slice(0, 3)).toEqual(['Bakery', 'Pets', 'Produce'])
+
+  await page.getByRole('button', { name: 'Manage' }).click()
+  await page.getByRole('button', { name: 'A–Z' }).click()
+  await page.getByRole('button', { name: 'Back' }).click()
+  expect((await subheaders('Fridge')).slice(0, 2)).toEqual(['A', 'B'])
+  await noHorizontalOverflow(page)
+
+  await page.getByRole('button', { name: 'Manage' }).click()
+  await expect(page.getByRole('button', { name: 'A–Z' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Off' }).click()
+  await page.getByRole('button', { name: 'Back' }).click()
+  expect(await subheaders('Fridge')).toEqual([])
+
+  await page.reload()
+  expect(await subheaders('Fridge')).toEqual([])
+})

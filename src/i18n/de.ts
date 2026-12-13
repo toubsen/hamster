@@ -74,6 +74,11 @@ export const de: Messages = {
   importNote: 'Import ersetzt alles (direkt danach rückgängig machbar).',
   imported: 'Backup importiert',
   importFailed: (msg) => `Import fehlgeschlagen: ${msg}`,
+  subgroups: 'Lange Abschnitte unterteilen',
+  subgroupsNote: (n) =>
+    `Abschnitte auf Zuhause mit mehr als ${n} Artikeln bekommen Zwischenüberschriften.`,
+  subgroupsNone: 'Aus',
+  subgroupsLetter: 'A–Z',
   language: 'Sprache',
   languageNote: 'Ändert nur die App-Texte; Artikel und Tags behalten ihre Namen.',
 
