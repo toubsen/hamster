@@ -339,3 +339,38 @@ test('Back from the Shop tab returns to Home', async ({ page }) => {
   await page.goBack()
   await expect(title(page)).toHaveText('At home')
 })
+
+test('sheets stay above an open keyboard; Done is reachable (#14)', async ({ page }) => {
+  // Playwright has no on-screen keyboard: fake the visual viewport shrinking like one.
+  await page.addInitScript(() => {
+    const vv = new EventTarget() as EventTarget & { height: number; offsetTop: number }
+    vv.height = window.innerHeight
+    vv.offsetTop = 0
+    Object.defineProperty(window, 'visualViewport', { value: vv, configurable: true })
+    ;(window as unknown as { openKeyboard: (h: number) => void }).openKeyboard = (h) => {
+      vv.height = window.innerHeight - h
+      vv.dispatchEvent(new Event('resize'))
+    }
+  })
+  await start(page)
+  await row(page, 'Milk').getByRole('button', { name: 'Edit Milk' }).click()
+  const sheet = page.getByRole('dialog')
+  await sheet.getByLabel('Name').focus()
+  await page.evaluate(() =>
+    (window as unknown as { openKeyboard: (h: number) => void }).openKeyboard(340),
+  )
+
+  const visibleBottom = 780 - 340
+  const done = sheet.getByRole('button', { name: 'Done' })
+  // (retried: the sheet may still be sliding in)
+  await expect(async () => {
+    const box = (await done.boundingBox())!
+    expect(box.y + box.height).toBeLessThanOrEqual(visibleBottom)
+    const sheetBox = (await sheet.boundingBox())!
+    expect(sheetBox.y + sheetBox.height).toBeLessThanOrEqual(visibleBottom + 1)
+  }).toPass()
+  await sheet.getByLabel('Name').fill('Oat milk')
+  await done.click()
+  await expect(sheet).toHaveCount(0)
+  await expect(row(page, 'Oat milk')).toBeVisible()
+})
