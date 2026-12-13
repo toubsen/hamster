@@ -1,3 +1,5 @@
+import type { UnitKey } from '../data/types'
+
 /** English UI strings. The source of truth for keys: other languages must match its shape. */
 export const en = {
   langName: 'English',
@@ -63,6 +65,17 @@ export const en = {
   deleted: (name: string) => `Deleted ${name}`,
   errEmptyName: 'Name cannot be empty',
   errNameExists: (name: string) => `“${name}” already exists`,
+
+  // amounts
+  amount: 'Amount',
+  pieces: 'pcs',
+  units: { g: 'g', kg: 'kg', ml: 'ml', l: 'l', pack: 'pack', bottle: 'bottle', jar: 'jar', can: 'can' } as Record<
+    UnitKey,
+    string
+  >,
+  less: 'Less',
+  more: 'More',
+  clearAmount: 'No amount',
 
   // manage
   hintShopping: 'Order = your walking route through the store.',

@@ -13,6 +13,7 @@ import {
 } from './collections'
 import { cleanName, findByName, moveInList, nextPosition, plain, sortTags } from './queries'
 import type { Item, ItemTag, Snapshot, Tag } from './types'
+import type { Amount } from './amount'
 import { parseBackup, toBackup } from './backup'
 
 export type Undo = () => void
@@ -75,6 +76,11 @@ export function toggleNeeded(id: string) {
   if (item) patchItem(id, { needed: !item.needed })
 }
 
+/** Set or clear (undefined) the amount to buy. */
+export function setAmount(id: string, amount: Amount | undefined) {
+  patchItem(id, { qty: amount?.qty, unit: amount?.unit })
+}
+
 /** Tick off in the store. Returns undo. */
 export function markBought(id: string): Undo {
   const item = itemsCollection.get(id)
@@ -88,15 +94,17 @@ export function markBought(id: string): Undo {
  * Quick add: an existing name (case-insensitive) is marked needed,
  * otherwise a new needed item is created.
  */
-export function addOrNeed(rawName: string): { item: Item; created: boolean } | undefined {
+export function addOrNeed(rawName: string, amount?: Amount): { item: Item; created: boolean } | undefined {
   const name = cleanName(rawName)
   if (!name) return undefined
   const existing = findByName(itemsCollection.values(), name)
+  // Without an amount the item keeps its sticky (usual) amount.
+  const amountPatch = amount ? { qty: amount.qty, unit: amount.unit } : {}
   if (existing) {
-    patchItem(existing.id, { needed: true })
+    patchItem(existing.id, { needed: true, ...amountPatch })
     return { item: existing, created: false }
   }
-  const item: Item = { id: uuid(), name, needed: true, updatedAt: now() }
+  const item: Item = { id: uuid(), name, needed: true, ...amountPatch, updatedAt: now() }
   track(itemsCollection.insert(item))
   return { item, created: true }
 }

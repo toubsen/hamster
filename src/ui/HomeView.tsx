@@ -41,6 +41,7 @@ export function HomeView({
                   key={item.id}
                   item={item}
                   highlight={item.needed}
+                  showAmount={item.needed}
                   onTap={() => toggleNeeded(item.id)}
                   onMore={() => onEdit(item.id)}
                 />

@@ -139,3 +139,15 @@ describe('json export/import', () => {
     await expect(A.importJson('{}')).rejects.toThrow('Not a Hamster backup')
   })
 })
+
+describe('amounts', () => {
+  it('quick add sets an amount; without one the usual amount is kept, also after buying', () => {
+    A.addOrNeed('Pasta', { qty: 500, unit: 'g' })
+    expect(byName('Pasta')).toMatchObject({ needed: true, qty: 500, unit: 'g' })
+    A.markBought(byName('Pasta').id)
+    A.addOrNeed('pasta')
+    expect(byName('Pasta')).toMatchObject({ needed: true, qty: 500, unit: 'g' })
+    A.setAmount(byName('Pasta').id, undefined)
+    expect(byName('Pasta').qty).toBeUndefined()
+  })
+})

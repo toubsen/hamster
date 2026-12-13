@@ -1,5 +1,6 @@
 import type { Snapshot } from './types'
 import { plain } from './queries'
+import { isUnitKey } from './amount'
 
 export const BACKUP_FORMAT = 'hamster-backup'
 export const BACKUP_VERSION = 1
@@ -60,10 +61,13 @@ export function parseBackup(text: string): Snapshot {
       sortOrder: 0,
       ...withUpdatedAt(r),
     })),
-    items: list('items', (r) => str(r, 'id') && str(r, 'name')).map((r) => ({
-      needed: false,
-      ...withUpdatedAt(r),
-    })),
+    items: list('items', (r) => str(r, 'id') && str(r, 'name')).map((r) => {
+      const row = { needed: false, ...withUpdatedAt(r) } as Record<string, unknown>
+      // drop malformed amounts instead of failing the import
+      if (!(typeof row.qty === 'number' && row.qty > 0)) delete row.qty
+      if (!isUnitKey(row.unit)) delete row.unit
+      return row
+    }),
     itemTags: list(
       'itemTags',
       (r) => str(r, 'id') && str(r, 'itemId') && str(r, 'tagId') && str(r, 'tagSetId'),
@@ -71,7 +75,7 @@ export function parseBackup(text: string): Snapshot {
     locationChecks: list('locationChecks', (r) => str(r, 'tagId') && str(r, 'lastChecked')).map(
       withUpdatedAt,
     ),
-  } as Snapshot
+  } as unknown as Snapshot
 
   // Drop links pointing at missing rows rather than failing the whole import.
   const itemIds = new Set(snapshot.items.map((i) => i.id))

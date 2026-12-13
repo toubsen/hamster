@@ -1,6 +1,7 @@
 import { useT } from '../i18n'
 import { useMemo, useState } from 'react'
-import { type RenameError, deleteItem, moveItemInTag, renameItem, setItemTag, setNeeded } from '../data/actions'
+import { AmountEditor } from './AmountEditor'
+import { type RenameError, setAmount, deleteItem, moveItemInTag, renameItem, setItemTag, setNeeded } from '../data/actions'
 import { useHomeGroups, useItemTagMap, useItems, useTagSets } from '../data/hooks'
 import { Sheet } from './Sheet'
 import { TagPicker } from './TagPicker'
@@ -61,6 +62,11 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
         <input type="checkbox" checked={item.needed} onChange={(e) => setNeeded(item.id, e.target.checked)} />
         <span>{t.onShoppingList}</span>
       </label>
+
+      <AmountEditor
+        value={item.qty ? { qty: item.qty, unit: item.unit } : undefined}
+        onChange={(a) => setAmount(item.id, a)}
+      />
 
       {tagSets.map((ts) => (
         <TagPicker

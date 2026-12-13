@@ -6,6 +6,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { de } from './de'
 import { en, type Messages } from './en'
+import type { UnitKey } from '../data/types'
 
 export const LANGS = { en, de } as const
 export type Lang = keyof typeof LANGS
@@ -57,3 +58,19 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
 export const useI18n = () => useContext(I18nContext)
 /** Shorthand: the current message object. */
 export const useT = () => useContext(I18nContext).t
+
+/** "2×", "500 g", "1,5 l" – localized. */
+export function formatAmount(
+  lang: Lang,
+  t: Messages,
+  amount: { qty?: number; unit?: UnitKey } | undefined,
+): string | undefined {
+  if (!amount?.qty) return undefined
+  const n = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(amount.qty)
+  return amount.unit ? `${n} ${t.units[amount.unit]}` : `${n}×`
+}
+
+export function useFormatAmount() {
+  const { lang, t } = useContext(I18nContext)
+  return useCallback((a: { qty?: number; unit?: UnitKey } | undefined) => formatAmount(lang, t, a), [lang, t])
+}

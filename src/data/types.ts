@@ -26,10 +26,20 @@ export interface Tag {
   updatedAt: string
 }
 
+/** Fixed unit keys; display names come from i18n. No unit = pieces. */
+export type UnitKey = 'g' | 'kg' | 'ml' | 'l' | 'pack' | 'bottle' | 'jar' | 'can'
+
 export interface Item {
   id: string
   name: string
   needed: boolean
+  /**
+   * How much to buy next time. Sticky: kept after buying, so it doubles as
+   * the usual amount. Undefined = no amount given.
+   */
+  qty?: number
+  /** Unit for qty; undefined = pieces. */
+  unit?: UnitKey
   lastBought?: string
   updatedAt: string
 }

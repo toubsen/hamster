@@ -59,6 +59,13 @@ export const de: Messages = {
   errEmptyName: 'Der Name darf nicht leer sein',
   errNameExists: (name) => `„${name}“ gibt es schon`,
 
+  amount: 'Menge',
+  pieces: 'Stk.',
+  units: { g: 'g', kg: 'kg', ml: 'ml', l: 'l', pack: 'Pck.', bottle: 'Fl.', jar: 'Glas', can: 'Dose' },
+  less: 'Weniger',
+  more: 'Mehr',
+  clearAmount: 'Keine Menge',
+
   hintShopping: 'Reihenfolge = dein Weg durch den Laden.',
   hintHome: 'Gruppiert die Ansichten Zuhause und Prüfen.',
   newTag: (setLabel) => `${setLabel} hinzufügen…`,

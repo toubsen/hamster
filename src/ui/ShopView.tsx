@@ -31,6 +31,7 @@ export function ShopView({ onEdit }: { onEdit: (itemId: string) => void }) {
                 key={item.id}
                 item={item}
                 highlight={false}
+                showAmount
                 onTap={() => {
                   const undo = markBought(item.id)
                   toast(t.bought(item.name), undo)

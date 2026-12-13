@@ -2,6 +2,7 @@ import { useT } from '../i18n'
 import type { ReactNode } from 'react'
 import type { Item } from '../data/types'
 import { useLongPress } from './useLongPress'
+import { useFormatAmount } from '../i18n'
 
 /** A big tappable row. Long-press or the ⋯ button opens the editor. */
 export function ItemRow({
@@ -9,16 +10,20 @@ export function ItemRow({
   onTap,
   onMore,
   highlight,
+  showAmount,
   trailing,
 }: {
   item: Item
   onTap: () => void
   onMore?: () => void
   highlight?: boolean
+  /** Show the amount badge (Shop: always, Home: when needed). */
+  showAmount?: boolean
   trailing?: ReactNode
 }) {
   const press = useLongPress(onTap, onMore)
   const t = useT()
+  const amount = useFormatAmount()(showAmount ? item : undefined)
   return (
     <li className={`row${highlight ? ' row-needed' : ''}`}>
       <button className="row-main" aria-pressed={highlight} {...press}>
@@ -26,6 +31,7 @@ export function ItemRow({
           {highlight ? '●' : '○'}
         </span>
         <span className="row-name">{item.name}</span>
+        {amount && <span className="amount">{amount}</span>}
         {trailing}
       </button>
       {onMore && (

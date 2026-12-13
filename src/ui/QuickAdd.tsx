@@ -1,4 +1,5 @@
-import { useT } from '../i18n'
+import { useFormatAmount, useT } from '../i18n'
+import { parseQuickAdd, type Amount } from '../data/amount'
 import { useMemo, useRef, useState } from 'react'
 import { addOrNeed } from '../data/actions'
 import { useItems } from '../data/hooks'
@@ -14,19 +15,30 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
   const toast = useToast()
   const t = useT()
 
-  const suggestions = useMemo(() => matchItems(items, text), [items, text])
-  const exact = findByName(items, text)
-  const trimmed = text.trim()
+  const fmt = useFormatAmount()
+
+  // "2 Milch" / "Mehl 1 kg" -> name + amount. A full existing name wins
+  // (so an item called "Müllbeutel 35 l" is not read as 35 litres).
+  const parsed = useMemo(
+    () => (findByName(items, text) ? { name: text.trim() } : parseQuickAdd(text)),
+    [items, text],
+  )
+  const amount: Amount | undefined = parsed.amount
+  const amountLabel = fmt(amount)
+  const suggestions = useMemo(() => matchItems(items, parsed.name), [items, parsed.name])
+  const exact = findByName(items, parsed.name)
+  const trimmed = parsed.name
 
   function submit(name: string) {
-    const result = addOrNeed(name)
+    const result = addOrNeed(name, amount)
     if (!result) return
     setText('')
     if (result.created) {
       inputRef.current?.blur()
       onCreated(result.item.id)
     } else {
-      toast(t.addedToList(result.item.name))
+      const label = fmt(amount ?? result.item)
+      toast(t.addedToList(label ? `${result.item.name} (${label})` : result.item.name))
       inputRef.current?.focus()
     }
   }
@@ -39,7 +51,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
         onSubmit={(e) => {
           e.preventDefault()
           // Enter picks an exact match, else the single suggestion, else creates.
-          submit(exact?.name ?? (suggestions.length === 1 ? suggestions[0]!.name : text))
+          submit(exact?.name ?? (suggestions.length === 1 ? suggestions[0]!.name : parsed.name))
         }}
       >
         <input
@@ -68,7 +80,10 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
           {suggestions.map((s) => (
             <li key={s.id}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => submit(s.name)}>
-                <span>{s.name}</span>
+                <span>
+                  {s.name}
+                  {amountLabel && <span className="amount">{amountLabel}</span>}
+                </span>
                 {s.needed && <span className="badge">{t.onList}</span>}
               </button>
             </li>
@@ -79,9 +94,10 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
                 type="button"
                 className="suggest-new"
                 onMouseDown={(e) => e.preventDefault()}
-                onClick={() => submit(text)}
+                onClick={() => submit(parsed.name)}
               >
                 {t.addNew(trimmed)}
+                {amountLabel && <span className="amount">{amountLabel}</span>}
               </button>
             </li>
           )}

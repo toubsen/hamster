@@ -48,8 +48,9 @@ To add a language: copy `src/i18n/de.ts` (TypeScript enforces every key),
 register it in `src/i18n/index.tsx`, add `src/data/seeds/<lang>.json` and
 register it in `src/data/seed.ts`.
 
-Seed format: Each item may name a tag per tag set by its key,
-e.g. `{ "name": "Milk", "department": "Dairy", "location": "Fridge" }`.
+Seed format (optional `qty` and `unit`, one of g, kg, ml, l, pack, bottle,
+jar, can; no unit = pieces): Each item may name a tag per tag set by its key,
+e.g. `{ "name": "Milk", "department": "Dairy", "location": "Fridge", "qty": 2 }`.
 Tag order in the file is the initial sort order (departments = walking
 route). The seed is only used when the local database is empty; on an
 existing install use Manage → Import instead.

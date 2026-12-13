@@ -1,4 +1,5 @@
 import type { ItemTag, Snapshot, Tag, TagSet, TagSetUi } from './types'
+import { isUnitKey } from './amount'
 import deSeed from './seeds/de.json'
 import enSeed from './seeds/en.json'
 
@@ -12,7 +13,12 @@ export interface SeedFile {
     tags: string[]
   }>
   /** Extra keys are tag set keys mapping to a tag label, e.g. "department": "Dairy". */
-  items: Array<{ name: string; needed?: boolean } & Record<string, string | boolean | undefined>>
+  items: Array<
+    { name: string; needed?: boolean; qty?: number; unit?: string } & Record<
+      string,
+      string | number | boolean | undefined
+    >
+  >
 }
 
 /** Example lists per language code (keep in sync with src/i18n). */
@@ -57,7 +63,17 @@ export function buildSeed(
   const itemTags: ItemTag[] = []
   const nextPos = new Map<string, number>()
   for (const entry of seed.items) {
-    const item = { id: uuid(), name: entry.name, needed: entry.needed ?? false, updatedAt: now }
+    if (entry.unit !== undefined && !isUnitKey(entry.unit)) {
+      throw new Error(`Seed item "${entry.name}": unknown unit "${entry.unit}"`)
+    }
+    const item: Snapshot['items'][number] = {
+      id: uuid(),
+      name: entry.name,
+      needed: entry.needed ?? false,
+      ...(typeof entry.qty === 'number' && entry.qty > 0 ? { qty: entry.qty } : {}),
+      ...(isUnitKey(entry.unit) ? { unit: entry.unit } : {}),
+      updatedAt: now,
+    }
     items.push(item)
     for (const [setKey, labels] of tagIndex) {
       const label = entry[setKey]

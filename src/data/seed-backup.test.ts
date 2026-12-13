@@ -58,3 +58,22 @@ describe('backup', () => {
     expect(parsed.itemTags.every((l) => parsed.items.some((i) => i.id === l.itemId))).toBe(true)
   })
 })
+
+describe('amounts', () => {
+  it('seed amounts and units are carried over', () => {
+    const s = buildSeed(seeds.de!)
+    expect(s.items.find((i) => i.name === 'Essiggurken')).toMatchObject({ qty: 4, unit: 'jar' })
+    expect(s.items.find((i) => i.name === 'Milch')).toMatchObject({ qty: 2 })
+    expect(s.items.find((i) => i.name === 'Milch')!.unit).toBeUndefined()
+  })
+
+  it('import drops malformed amounts', () => {
+    const b = toBackup(buildSeed(seeds.en!))
+    Object.assign(b.items[0]!, { qty: 'lots', unit: 'bucket' })
+    Object.assign(b.items[1]!, { qty: 1.5, unit: 'kg' })
+    const parsed = parseBackup(JSON.stringify(b))
+    expect(parsed.items[0]!.qty).toBeUndefined()
+    expect(parsed.items[0]!.unit).toBeUndefined()
+    expect(parsed.items[1]).toMatchObject({ qty: 1.5, unit: 'kg' })
+  })
+})

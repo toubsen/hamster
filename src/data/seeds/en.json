@@ -31,6 +31,7 @@
       },
       "tags": [
         "Fridge",
+        "Freezer",
         "Pantry"
       ]
     }
@@ -134,7 +135,8 @@
     {
       "name": "Zucchini",
       "department": "Produce",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 3
     },
     {
       "name": "Plums",
@@ -169,7 +171,8 @@
     {
       "name": "Aubergine",
       "department": "Produce",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 1
     },
     {
       "name": "Red onions",
@@ -244,7 +247,8 @@
     {
       "name": "Chocolate eggs",
       "department": "Breakfast & snacks",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 3
     },
     {
       "name": "Chocolate sticks",
@@ -279,7 +283,8 @@
     {
       "name": "White cheese",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 4
     },
     {
       "name": "Fruit yoghurt",
@@ -324,17 +329,20 @@
     {
       "name": "Milk",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 2
     },
     {
       "name": "Eggs",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 20
     },
     {
       "name": "Butter",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 6
     },
     {
       "name": "Parmesan",
@@ -349,12 +357,14 @@
     {
       "name": "Grated cheese",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 3
     },
     {
       "name": "Yeast",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 2
     },
     {
       "name": "Chicken breast",
@@ -384,7 +394,8 @@
     {
       "name": "Mascarpone",
       "department": "Chilled",
-      "location": "Fridge"
+      "location": "Fridge",
+      "qty": 4
     },
     {
       "name": "Mozzarella",
@@ -399,7 +410,8 @@
     {
       "name": "Long-life milk",
       "department": "Pantry",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 2
     },
     {
       "name": "Long-life cream",
@@ -424,12 +436,16 @@
     {
       "name": "Peas & carrots (jar)",
       "department": "Pantry",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 2,
+      "unit": "jar"
     },
     {
       "name": "Pickles",
       "department": "Pantry",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 4,
+      "unit": "jar"
     },
     {
       "name": "Pasta",
@@ -464,12 +480,16 @@
     {
       "name": "Organic wheat flour",
       "department": "Pantry",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 2,
+      "unit": "kg"
     },
     {
       "name": "Organic rye flour",
       "department": "Pantry",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 2,
+      "unit": "kg"
     },
     {
       "name": "Vanilla sugar",
@@ -494,7 +514,9 @@
     {
       "name": "Sunflower oil",
       "department": "Pantry",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 2,
+      "unit": "bottle"
     },
     {
       "name": "Bread spice",
@@ -544,7 +566,9 @@
     {
       "name": "Kitchen roll",
       "department": "Cleaning & paper",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 3,
+      "unit": "pack"
     },
     {
       "name": "Bin bags 35 l",
@@ -564,12 +588,14 @@
     {
       "name": "Still water",
       "department": "Drinks",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 3
     },
     {
       "name": "Sparkling water",
       "department": "Drinks",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 3
     },
     {
       "name": "Peach juice",
@@ -584,7 +610,9 @@
     {
       "name": "Capri-Sun",
       "department": "Drinks",
-      "location": "Pantry"
+      "location": "Pantry",
+      "qty": 4,
+      "unit": "pack"
     },
     {
       "name": "Cola",
@@ -594,12 +622,12 @@
     {
       "name": "Ice cream",
       "department": "Frozen",
-      "location": "Fridge"
+      "location": "Freezer"
     },
     {
       "name": "Fish fingers",
       "department": "Frozen",
-      "location": "Fridge"
+      "location": "Freezer"
     },
     {
       "name": "Red cake glaze",

@@ -31,6 +31,7 @@
       },
       "tags": [
         "Kühlschrank",
+        "Tiefkühler",
         "Vorratskammer"
       ]
     }
@@ -134,7 +135,8 @@
     {
       "name": "Zucchini",
       "department": "Gemüse",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 3
     },
     {
       "name": "Pflaumen",
@@ -169,7 +171,8 @@
     {
       "name": "Aubergine",
       "department": "Gemüse",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 1
     },
     {
       "name": "Rote Zwiebeln",
@@ -244,7 +247,8 @@
     {
       "name": "Schoko-Eier",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 3
     },
     {
       "name": "Schokostäbchen",
@@ -279,7 +283,8 @@
     {
       "name": "Weißer Käse",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 4
     },
     {
       "name": "Fruchtjoghurt",
@@ -324,17 +329,20 @@
     {
       "name": "Milch",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 2
     },
     {
       "name": "Eier",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 20
     },
     {
       "name": "Butter",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 6
     },
     {
       "name": "Parmesan",
@@ -349,12 +357,14 @@
     {
       "name": "Geriebener Käse",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 3
     },
     {
       "name": "Hefe",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 2
     },
     {
       "name": "Hähnchenbrust",
@@ -384,7 +394,8 @@
     {
       "name": "Mascarpone",
       "department": "Kühlregal",
-      "location": "Kühlschrank"
+      "location": "Kühlschrank",
+      "qty": 4
     },
     {
       "name": "Mozzarella",
@@ -399,7 +410,8 @@
     {
       "name": "H-Milch",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 2
     },
     {
       "name": "H-Sahne",
@@ -424,12 +436,16 @@
     {
       "name": "Erbsen & Möhren (Glas)",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 2,
+      "unit": "jar"
     },
     {
       "name": "Essiggurken",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 4,
+      "unit": "jar"
     },
     {
       "name": "Nudeln",
@@ -464,12 +480,16 @@
     {
       "name": "Mehl Bio Weizen",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 2,
+      "unit": "kg"
     },
     {
       "name": "Mehl Bio Roggen",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 2,
+      "unit": "kg"
     },
     {
       "name": "Vanillinzucker",
@@ -494,7 +514,9 @@
     {
       "name": "Sonnenblumenöl",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 2,
+      "unit": "bottle"
     },
     {
       "name": "Brotgewürz",
@@ -544,7 +566,9 @@
     {
       "name": "Küchenrolle",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 3,
+      "unit": "pack"
     },
     {
       "name": "Müllbeutel 35 l",
@@ -564,12 +588,14 @@
     {
       "name": "Wasser still",
       "department": "Getränke",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 3
     },
     {
       "name": "Sprudel",
       "department": "Getränke",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 3
     },
     {
       "name": "Pfirsichsaft",
@@ -584,7 +610,9 @@
     {
       "name": "Capri-Sonne",
       "department": "Getränke",
-      "location": "Vorratskammer"
+      "location": "Vorratskammer",
+      "qty": 4,
+      "unit": "pack"
     },
     {
       "name": "Spezi / Cola",
@@ -594,12 +622,12 @@
     {
       "name": "Eis",
       "department": "TK",
-      "location": "Kühlschrank"
+      "location": "Tiefkühler"
     },
     {
       "name": "Fischstäbchen",
       "department": "TK",
-      "location": "Kühlschrank"
+      "location": "Tiefkühler"
     },
     {
       "name": "Tortenguss rot",
