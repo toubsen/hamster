@@ -215,57 +215,24 @@ test('a new item is shown once its location is picked', async ({ page }) => {
   await expect(row(page, 'Mystery thing')).toBeInViewport({ ratio: 1 })
 })
 
-test('settings and section header stay visible while scrolling (#7)', async ({ page }) => {
+test('jump bar marks the current section; settings stay reachable (#7)', async ({ page }) => {
   await start(page)
-  // scroll to the end of the list: deep inside the Cupboard section
-  await row(page, 'Grated lemon zest').scrollIntoViewIfNeeded()
-  await expect(row(page, 'Grated lemon zest')).toBeInViewport()
+  const bar = page.getByRole('navigation', { name: 'Jump to section' })
+  const chip = (name: string) => bar.getByRole('button', { name: new RegExp(name) })
+  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'false')
+
+  await chip('Cupboard').click()
+  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Cupboard')).toBeInViewport({ ratio: 1 })
+  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'false')
   await expect(page.getByRole('button', { name: 'Manage' })).toBeInViewport()
 
-  // Cupboard's header is pinned right below the sticky bar
-  const stickyBottom = await page
-    .getByTestId('sticky-top')
-    .evaluate((el) => el.getBoundingClientRect().bottom)
-  const header = page.getByRole('heading', { level: 2, name: 'Cupboard' })
-  await expect(header).toBeInViewport()
-  const top = await header.evaluate((el) => el.closest('header')!.getBoundingClientRect().top)
-  expect(Math.abs(top - stickyBottom)).toBeLessThanOrEqual(1)
-  // and the other headers are scrolled away
-  await expect(page.getByRole('heading', { level: 2, name: 'Fridge' })).not.toBeInViewport()
+  await row(page, 'Grated lemon zest').scrollIntoViewIfNeeded()
+  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'true')
+  await expect(page.getByRole('button', { name: 'Manage' })).toBeInViewport()
+
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
   await noHorizontalOverflow(page)
-})
-
-test('"+" on a section header adds a new item there (#7)', async ({ page }) => {
-  await start(page)
-  const input = page.getByRole('textbox', { name: 'Add item' })
-  await page.getByRole('button', { name: 'Add item to Freezer' }).click()
-  await expect(input).toBeFocused()
-  await expect(input).toHaveAttribute('placeholder', 'Freezer: add…')
-
-  await input.fill('Mystery thing')
-  await expect(
-    page
-      .getByTestId('suggestions')
-      .getByRole('button', { name: '+ Add “Mystery thing” (Freezer)' }),
-  ).toBeVisible()
-  await page.keyboard.press('Enter')
-  const sheet = page.getByRole('dialog')
-  await expect(sheet.getByRole('button', { name: 'Freezer', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
-  await sheet.getByRole('button', { name: 'Done' }).click()
-  const freezer = page.locator('section', {
-    has: page.getByRole('heading', { level: 2, name: 'Freezer' }),
-  })
-  await expect(freezer.getByTestId('item-name').getByText('Mystery thing')).toBeVisible()
-  await expect(input).toHaveAttribute('placeholder', 'Add item…')
-})
-
-test('"+" without typing anything leaves no target behind', async ({ page }) => {
-  await start(page)
-  const input = page.getByRole('textbox', { name: 'Add item' })
-  await page.getByRole('button', { name: 'Add item to Fridge' }).click()
-  await input.blur()
-  await expect(input).toHaveAttribute('placeholder', 'Add item…')
 })

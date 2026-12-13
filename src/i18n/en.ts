@@ -23,9 +23,6 @@ export const en = {
   clear: 'Clear',
   onList: 'on list',
   addNew: (name: string) => `+ Add “${name}”`,
-  addNewTo: (name: string, place: string) => `+ Add “${name}” (${place})`,
-  addToPlaceholder: (place: string) => `${place}: add…`,
-  addToLabel: (place: string) => `Add item to ${place}`,
   addedToList: (name: string) => `${name} added to the list`,
 
   // home
