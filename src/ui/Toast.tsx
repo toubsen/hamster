@@ -1,0 +1,52 @@
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+
+interface ToastState {
+  id: number
+  message: string
+  undo?: () => void
+}
+
+type Show = (message: string, undo?: () => void) => void
+
+const ToastContext = createContext<Show>(() => {})
+
+export const useToast = () => useContext(ToastContext)
+
+const DURATION = 5000
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toast, setToast] = useState<ToastState | null>(null)
+  const nextId = useRef(0)
+
+  const show = useCallback<Show>((message, undo) => {
+    setToast({ id: ++nextId.current, message, undo })
+  }, [])
+
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast((cur) => (cur?.id === toast.id ? null : cur)), DURATION)
+    return () => clearTimeout(t)
+  }, [toast])
+
+  return (
+    <ToastContext.Provider value={show}>
+      {children}
+      {toast && (
+        <div className="toast" role="status" key={toast.id}>
+          <span className="toast-msg">{toast.message}</span>
+          {toast.undo && (
+            <button
+              className="toast-undo"
+              onClick={() => {
+                toast.undo?.()
+                setToast(null)
+              }}
+            >
+              Undo
+            </button>
+          )}
+        </div>
+      )}
+    </ToastContext.Provider>
+  )
+}
