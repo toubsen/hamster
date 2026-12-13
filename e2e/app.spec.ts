@@ -214,3 +214,25 @@ test('a new item is shown once its location is picked', async ({ page }) => {
   await sheet.getByRole('button', { name: 'Done' }).click()
   await expect(row(page, 'Mystery thing')).toBeInViewport({ ratio: 1 })
 })
+
+test('jump bar marks the current section; settings stay reachable (#7)', async ({ page }) => {
+  await start(page)
+  const bar = page.getByRole('navigation', { name: 'Jump to section' })
+  const chip = (name: string) => bar.getByRole('button', { name: new RegExp(name) })
+  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'false')
+
+  await chip('Cupboard').click()
+  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Cupboard')).toBeInViewport({ ratio: 1 })
+  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'false')
+  await expect(page.getByRole('button', { name: 'Manage' })).toBeInViewport()
+
+  await row(page, 'Grated lemon zest').scrollIntoViewIfNeeded()
+  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'true')
+  await expect(page.getByRole('button', { name: 'Manage' })).toBeInViewport()
+
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
+  await noHorizontalOverflow(page)
+})

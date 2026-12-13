@@ -43,13 +43,17 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
             <ManageView onClose={() => setManage(false)} />
           ) : (
             <>
-              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
-                <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
-                  ⚙
-                </IconButton>
-              </TopBar>
+              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop} />
               <div data-sticky-top data-testid="sticky-top" className="sticky top-0 z-10 bg-bg">
-                <QuickAdd onCreated={setNewItemId} onPicked={show} />
+                {/* Settings sit in the sticky bar so they stay reachable while scrolling. */}
+                <div className="flex items-center pr-1">
+                  <div className="min-w-0 flex-1">
+                    <QuickAdd onCreated={setNewItemId} onPicked={show} />
+                  </div>
+                  <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
+                    ⚙
+                  </IconButton>
+                </div>
                 {tab === 'home' && <JumpBar />}
               </div>
               <main>
