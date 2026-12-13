@@ -14,7 +14,14 @@ const title = (page: Page) => page.getByRole('heading', { level: 1 })
 test('first run in German offers the example list', async ({ page }) => {
   await start(page, 'de')
   await expect(title(page)).toHaveText('Zuhause')
-  expect(await groupNames(page)).toEqual(['Kühlschrank', 'Tiefkühler', 'Vorratsschrank'])
+  expect(await groupNames(page)).toEqual([
+    'Anrichte',
+    'Kühlschrank',
+    'Tiefkühler',
+    'Vorratsschrank',
+    'Getränkelager',
+    'Vorratskeller',
+  ])
   await noHorizontalOverflow(page)
 })
 
@@ -22,7 +29,14 @@ test('first run with an empty list keeps the tags', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Start with an empty list' }).click()
   await expect(page.getByTestId('item-row')).toHaveCount(0)
-  expect(await groupNames(page)).toEqual(['Fridge', 'Freezer', 'Cupboard'])
+  expect(await groupNames(page)).toEqual([
+    'Counter',
+    'Fridge',
+    'Freezer',
+    'Cupboard',
+    'Drinks storage',
+    'Cellar',
+  ])
 })
 
 test('home → shop → bought with undo', async ({ page }) => {
@@ -78,7 +92,14 @@ test('quick add parses amounts and offers the tag sheet for new items', async ({
 test('jump bar scrolls to a location and counts needed items', async ({ page }) => {
   await start(page)
   const bar = page.getByRole('navigation', { name: 'Jump to section' })
-  await expect(bar.getByRole('button')).toHaveText(['Fridge', 'Freezer', 'Cupboard'])
+  await expect(bar.getByRole('button')).toHaveText([
+    'Counter',
+    'Fridge',
+    'Freezer',
+    'Cupboard',
+    'Drinks storage',
+    'Cellar',
+  ])
 
   await toggle(page, 'Milk').click()
   await toggle(page, 'Butter').click()
@@ -129,8 +150,8 @@ test('manage: reordering departments changes the shop route', async ({ page }) =
   await toggle(page, 'Bread').click()
   await page.getByRole('button', { name: 'Manage' }).click()
   await noHorizontalOverflow(page)
-  // move Chilled up until it is first
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Move Chilled up' }).click()
+  // move Chilled (4th in the route) up until it is first
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Move Chilled up' }).click()
   await page.getByRole('button', { name: 'Back' }).click()
   await page.getByRole('button', { name: /Shop/ }).click()
   expect(await groupNames(page)).toEqual(['Chilled', 'Bakery'])
@@ -222,21 +243,23 @@ test('jump bar marks the current section; settings stay reachable (#7)', async (
   await start(page)
   const bar = page.getByRole('navigation', { name: 'Jump to section' })
   const chip = (name: string) => bar.getByRole('button', { name: new RegExp(name) })
-  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Counter')).toHaveAttribute('aria-current', 'true')
   await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'false')
 
   await chip('Cupboard').click()
   await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'true')
   await expect(chip('Cupboard')).toBeInViewport({ ratio: 1 })
-  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'false')
+  await expect(chip('Counter')).toHaveAttribute('aria-current', 'false')
   await expect(page.getByRole('button', { name: 'Manage' })).toBeInViewport()
 
-  await row(page, 'Grated lemon zest').scrollIntoViewIfNeeded()
-  await expect(chip('Cupboard')).toHaveAttribute('aria-current', 'true')
+  // the very end of the list: the last section (Cellar)
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(chip('Cellar')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Cellar')).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('button', { name: 'Manage' })).toBeInViewport()
 
   await page.evaluate(() => window.scrollTo(0, 0))
-  await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
+  await expect(chip('Counter')).toHaveAttribute('aria-current', 'true')
   await noHorizontalOverflow(page)
 })
 
@@ -247,16 +270,27 @@ test('Home can be grouped by department; the choice survives a reload (#8)', asy
     'aria-pressed',
     'true',
   )
-  expect(await groupNames(page)).toEqual(['Fridge', 'Freezer', 'Cupboard'])
+  expect(await groupNames(page)).toEqual([
+    'Counter',
+    'Fridge',
+    'Freezer',
+    'Cupboard',
+    'Drinks storage',
+    'Cellar',
+  ])
   // items are A–Z inside a group
   const freezer = page.locator('section', {
     has: page.getByRole('heading', { level: 2, name: 'Freezer' }),
   })
-  await expect(freezer.getByTestId('item-name')).toHaveText(['Fish fingers', 'Ice cream'])
+  await expect(freezer.getByTestId('item-name')).toHaveText([
+    'Fish fingers',
+    'Frozen pizza',
+    'Ice cream',
+  ])
 
   await groupBy.getByRole('button', { name: 'Department' }).click()
   const departments = await groupNames(page)
-  expect(departments.slice(0, 3)).toEqual(['Bakery', 'Pets', 'Produce'])
+  expect(departments.slice(0, 3)).toEqual(['Bakery', 'Fruit & veg', 'Breakfast & snacks'])
   const bar = page.getByRole('navigation', { name: 'Jump to section' })
   await expect(bar.getByRole('button').first()).toHaveText('Bakery')
   await noHorizontalOverflow(page)
@@ -279,9 +313,15 @@ test('long Home sections are split into sub-groups, configurable in Manage (#8)'
     section(name).getByRole('heading', { level: 3 }).allTextContents()
 
   // default: by the other tag set (departments under locations); short Freezer stays flat
-  expect(await subheaders('Fridge')).toEqual(['Produce', 'Chilled'])
+  expect(await subheaders('Fridge')).toEqual(['Fruit & veg', 'Chilled'])
   expect(await subheaders('Freezer')).toEqual([])
-  expect((await subheaders('Cupboard')).slice(0, 3)).toEqual(['Bakery', 'Pets', 'Produce'])
+  expect(await subheaders('Cupboard')).toEqual([
+    'Bakery',
+    'Fruit & veg',
+    'Breakfast & snacks',
+    'Pantry',
+    'Other',
+  ])
 
   await page.getByRole('button', { name: 'Manage' }).click()
   await page.getByRole('button', { name: 'A–Z' }).click()

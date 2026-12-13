@@ -79,8 +79,9 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
   components: add a key (functions for plurals/interpolation).
 - Data layer returns codes, not text (e.g. `RenameError`), the UI phrases them.
 - Example lists: `src/data/seeds/{de,en}.json` are aligned item by item (same
-  order, same departments/locations); a test checks this. DE is curated from
-  the owner's real Google Keep list. Seeds load only into an empty database
+  order, same departments/locations); a test checks this. DE is the owner's
+  real list, generated from a backup with `scripts/seed-from-backup.mjs`
+  (EN translated by hand, same order). Seeds load only into an empty database
   (first-run welcome screen). Tests use `src/data/test-seed.json`, not the
   shipped seeds, so the seeds can change freely.
 
