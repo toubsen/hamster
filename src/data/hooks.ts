@@ -7,7 +7,14 @@ import {
   tagSetsCollection,
   tagsCollection,
 } from './collections'
-import { findTagSet, groupByTag, sortTags, type Group } from './queries'
+import {
+  findTagSet,
+  groupByTag,
+  sortTags,
+  withSubgroups,
+  type Group,
+  type SubgroupMode,
+} from './queries'
 import type { Item, ItemTag, Tag, TagSet } from './types'
 
 const EMPTY: never[] = []
@@ -37,17 +44,28 @@ export function useTags(tagSetId: string | undefined): Tag[] {
 }
 
 /**
- * Home: every item grouped by the given tag set. Empty groups are kept for
- * the tag set meant for Home (locations), so a new list shows its places.
+ * Home: every item grouped by the given tag set, long groups optionally split
+ * into sub-groups. Empty groups are kept for the tag set meant for Home
+ * (locations), so a new list shows its places.
  */
-export function useHomeGroups(groupBy: TagSet | undefined): Group[] {
+export function useHomeGroups(
+  groupBy: TagSet | undefined,
+  subgroups: { mode: SubgroupMode; by: TagSet | undefined } = { mode: 'none', by: undefined },
+): Group[] {
   const items = useItems()
   const itemTags = useItemTags()
   const tags = useAllTags()
   const includeEmpty = groupBy?.ui.groupsView === 'home'
+  const { mode, by } = subgroups
   return useMemo(
-    () => groupByTag({ items, itemTags, tags, tagSetId: groupBy?.id, includeEmpty }),
-    [items, itemTags, tags, groupBy?.id, includeEmpty],
+    () =>
+      withSubgroups(groupByTag({ items, itemTags, tags, tagSetId: groupBy?.id, includeEmpty }), {
+        mode,
+        itemTags,
+        tags,
+        tagSetId: by?.id,
+      }),
+    [items, itemTags, tags, groupBy?.id, includeEmpty, mode, by?.id],
   )
 }
 

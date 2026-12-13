@@ -20,7 +20,9 @@ account, so use Manage → Export JSON for backups.
 ## Features
 
 - **Home**: every item, grouped by where it lives at home (location) or, via
-  the switch in the title row, by department; A–Z inside each group. Tap to
+  the switch in the title row, by department; A–Z inside each group. Long
+  groups (more than 12 items) get sub-headers: by the other tag set
+  (departments inside a location and vice versa), by letter, or off. Tap to
   put it on the list; needed items are highlighted. A jump bar under the
   input field scrolls to a section, shows how many items there are needed
   and marks the section you are in.
@@ -31,7 +33,7 @@ account, so use Manage → Export JSON for backups.
   sheet to pick department and location (optional).
 - **Edit** (long-press or ⋯): rename, amount and unit, tags, delete.
 - **Manage** (⚙): rename, reorder, add and delete departments/locations;
-  language; JSON export and import.
+  sub-grouping of long Home sections; language; JSON export and import.
 - Undo instead of confirmation dialogs everywhere; no drag-and-drop (no
   accidental reordering); works offline; English and German.
 

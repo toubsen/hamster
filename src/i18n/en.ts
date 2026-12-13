@@ -82,6 +82,10 @@ export const en = {
   importNote: 'Import replaces everything (you can undo right after).',
   imported: 'Imported backup',
   importFailed: (msg: string) => `Import failed: ${msg}`,
+  subgroups: 'Split long sections',
+  subgroupsNote: (n: number) => `Home sections with more than ${n} items get sub-headers.`,
+  subgroupsNone: 'Off',
+  subgroupsLetter: 'A–Z',
   language: 'Language',
   languageNote: 'Changes the app’s texts only; your items and tags keep their names.',
 

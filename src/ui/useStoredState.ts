@@ -1,28 +1,43 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 /**
- * useState backed by localStorage: for per-device view preferences (not
- * synced data, which lives in the collections). Falls back to memory when
- * storage is unavailable.
+ * State backed by localStorage, for per-device view preferences (not synced
+ * data, which lives in the collections). Every component using the same key
+ * sees updates at once. Falls back to memory when storage is unavailable.
  */
-export function useStoredState(key: string, initial: string) {
-  const [value, setValue] = useState(() => {
-    try {
-      return localStorage.getItem(key) ?? initial
-    } catch {
-      return initial
-    }
-  })
-  const set = useCallback(
-    (v: string) => {
-      setValue(v)
-      try {
-        localStorage.setItem(key, v)
-      } catch {
-        // storage unavailable: keep it for this session only
-      }
-    },
-    [key],
-  )
+const memory = new Map<string, string>()
+const listeners = new Set<() => void>()
+
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key) ?? memory.get(key) ?? null
+  } catch {
+    return memory.get(key) ?? null
+  }
+}
+
+function write(key: string, value: string) {
+  memory.set(key, value)
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // storage unavailable: kept in memory for this session
+  }
+  for (const l of listeners) l()
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function useStoredState<T extends string>(
+  key: string,
+  initial: T,
+  isValid?: (v: string) => v is T,
+) {
+  const raw = useSyncExternalStore(subscribe, () => read(key))
+  const value: T = raw !== null && (!isValid || isValid(raw)) ? (raw as T) : initial
+  const set = useCallback((v: T) => write(key, v), [key])
   return [value, set] as const
 }

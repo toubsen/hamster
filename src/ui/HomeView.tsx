@@ -1,7 +1,7 @@
 import { useT, type Messages } from '../i18n'
 import { toggleNeeded } from '../data/actions'
 import { useHomeGroups } from '../data/hooks'
-import type { Group } from '../data/queries'
+import type { Group, GroupEntry, SubgroupMode } from '../data/queries'
 import type { TagSet } from '../data/types'
 import { ItemRow } from './ItemRow'
 import { Card, SectionHeader } from './kit'
@@ -15,16 +15,32 @@ export const untaggedLabel = (t: Messages, groupBy: TagSet | undefined) =>
 
 export function HomeView({
   groupBy,
+  subgroupMode,
+  subgroupBy,
   onEdit,
 }: {
   groupBy: TagSet | undefined
+  subgroupMode: SubgroupMode
+  subgroupBy: TagSet | undefined
   onEdit: (itemId: string) => void
 }) {
-  const groups = useHomeGroups(groupBy)
+  const groups = useHomeGroups(groupBy, { mode: subgroupMode, by: subgroupBy })
   const t = useT()
   const neededCount = new Set(
     groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
   ).size
+
+  const rows = (entries: GroupEntry[]) =>
+    entries.map(({ item }) => (
+      <ItemRow
+        key={item.id}
+        item={item}
+        highlight={item.needed}
+        showAmount={item.needed}
+        onTap={() => toggleNeeded(item.id)}
+        onMore={() => onEdit(item.id)}
+      />
+    ))
 
   return (
     <div className="px-3">
@@ -34,16 +50,19 @@ export function HomeView({
           <SectionHeader title={g.tag?.label ?? untaggedLabel(t, groupBy)} />
           {g.entries.length ? (
             <Card>
-              {g.entries.map(({ item }) => (
-                <ItemRow
-                  key={item.id}
-                  item={item}
-                  highlight={item.needed}
-                  showAmount={item.needed}
-                  onTap={() => toggleNeeded(item.id)}
-                  onMore={() => onEdit(item.id)}
-                />
-              ))}
+              {g.subgroups
+                ? g.subgroups.map((sg) => [
+                    <li
+                      key={`sub-${sg.key}`}
+                      className="border-t border-line bg-bg px-3.5 pt-2.5 pb-1 first:border-t-0"
+                    >
+                      <h3 className="text-xs font-bold tracking-[0.04em] text-muted uppercase">
+                        {sg.label ?? untaggedLabel(t, subgroupBy)}
+                      </h3>
+                    </li>,
+                    ...rows(sg.entries),
+                  ])
+                : rows(g.entries)}
             </Card>
           ) : (
             <p className="mx-1 text-sm text-muted">{t.emptyGroup}</p>

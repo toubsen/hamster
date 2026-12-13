@@ -3,11 +3,13 @@ import {
   cleanName,
   findByName,
   groupByTag,
+  letterOf,
   matchItems,
   moveInList,
   nextPosition,
   plain,
   sortTags,
+  withSubgroups,
 } from './queries'
 import type { Item, ItemTag, Tag } from './types'
 
@@ -166,5 +168,63 @@ describe('positions', () => {
 describe('plain', () => {
   it('drops virtual $ props', () => {
     expect(plain({ id: '1', $key: '1', $origin: 'local' })).toEqual({ id: '1' })
+  })
+})
+
+describe('sub-groups', () => {
+  it('letterOf strips accents and buckets non-letters under #', () => {
+    expect(letterOf('Äpfel')).toBe('A')
+    expect(letterOf(' öl')).toBe('O')
+    expect(letterOf('7up')).toBe('#')
+    expect(letterOf('')).toBe('#')
+  })
+
+  // one long "Cupboard" group, split by department
+  const loc = tag('cupboard', 'Cupboard', 0, 'loc')
+  const depts = [tag('pantry', 'Pantry', 1), tag('bakery', 'Bakery', 0)]
+  const names5 = ['Äpfel', 'Bread', 'apple juice', 'Bagels', '7up']
+  const items = names5.map((n, i) => item(`i${i}`, n))
+  const itemTags = [
+    ...items.map((x) => link(x.id, 'cupboard', 0, 'loc')),
+    link('i1', 'bakery', 0),
+    link('i3', 'bakery', 0),
+    link('i2', 'pantry', 0),
+  ]
+  const groups = groupByTag({ items, itemTags, tags: [loc], tagSetId: 'loc' })
+  const opts = { itemTags, tags: [loc, ...depts], tagSetId: 'dept', minItems: 3 }
+
+  it('splits by first letter in A–Z order', () => {
+    const [g] = withSubgroups(groups, { ...opts, mode: 'letter' })
+    expect(g!.subgroups!.map((sg) => [sg.label, names(sg)])).toEqual([
+      ['#', ['7up']],
+      ['A', ['Äpfel', 'apple juice']],
+      ['B', ['Bagels', 'Bread']],
+    ])
+  })
+
+  it('splits by another tag set in its order, untagged last, keeping outer links', () => {
+    const [g] = withSubgroups(groups, { ...opts, mode: 'tagset' })
+    expect(g!.subgroups!.map((sg) => [sg.label, names(sg)])).toEqual([
+      ['Bakery', ['Bagels', 'Bread']],
+      ['Pantry', ['apple juice']],
+      [null, ['7up', 'Äpfel']],
+    ])
+    expect(g!.subgroups![0]!.entries[0]!.link?.tagId).toBe('cupboard')
+  })
+
+  it('leaves short groups, single sub-groups and mode none alone', () => {
+    expect(withSubgroups(groups, { ...opts, mode: 'letter', minItems: 6 })[0]!.subgroups).toBe(
+      undefined,
+    )
+    const bakeryOnly = groupByTag({
+      items: [items[1]!, items[3]!],
+      itemTags,
+      tags: [loc],
+      tagSetId: 'loc',
+    })
+    expect(withSubgroups(bakeryOnly, { ...opts, mode: 'tagset', minItems: 1 })[0]!.subgroups).toBe(
+      undefined,
+    )
+    expect(withSubgroups(groups, { ...opts, mode: 'none' })).toBe(groups)
   })
 })

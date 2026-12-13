@@ -6,6 +6,8 @@ import { useToast } from './Toast'
 import { LANG_CODES, LANGS, useI18n, useT } from '../i18n'
 import { Button, Card, Chip, ChipRow, IconButton, SectionHeader, TextInput } from './kit'
 import { TopBar } from './TopBar'
+import { useHomeGrouping } from './useHomeGrouping'
+import { SUBGROUP_MIN_ITEMS, type SubgroupMode } from '../data/queries'
 
 export function ManageView({ onClose }: { onClose: () => void }) {
   const tagSets = useTagSets()
@@ -17,6 +19,7 @@ export function ManageView({ onClose }: { onClose: () => void }) {
         {tagSets.map((ts) => (
           <TagSetSection key={ts.id} tagSet={ts} />
         ))}
+        <SubgroupSection />
         <LanguageSection />
         <DataSection />
         <p className="text-center text-xs text-muted">Hamster v{__APP_VERSION__}</p>
@@ -185,6 +188,32 @@ function DataSection() {
         />
       </div>
       <p className="mx-1 mt-2 text-sm text-muted">{t.importNote}</p>
+    </section>
+  )
+}
+
+function SubgroupSection() {
+  const t = useT()
+  const { subgroupMode, subgroupBy, setSubgroupMode } = useHomeGrouping()
+  const options: Array<[SubgroupMode, string]> = [
+    ['none', t.subgroupsNone],
+    ['letter', t.subgroupsLetter],
+  ]
+  if (subgroupBy) options.push(['tagset', subgroupBy.label])
+  return (
+    <section className="mb-[18px]">
+      <SectionHeader title={t.subgroups} sub={t.subgroupsNote(SUBGROUP_MIN_ITEMS - 1)} />
+      <ChipRow>
+        {options.map(([mode, label]) => (
+          <Chip
+            key={mode}
+            aria-pressed={subgroupMode === mode}
+            onClick={() => setSubgroupMode(mode)}
+          >
+            {label}
+          </Chip>
+        ))}
+      </ChipRow>
     </section>
   )
 }
