@@ -25,7 +25,8 @@ account, so use Manage → Export JSON for backups.
   (departments inside a location and vice versa), by letter, or off. Tap to
   put it on the list; needed items are highlighted. A jump bar under the
   input field scrolls to a section, shows how many items there are needed
-  and marks the section you are in.
+  and marks the section you are in. **Clear list** takes everything off the
+  list at once (with undo), e.g. when it has gone stale.
 - **Shop**: only needed items, grouped by store department in your walking
   route; items without a department come last. Tap = bought, with a 5 s undo.
 - **Quick add** (Home and Shop): autocomplete over all items; understands

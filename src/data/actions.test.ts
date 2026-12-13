@@ -120,6 +120,26 @@ describe('actions', () => {
   })
 })
 
+describe('clearNeeded', () => {
+  it('takes everything off the list without marking it bought; undo restores', () => {
+    for (const i of itemsCollection.values()) A.setNeeded(i.id, false)
+    const [first, second] = [...itemsCollection.values()].map((i) => i.id)
+    if (!first || !second) throw new Error('fixture has items')
+    A.setNeeded(first, true)
+    A.setNeeded(second, true)
+    const lastBought = itemsCollection.get(first)!.lastBought
+
+    const { count, undo } = A.clearNeeded()
+    expect(count).toBe(2)
+    expect([...itemsCollection.values()].filter((i) => i.needed)).toHaveLength(0)
+    expect(itemsCollection.get(first)!.lastBought).toBe(lastBought)
+
+    undo()
+    const needed = [...itemsCollection.values()].filter((i) => i.needed).map((i) => i.id)
+    expect(needed.sort()).toEqual([first, second].sort())
+  })
+})
+
 describe('json export/import', () => {
   it('round-trips through JSON', async () => {
     const json = A.exportJson()

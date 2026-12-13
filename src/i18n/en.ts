@@ -27,6 +27,9 @@ export const en = {
 
   // home
   neededSummary: (n: number) => (n === 0 ? 'Nothing on the list' : `${n} on the list`),
+  clearList: 'Clear list',
+  clearedList: (n: number) =>
+    n === 1 ? 'Took 1 item off the list' : `Took ${n} items off the list`,
   noLocation: 'No location',
   groupBy: 'Group by',
   emptyGroup: 'No items here yet',
