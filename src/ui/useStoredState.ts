@@ -31,6 +31,19 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener)
 }
 
+/** Forget stored preferences, so their defaults apply again (e.g. after deleting all data). */
+export function clearStoredState(keys: string[]) {
+  for (const key of keys) {
+    memory.delete(key)
+    try {
+      localStorage.removeItem(key)
+    } catch {
+      // storage unavailable
+    }
+  }
+  for (const l of listeners) l()
+}
+
 export function useStoredState<T extends string>(
   key: string,
   initial: T,

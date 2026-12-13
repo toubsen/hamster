@@ -79,6 +79,14 @@ export const de: Messages = {
     `Abschnitte auf Zuhause mit mehr als ${n} Artikeln bekommen Zwischenüberschriften.`,
   subgroupsNone: 'Aus',
   subgroupsLetter: 'A–Z',
+  deleteAll: 'Alle Daten löschen…',
+  deleteAllTitle: 'Alle Daten löschen?',
+  deleteAllText:
+    'Damit werden alle Artikel, Abteilungen und Orte auf diesem Gerät entfernt; danach beginnt alles neu mit dem Willkommensbildschirm. Das lässt sich nicht rückgängig machen.',
+  deleteAllExportHint: 'Vorher ein Backup speichern, falls du die Daten noch brauchst.',
+  deleteAllWord: 'LÖSCHEN',
+  deleteAllConfirmLabel: (word) => `Zum Bestätigen ${word} eingeben`,
+  deleteAllConfirm: 'Alles löschen',
   language: 'Sprache',
   languageNote: 'Ändert nur die App-Texte; Artikel und Tags behalten ihre Namen.',
 

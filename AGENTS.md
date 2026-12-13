@@ -37,6 +37,8 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
   writes resurface on top of the imported data.
 - **Undo, never confirm.** Destructive actions return an `Undo` function; the
   UI shows it in the toast (`useToast()(message, undo)`).
+  The one exception is `deleteAllData` (Manage → Delete all data): no undo,
+  gated by a sheet where the user types a word (`DeleteAllSheet`).
 - **Pure logic goes in `src/data/queries.ts` / `amount.ts`** and gets unit
   tests. Grouping/sorting must stay pure (arrays in, groups out).
 - Every row has `updatedAt` (ISO) and client UUIDs, for v2 sync. Keep new

@@ -35,7 +35,9 @@ account, so use Manage → Export JSON for backups.
 - **Back button**: closes sheets, Manage and the Shop tab (in that order)
   before leaving the app.
 - **Manage** (⚙): rename, reorder, add and delete departments/locations;
-  sub-grouping of long Home sections; language; JSON export and import.
+  sub-grouping of long Home sections; language; JSON export and import;
+  delete all data (type DELETE to confirm) to start over from the welcome
+  screen.
 - Undo instead of confirmation dialogs everywhere; no drag-and-drop (no
   accidental reordering); works offline; English and German.
 

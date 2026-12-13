@@ -374,3 +374,45 @@ test('sheets stay above an open keyboard; Done is reachable (#14)', async ({ pag
   await expect(sheet).toHaveCount(0)
   await expect(row(page, 'Oat milk')).toBeVisible()
 })
+
+test('delete all data needs the typed word and returns to the welcome screen (#3)', async ({
+  page,
+}) => {
+  await start(page)
+  // a non-default grouping is reset as well
+  await page
+    .getByRole('group', { name: 'Group by' })
+    .getByRole('button', { name: 'Department' })
+    .click()
+
+  await page.getByRole('button', { name: 'Manage' }).click()
+  await page.getByRole('button', { name: 'Delete all data…' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Delete all data?' })
+  await expect(dialog).toBeVisible()
+  await noHorizontalOverflow(page)
+
+  // Back closes the sheet, nothing is deleted
+  await page.goBack()
+  await expect(dialog).toBeHidden()
+  await expect(title(page)).toHaveText('Manage')
+
+  await page.getByRole('button', { name: 'Delete all data…' }).click()
+  const confirm = dialog.getByRole('button', { name: 'Delete everything' })
+  await expect(confirm).toBeDisabled()
+  const input = dialog.getByRole('textbox', { name: 'Type DELETE to confirm' })
+  await input.fill('delet')
+  await expect(confirm).toBeDisabled()
+  await input.fill('delete')
+  await expect(confirm).toBeEnabled()
+  await confirm.click()
+
+  await expect(page.getByRole('heading', { name: 'Welcome to Hamster' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Welcome to Hamster' })).toBeVisible()
+  await page.getByRole('button', { name: 'Start with example list' }).click()
+  await expect(page.getByTestId('item-row').first()).toBeVisible()
+  await expect(
+    page.getByRole('group', { name: 'Group by' }).getByRole('button', { name: 'Location' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  expect(await page.evaluate(() => history.state?.depth ?? 0)).toBe(0)
+})

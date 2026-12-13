@@ -141,3 +141,15 @@ describe('amounts', () => {
     expect(byName('Pasta').qty).toBeUndefined()
   })
 })
+
+// Last: it empties the shared database the other tests use.
+describe('deleteAllData', () => {
+  it('empties every collection, even with writes still pending', async () => {
+    A.toggleNeeded([...itemsCollection.values()][0]!.id) // not settled yet
+    await A.deleteAllData()
+    expect(itemsCollection.size).toBe(0)
+    expect(itemTagsCollection.size).toBe(0)
+    expect(tagsCollection.size).toBe(0)
+    expect(tagSetsCollection.size).toBe(0)
+  })
+})
