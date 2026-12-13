@@ -129,10 +129,12 @@ existing install use Manage → Import instead.
 ## Deploy
 
 The CI workflow publishes `dist/` to GitHub Pages on every green push to
-`main`. If a deploy fails (GitHub's Pages step is occasionally flaky), run
-the workflow again from **Actions → CI → Run workflow** on `main` rather than
-re-running the failed job: a re-run finds the earlier attempt's
-`github-pages` artifact as well and refuses to deploy.
+`main`. GitHub's Pages step is occasionally flaky: the deploy retries once
+by itself after a minute. If it still fails (e.g. during a GitHub incident),
+re-run the failed job once GitHub has recovered, or start a fresh run from
+**Actions → CI → Run workflow** on `main`. Each attempt uploads its own
+`github-pages-<attempt>` artifact, so re-runs no longer trip over the
+previous attempt's upload.
 
 One-time setup: in the repo on GitHub go to **Settings → Pages → Build and
 deployment → Source** and choose **GitHub Actions**.
