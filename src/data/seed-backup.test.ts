@@ -45,9 +45,14 @@ describe('seed', () => {
 describe('backup', () => {
   it('round-trips', () => {
     const s = buildSeed(defaultSeed)
-    s.locationChecks.push({ tagId: s.tags[0]!.id, lastChecked: 'x', updatedAt: 'x' })
     const text = JSON.stringify(toBackup(s))
     expect(parseBackup(text)).toEqual(s)
+  })
+
+  it('still imports backups from before check mode was removed', () => {
+    const s = buildSeed(defaultSeed)
+    const old = { ...toBackup(s), locationChecks: [{ tagId: s.tags[0]!.id, lastChecked: 'x' }] }
+    expect(parseBackup(JSON.stringify(old))).toEqual(s)
   })
 
   it('rejects garbage with a readable message', () => {

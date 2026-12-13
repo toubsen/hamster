@@ -29,28 +29,13 @@ export const en = {
   neededSummary: (n: number) => (n === 0 ? 'Nothing on the list' : `${n} on the list`),
   noLocation: 'No location',
   emptyGroup: 'No items here yet',
-  check: 'Check',
-  lastChecked: (days: number | undefined) =>
-    days === undefined
-      ? 'never checked'
-      : days === 0
-        ? 'checked today'
-        : days === 1
-          ? 'checked yesterday'
-          : `checked ${days} days ago`,
+  jumpTo: 'Jump to section',
   editItemLabel: (name: string) => `Edit ${name}`,
 
   // shop
   nothingToBuy: 'Nothing to buy 🎉',
   otherDepartment: 'Other',
   bought: (name: string) => `Bought ${name}`,
-
-  // check mode
-  checkHint: 'Tap everything that is missing or running low.',
-  missing: 'missing',
-  noItemsIn: (label: string) => `No items in ${label}`,
-  checkDone: (n: number) => (n ? `Done (${n} missing)` : 'Done'),
-  checked: (label: string, added: number) => `${label} checked${added ? ` · ${added} added` : ''}`,
 
   // new / edit item
   whereDoesItGo: (name: string) => `Where does “${name}” go?`,

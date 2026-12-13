@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   cleanName,
-  daysSince,
   findByName,
   groupByTag,
   matchItems,
@@ -161,15 +160,6 @@ describe('positions', () => {
     expect(moveInList(list, 'a', -1)).toEqual([])
     expect(moveInList(list, 'c', 1)).toEqual([])
     expect(moveInList(list, 'zzz', 1)).toEqual([])
-  })
-})
-
-describe('dates', () => {
-  it('counts calendar days', () => {
-    const now = new Date(2026, 5, 10, 8, 0)
-    expect(daysSince(new Date(2026, 5, 9, 23, 0).toISOString(), now)).toBe(1)
-    expect(daysSince(new Date(2026, 5, 10, 1, 0).toISOString(), now)).toBe(0)
-    expect(daysSince(undefined, now)).toBeUndefined()
   })
 })
 

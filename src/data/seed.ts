@@ -93,5 +93,5 @@ export function buildSeed(
     }
   }
 
-  return { tagSets, tags, items, itemTags, locationChecks: [] }
+  return { tagSets, tags, items, itemTags }
 }

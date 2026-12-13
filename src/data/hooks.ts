@@ -4,12 +4,11 @@ import { useLiveQuery } from '@tanstack/react-db'
 import {
   itemTagsCollection,
   itemsCollection,
-  locationChecksCollection,
   tagSetsCollection,
   tagsCollection,
 } from './collections'
 import { findTagSet, groupByTag, sortTags, type Group } from './queries'
-import type { Item, ItemTag, LocationCheck, Tag, TagSet } from './types'
+import type { Item, ItemTag, Tag, TagSet } from './types'
 
 const EMPTY: never[] = []
 
@@ -26,11 +25,6 @@ export function useTagSets(): TagSet[] {
 export function useAllTags(): Tag[] {
   return useLiveQuery({ query: (q) => q.from({ t: tagsCollection }) }).data ?? EMPTY
 }
-export function useLocationChecks(): Map<string, LocationCheck> {
-  const data = useLiveQuery({ query: (q) => q.from({ c: locationChecksCollection }) }).data ?? EMPTY
-  return useMemo(() => new Map(data.map((c) => [c.tagId, c])), [data])
-}
-
 export function useTagSet(key: string): TagSet | undefined {
   const sets = useTagSets()
   return useMemo(() => findTagSet(sets, key), [sets, key])

@@ -65,17 +65,26 @@ test('quick add parses amounts and offers the tag sheet for new items', async ({
   expect(await groupNames(page)).toContain('Pantry')
 })
 
-test('check mode marks missing items and records the check', async ({ page }) => {
+test('jump bar scrolls to a location and counts needed items', async ({ page }) => {
   await start(page)
-  const header = page.locator('.group-head', { hasText: 'Freezer' })
-  await expect(header).toContainText('never checked')
-  await header.getByRole('button', { name: 'Check' }).click()
-  await page.locator('.check-toggle', { hasText: 'Ice cream' }).click()
-  await page.getByRole('button', { name: 'Done (1 missing)' }).click()
+  const bar = page.getByRole('navigation', { name: 'Jump to section' })
+  await expect(bar.locator('.chip')).toHaveText(['Fridge', 'Freezer', 'Cupboard'])
 
-  await expect(page.locator('.toast-msg')).toHaveText('Freezer checked · 1 added')
-  await expect(header).toContainText('checked today')
-  await expect(row(page, 'Ice cream')).toHaveClass(/row-needed/)
+  await row(page, 'Milk').locator('.row-main').click()
+  await row(page, 'Butter').locator('.row-main').click()
+  await expect(bar.locator('.chip', { hasText: 'Fridge' }).locator('.jump-count')).toHaveText('2')
+
+  const cupboard = page.locator('.group-head', { hasText: 'Cupboard' })
+  await expect(cupboard).not.toBeInViewport()
+  await bar.locator('.chip', { hasText: 'Cupboard' }).click()
+  await expect(cupboard).toBeInViewport()
+  // the section header lands just below the sticky input + jump bar, not under it
+  const stickyBottom = await page
+    .locator('.sticky-top')
+    .evaluate((el) => el.getBoundingClientRect().bottom)
+  const headerTop = await cupboard.evaluate((el) => el.getBoundingClientRect().top)
+  expect(headerTop).toBeGreaterThanOrEqual(stickyBottom - 1)
+  await noHorizontalOverflow(page)
 })
 
 test('edit item: long-press, rename clash, amount, delete with undo', async ({ page }) => {

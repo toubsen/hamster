@@ -85,3 +85,21 @@ Server/sync, auth, photo recognition, tag hierarchies, multiple lists.
 
 After each milestone: run typecheck, tests and build; tell me what to test
 on my phone.
+
+## Changes since kickoff
+
+The brief above is kept as written; these decisions came later and win
+where they differ.
+
+- **Check mode removed** (screen 2, `locationChecks`, "last checked" headers):
+  it duplicated Home without amounts or editing. Home instead has a jump bar
+  under the quick-add field: one chip per location (with a count of needed
+  items) that scrolls to that section. Old backups with `locationChecks`
+  still import; the field is ignored.
+- **Amounts and units**: `items.qty` + `items.unit` (fixed unit keys), sticky
+  across purchases; quick add parses "2 Milch", "500 g Mehl", "Butter 6".
+- **Languages**: UI in English and German; first run asks for the language
+  and offers an example list (DE curated from the real Keep list, EN
+  translation). Locations: Kühlschrank, Tiefkühler, Vorratsschrank.
+- **Tooling**: oxlint + oxfmt (TypeScript 7), Playwright E2E in Chromium and
+  Firefox, CI on every push, deploy to Pages from `main`.

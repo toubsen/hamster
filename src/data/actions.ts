@@ -6,7 +6,6 @@
 import {
   itemTagsCollection,
   itemsCollection,
-  locationChecksCollection,
   replaceAllData,
   tagSetsCollection,
   tagsCollection,
@@ -55,7 +54,6 @@ export function snapshot(): Snapshot {
     tags: [...tagsCollection.values()].map(plain),
     items: [...itemsCollection.values()].map(plain),
     itemTags: [...itemTagsCollection.values()].map(plain),
-    locationChecks: [...locationChecksCollection.values()].map(plain),
   }
 }
 
@@ -65,7 +63,6 @@ export function insertSnapshot(s: Snapshot) {
   if (s.tags.length) track(tagsCollection.insert(s.tags))
   if (s.items.length) track(itemsCollection.insert(s.items))
   if (s.itemTags.length) track(itemTagsCollection.insert(s.itemTags))
-  if (s.locationChecks.length) track(locationChecksCollection.insert(s.locationChecks))
 }
 
 // ---------------------------------------------------------------- items
@@ -182,45 +179,6 @@ export function deleteItem(id: string): Undo {
   }
 }
 
-// ---------------------------------------------------------------- check mode
-
-/** Finish checking a location: mark the missing items needed. Returns undo. */
-export function completeCheck(locationTagId: string, missingItemIds: Iterable<string>): Undo {
-  const prevNeeded = new Map<string, boolean>()
-  for (const id of missingItemIds) {
-    const item = itemsCollection.get(id)
-    if (!item) continue
-    prevNeeded.set(id, item.needed)
-    if (!item.needed) patchItem(id, { needed: true })
-  }
-  const prevCheck = locationChecksCollection.get(locationTagId)
-  const prev = prevCheck ? plain(prevCheck) : undefined
-  const t = now()
-  if (prev) {
-    track(
-      locationChecksCollection.update(locationTagId, (d) => {
-        d.lastChecked = t
-        d.updatedAt = t
-      }),
-    )
-  } else {
-    track(locationChecksCollection.insert({ tagId: locationTagId, lastChecked: t, updatedAt: t }))
-  }
-  return () => {
-    for (const [id, needed] of prevNeeded) patchItem(id, { needed })
-    if (prev) {
-      track(
-        locationChecksCollection.update(locationTagId, (d) => {
-          d.lastChecked = prev.lastChecked
-          d.updatedAt = now()
-        }),
-      )
-    } else if (locationChecksCollection.has(locationTagId)) {
-      track(locationChecksCollection.delete(locationTagId))
-    }
-  }
-}
-
 // ---------------------------------------------------------------- tags
 
 export function addTag(tagSetId: string, rawLabel: string): Tag | undefined {
@@ -264,23 +222,18 @@ export function moveTag(id: string, dir: -1 | 1) {
   }
 }
 
-/** Delete a tag with its item links and check record. Returns undo. */
+/** Delete a tag with its item links. Returns undo. */
 export function deleteTag(id: string): Undo {
   const tag = tagsCollection.get(id)
   if (!tag) return () => {}
   const saved = plain(tag)
   const links: ItemTag[] = [...itemTagsCollection.values()].filter((l) => l.tagId === id).map(plain)
-  const check = locationChecksCollection.get(id)
-  const savedCheck = check ? plain(check) : undefined
   if (links.length) track(itemTagsCollection.delete(links.map((l) => l.id)))
-  if (savedCheck) track(locationChecksCollection.delete(id))
   track(tagsCollection.delete(id))
   return () => {
     if (!tagsCollection.has(saved.id)) track(tagsCollection.insert(saved))
     const missing = links.filter((l) => !itemTagsCollection.has(l.id))
     if (missing.length) track(itemTagsCollection.insert(missing))
-    if (savedCheck && !locationChecksCollection.has(id))
-      track(locationChecksCollection.insert(savedCheck))
   }
 }
 

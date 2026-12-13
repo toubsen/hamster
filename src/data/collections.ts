@@ -6,9 +6,11 @@
  * (queries, actions, hooks, UI) keeps talking to the same collection objects.
  */
 import { createCollection, createIndexedDB, indexedDBCollectionOptions } from '@tanstack/react-db'
-import type { Item, ItemTag, LocationCheck, Snapshot, Tag, TagSet } from './types'
+import type { Item, ItemTag, Snapshot, Tag, TagSet } from './types'
 
-const STORES = ['tagSets', 'tags', 'items', 'itemTags', 'locationChecks'] as const
+// Databases created before check mode was removed still hold an unused
+// 'locationChecks' store; leaving it out here does not delete it, which is fine.
+const STORES = ['tagSets', 'tags', 'items', 'itemTags'] as const
 
 const db = await createIndexedDB({
   name: 'hamster',
@@ -28,21 +30,8 @@ export const itemsCollection = createCollection(
 export const itemTagsCollection = createCollection(
   indexedDBCollectionOptions<ItemTag, string>({ db, name: 'itemTags', getKey: (r) => r.id }),
 )
-export const locationChecksCollection = createCollection(
-  indexedDBCollectionOptions<LocationCheck, string>({
-    db,
-    name: 'locationChecks',
-    getKey: (r) => r.tagId,
-  }),
-)
 
-const all = [
-  tagSetsCollection,
-  tagsCollection,
-  itemsCollection,
-  itemTagsCollection,
-  locationChecksCollection,
-] as const
+const all = [tagSetsCollection, tagsCollection, itemsCollection, itemTagsCollection] as const
 
 /** Resolves once every collection has loaded its initial data. */
 export async function preloadAll(): Promise<void> {
@@ -55,5 +44,4 @@ export async function replaceAllData(s: Snapshot): Promise<void> {
   await tagsCollection.utils.importData(s.tags)
   await itemsCollection.utils.importData(s.items)
   await itemTagsCollection.utils.importData(s.itemTags)
-  await locationChecksCollection.utils.importData(s.locationChecks)
 }

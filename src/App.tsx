@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useItems } from './data/hooks'
-import { CheckView } from './ui/CheckView'
 import { EditItemSheet } from './ui/EditItemSheet'
 import { HomeView } from './ui/HomeView'
+import { JumpBar } from './ui/JumpBar'
 import { ManageView } from './ui/ManageView'
 import { NewItemSheet } from './ui/NewItemSheet'
 import { QuickAdd } from './ui/QuickAdd'
@@ -20,7 +20,6 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
   const [tab, setTab] = useState<Tab>('home')
   const [newItemId, setNewItemId] = useState<string | null>(null)
   const [editItemId, setEditItemId] = useState<string | null>(null)
-  const [checkTagId, setCheckTagId] = useState<string | null>(null)
   const [manage, setManage] = useState(false)
   const neededCount = useItems().filter((i) => i.needed).length
 
@@ -34,8 +33,6 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
               setWelcome(false)
             }}
           />
-        ) : checkTagId ? (
-          <CheckView tagId={checkTagId} onDone={() => setCheckTagId(null)} />
         ) : manage ? (
           <ManageView onClose={() => setManage(false)} />
         ) : (
@@ -51,10 +48,13 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
                 ⚙
               </button>
             </header>
-            <QuickAdd onCreated={setNewItemId} />
+            <div className="sticky-top">
+              <QuickAdd onCreated={setNewItemId} />
+              {tab === 'home' && <JumpBar />}
+            </div>
             <main>
               {tab === 'home' ? (
-                <HomeView onEdit={setEditItemId} onCheck={setCheckTagId} />
+                <HomeView onEdit={setEditItemId} />
               ) : (
                 <ShopView onEdit={setEditItemId} />
               )}

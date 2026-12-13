@@ -25,26 +25,12 @@ export const de: Messages = {
   neededSummary: (n) => (n === 0 ? 'Nichts auf der Liste' : `${n} auf der Liste`),
   noLocation: 'Ohne Ort',
   emptyGroup: 'Noch keine Artikel',
-  check: 'Prüfen',
-  lastChecked: (days) =>
-    days === undefined
-      ? 'noch nie geprüft'
-      : days === 0
-        ? 'heute geprüft'
-        : days === 1
-          ? 'gestern geprüft'
-          : `vor ${days} Tagen geprüft`,
+  jumpTo: 'Zu Bereich springen',
   editItemLabel: (name) => `${name} bearbeiten`,
 
   nothingToBuy: 'Alles erledigt 🎉',
   otherDepartment: 'Sonstiges',
   bought: (name) => `${name} gekauft`,
-
-  checkHint: 'Tippe alles an, was fehlt oder knapp wird.',
-  missing: 'fehlt',
-  noItemsIn: (label) => `Keine Artikel in ${label}`,
-  checkDone: (n) => (n ? `Fertig (${n} fehlen)` : 'Fertig'),
-  checked: (label, added) => `${label} geprüft${added ? ` · ${added} hinzugefügt` : ''}`,
 
   whereDoesItGo: (name) => `Wohin gehört „${name}“?`,
   editItem: 'Artikel bearbeiten',

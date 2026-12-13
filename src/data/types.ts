@@ -54,17 +54,9 @@ export interface ItemTag {
   updatedAt: string
 }
 
-export interface LocationCheck {
-  /** The location tag id; also the row key. */
-  tagId: string
-  lastChecked: string
-  updatedAt: string
-}
-
 export interface Snapshot {
   tagSets: TagSet[]
   tags: Tag[]
   items: Item[]
   itemTags: ItemTag[]
-  locationChecks: LocationCheck[]
 }

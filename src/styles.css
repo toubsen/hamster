@@ -81,12 +81,15 @@ h2 {
   gap: 4px;
 }
 
-.quickadd {
+.sticky-top {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 8px 12px;
   background: var(--bg);
+}
+.quickadd {
+  position: relative;
+  padding: 8px 12px;
 }
 .quickadd form {
   display: flex;
@@ -500,7 +503,7 @@ h2 {
   color: var(--muted);
 }
 
-/* ---------- home headers */
+/* ---------- section titles (Manage) */
 .group-title {
   flex: 1;
   min-width: 0;
@@ -512,86 +515,35 @@ h2 {
   flex: none;
 }
 
-/* ---------- check mode */
-.check {
-  padding-bottom: 96px;
-}
-.check .topbar {
-  padding-left: 4px;
-  justify-content: flex-start;
-}
-.check-title {
+/* ---------- jump bar (Home) */
+.jumpbar {
   display: flex;
-  flex-direction: column;
-}
-.hint {
-  margin: 0 16px 12px;
-  color: var(--muted);
-}
-.check-list {
-  list-style: none;
-  margin: 0;
-  padding: 0 12px;
-  display: flex;
-  flex-direction: column;
   gap: 8px;
+  overflow-x: auto;
+  padding: 0 12px 8px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
-.check-toggle {
-  width: 100%;
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 16px;
-  border-radius: var(--radius);
-  border: 2px solid var(--line);
-  background: var(--surface);
-  text-align: left;
-  font-size: 1.1rem;
-  user-select: none;
+.jumpbar::-webkit-scrollbar {
+  display: none;
 }
-.check-toggle[aria-pressed='true'] {
-  background: var(--needed-bg);
-  border-color: var(--needed-line);
-  font-weight: 600;
-}
-.check-box {
-  width: 30px;
-  height: 30px;
+.jumpbar .chip {
   flex: none;
-  border-radius: 8px;
-  border: 2px solid var(--muted);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-weight: 700;
+  gap: 6px;
+  white-space: nowrap;
 }
-.check-toggle[aria-pressed='true'] .check-box {
+.jump-count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
   background: var(--needed-line);
-  border-color: var(--needed-line);
   color: #fff;
-}
-.check-state {
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-.check-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-}
-.check-footer .btn-primary {
-  flex: 1;
-  max-width: 360px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
 }
 
 /* ---------- edit sheet */

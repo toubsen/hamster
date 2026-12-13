@@ -20,7 +20,6 @@ export function toBackup(s: Snapshot, now = new Date().toISOString()): Backup {
     tags: s.tags.map(plain),
     items: s.items.map(plain),
     itemTags: s.itemTags.map(plain),
-    locationChecks: s.locationChecks.map(plain),
   }
 }
 
@@ -73,15 +72,11 @@ export function parseBackup(text: string): Snapshot {
       'itemTags',
       (r) => str(r, 'id') && str(r, 'itemId') && str(r, 'tagId') && str(r, 'tagSetId'),
     ).map((r) => ({ position: 0, ...withUpdatedAt(r) })),
-    locationChecks: list('locationChecks', (r) => str(r, 'tagId') && str(r, 'lastChecked')).map(
-      withUpdatedAt,
-    ),
   } as unknown as Snapshot
 
   // Drop links pointing at missing rows rather than failing the whole import.
   const itemIds = new Set(snapshot.items.map((i) => i.id))
   const tagIds = new Set(snapshot.tags.map((t) => t.id))
   snapshot.itemTags = snapshot.itemTags.filter((l) => itemIds.has(l.itemId) && tagIds.has(l.tagId))
-  snapshot.locationChecks = snapshot.locationChecks.filter((c) => tagIds.has(c.tagId))
   return snapshot
 }
