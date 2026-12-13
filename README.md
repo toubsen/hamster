@@ -111,8 +111,10 @@ In v2 the collections become server-backed QueryCollections; only
 
 On first start (empty database) Hamster asks for a language and offers the
 example list for it, or an empty list with just the departments/locations.
-Example lists live in `src/data/seeds/<lang>.json` (DE is based on the real
-Keep list, EN is a translation). The UI language can be changed later under
+Example lists live in `src/data/seeds/<lang>.json` (DE is exported from the
+owner's own Hamster list, EN is a translation). To refresh DE from a backup
+(Manage → Export JSON): `node scripts/seed-from-backup.mjs backup.json >
+src/data/seeds/de.json`, then update EN item by item in the same order. The UI language can be changed later under
 Manage; that only changes the app's texts, not item or tag names.
 
 To add a language: copy `src/i18n/de.ts` (TypeScript enforces every key),
