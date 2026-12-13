@@ -1,7 +1,17 @@
 # AGENTS.md
 
-Guidance for coding agents working on Hamster. Read [PLAN.md](PLAN.md) (the
-product brief) and [README.md](README.md) (structure, commands) first.
+Guidance for coding agents working on Hamster. Read [README.md](README.md)
+(features, data model, structure, commands) first.
+
+## Constraints
+
+- Primary target: **Firefox on Android**, portrait, must work offline.
+- TypeScript, Vite + React, **plain CSS** (no UI framework). Keep runtime
+  dependencies minimal: React and TanStack DB; ask before adding another.
+- No backend in v1. The build must stay **one self-contained `index.html`**
+  (plus manifest, icons and service worker).
+- Out of scope unless the owner asks: accounts/auth, photo recognition, tag
+  hierarchies, multiple lists.
 
 ## Before you push
 
