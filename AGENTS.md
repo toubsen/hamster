@@ -5,11 +5,17 @@ Guidance for coding agents working on Hamster. Read [README.md](README.md)
 
 ## Constraints
 
-- Primary target: **Firefox on Android**, portrait, must work offline.
-- TypeScript, Vite + React, **plain CSS** (no UI framework). Keep runtime
-  dependencies minimal: React and TanStack DB; ask before adding another.
-- No backend in v1. The build must stay **one self-contained `index.html`**
-  (plus manifest, icons and service worker).
+- Mobile browsers, portrait first, must work offline.
+- TypeScript, Vite + React, TanStack DB. Keep runtime dependencies minimal;
+  ask before adding one.
+- Styling is plain CSS in `src/styles.css` today. Tailwind is the likely
+  direction: don't add other CSS frameworks or CSS-in-JS, and don't migrate
+  to Tailwind unasked.
+- No backend in v1, so the build is **one self-contained `index.html`**
+  (plus manifest, icons and service worker). The planned next step is
+  **TanStack Start** (on Cloudflare Workers, then D1 for sync), which will
+  replace the single-file build; keep code portable to it (no reliance on
+  the single-file setup beyond `vite.config.ts`).
 - Out of scope unless the owner asks: accounts/auth, photo recognition, tag
   hierarchies, multiple lists.
 
@@ -42,7 +48,7 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
 - `items.qty`/`unit` mean "amount for next time" and are **sticky**: buying
   keeps them. `unit` is a fixed key (`UnitKey`); display names come from i18n.
 
-## UX rules (from the brief, enforced in review)
+## UX rules (enforced in review)
 
 - Touch targets ≥ 48px, no drag-and-drop anywhere, must fit 360px width
   (E2E checks horizontal overflow).

@@ -28,7 +28,7 @@ export async function noHorizontalOverflow(page: Page) {
   expect(width).toBeLessThanOrEqual(360)
 }
 
-/** Touch long-press via pointer events (what Firefox on Android sends). */
+/** Touch long-press via pointer events (what mobile browsers send). */
 export async function longPress(page: Page, name: string) {
   const target = row(page, name).locator('.row-main')
   const box = (await target.boundingBox())!

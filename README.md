@@ -12,8 +12,7 @@ department order and tick things off. It replaces a Google Keep checklist.
 
 **👉 https://toubsen.github.io/hamster/**
 
-Open it on your phone (made for Firefox on Android, works in any modern
-browser), pick a language and start with the example list. Use **Add to
+Open it on your phone in any modern browser, pick a language and start with the example list. Use **Add to
 Home screen** / **Install** to get an app icon; after the first visit it also
 works offline. Everything stays on your device: there is no server and no
 account, so use Manage → Export JSON for backups.
@@ -51,8 +50,12 @@ UUIDs and every row has `updatedAt`, ready for server sync.
 
 ## Roadmap
 
-- **v2**: sync through a small server (Cloudflare Workers + D1). The
+- **Next step: TanStack Start.** Move the app onto TanStack Start (deployed
+  to Cloudflare Workers) to get server functions and routing. This ends the
+  single-file, static-only build.
+- **v2 sync** on top of that: Cloudflare D1 behind the server functions. The
   collections become server-backed; the UI should not change.
+- **Styling**: likely move from plain CSS to Tailwind.
 - Not planned for now: accounts, photo recognition, tag hierarchies,
   multiple lists.
 
@@ -93,7 +96,7 @@ src/data/queries.ts      pure grouping/sorting logic (unit tested)
 src/data/seeds/*.json    first-run example lists per language (empty DB only)
 src/data/backup.ts       JSON export/import format + validation
 src/i18n/                UI strings (en.ts is the reference, de.ts must match)
-src/ui/                  screens and components, plain CSS in src/styles.css
+src/ui/                  screens and components; styles in src/styles.css
 public/                  manifest, icons, service worker (offline)
 ```
 
