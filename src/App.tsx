@@ -13,19 +13,17 @@ import { CountBadge, IconButton } from './ui/kit'
 import { TopBar } from './ui/TopBar'
 import { GroupBySwitch } from './ui/GroupBySwitch'
 import { useHomeGrouping } from './ui/useHomeGrouping'
+import { useNavigation } from './ui/navigation'
 import { SpotlightContext, spotlightOn, type Spotlight } from './ui/spotlight'
 import { seedDatabase } from './data/init'
 import { useI18n } from './i18n'
 
-type Tab = 'home' | 'shop'
-
 export function App({ isEmpty }: { isEmpty: boolean }) {
   const { t, lang } = useI18n()
   const [welcome, setWelcome] = useState(isEmpty)
-  const [tab, setTab] = useState<Tab>('home')
-  const [newItemId, setNewItemId] = useState<string | null>(null)
-  const [editItemId, setEditItemId] = useState<string | null>(null)
-  const [manage, setManage] = useState(false)
+  const { view, open, close } = useNavigation()
+  const { tab, manage, editItemId, newItemId } = view
+  const openEdit = (id: string) => open({ editItemId: id })
   const [spotlight, setSpotlight] = useState<Spotlight | null>(null)
   const show = (itemId: string) => setSpotlight(spotlightOn(itemId))
   const neededCount = useItems().filter((i) => i.needed).length
@@ -43,7 +41,7 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
               }}
             />
           ) : manage ? (
-            <ManageView onClose={() => setManage(false)} />
+            <ManageView onClose={() => close({ manage: false })} />
           ) : (
             <>
               <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
@@ -59,9 +57,9 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
                 {/* Settings sit in the sticky bar so they stay reachable while scrolling. */}
                 <div className="flex items-center pr-1">
                   <div className="min-w-0 flex-1">
-                    <QuickAdd onCreated={setNewItemId} onPicked={show} />
+                    <QuickAdd onCreated={(id) => open({ newItemId: id })} onPicked={show} />
                   </div>
-                  <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
+                  <IconButton aria-label={t.manage} onClick={() => open({ manage: true })}>
                     ⚙
                   </IconButton>
                 </div>
@@ -73,20 +71,26 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
                     groupBy={home.groupBy}
                     subgroupMode={home.subgroupMode}
                     subgroupBy={home.subgroupBy}
-                    onEdit={setEditItemId}
+                    onEdit={openEdit}
                   />
                 ) : (
-                  <ShopView onEdit={setEditItemId} />
+                  <ShopView onEdit={openEdit} />
                 )}
               </main>
               <nav
                 data-tabbar
                 className="fixed inset-x-0 bottom-0 z-20 flex justify-center border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
               >
-                <TabButton current={tab === 'home'} onClick={() => setTab('home')}>
+                <TabButton
+                  current={tab === 'home'}
+                  onClick={() => tab === 'shop' && close({ tab: 'home' })}
+                >
                   <span aria-hidden="true">🏠</span> {t.tabHome}
                 </TabButton>
-                <TabButton current={tab === 'shop'} onClick={() => setTab('shop')}>
+                <TabButton
+                  current={tab === 'shop'}
+                  onClick={() => tab === 'home' && open({ tab: 'shop' })}
+                >
                   <span aria-hidden="true">🛒</span> {t.tabShop}
                   {neededCount > 0 && (
                     <CountBadge data-testid="shop-count">{neededCount}</CountBadge>
@@ -99,7 +103,7 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
             <NewItemSheet
               itemId={newItemId}
               onClose={() => {
-                setNewItemId(null)
+                close({ newItemId: null })
                 show(newItemId)
               }}
             />
@@ -108,7 +112,7 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
             <EditItemSheet
               key={editItemId}
               itemId={editItemId}
-              onClose={() => setEditItemId(null)}
+              onClose={() => close({ editItemId: null })}
             />
           )}
         </div>

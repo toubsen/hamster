@@ -143,6 +143,9 @@ test('language choice and data survive a reload', async ({ page }) => {
   await page.getByRole('button', { name: 'Deutsch' }).click()
   await expect(title(page)).toHaveText('Verwalten')
   await page.reload()
+  // the reload keeps the screen; Back still returns to Home
+  await expect(title(page)).toHaveText('Verwalten')
+  await page.goBack()
   await expect(title(page)).toHaveText('Zuhause')
   await expect(toggle(page, 'Eggs')).toHaveAttribute('aria-pressed', 'true')
 })
@@ -294,4 +297,45 @@ test('long Home sections are split into sub-groups, configurable in Manage (#8)'
 
   await page.reload()
   expect(await subheaders('Fridge')).toEqual([])
+})
+
+test('the Back button closes sheets and screens instead of leaving the app (#15)', async ({
+  page,
+}) => {
+  await start(page)
+  // entries the app pushed below the current one (0 = Back leaves the app)
+  const depth = () => page.evaluate(() => (history.state as { depth: number }).depth)
+
+  // Manage, then Back
+  await page.getByRole('button', { name: 'Manage' }).click()
+  await expect(title(page)).toHaveText('Manage')
+  await page.goBack()
+  await expect(title(page)).toHaveText('At home')
+
+  // Shop tab, edit sheet on top, then Back twice
+  await page.getByRole('button', { name: /Shop/ }).click()
+  await expect(title(page)).toHaveText('Shopping')
+  await page.getByRole('button', { name: /Home/ }).click()
+  await row(page, 'Milk').getByRole('button', { name: 'Edit Milk' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(title(page)).toHaveText('At home')
+
+  // closing from the UI steps back too, so Back does not reopen anything
+  await page.getByRole('button', { name: 'Manage' }).click()
+  await page.getByRole('button', { name: 'Back' }).click()
+  await expect(title(page)).toHaveText('At home')
+  await row(page, 'Milk').getByRole('button', { name: 'Edit Milk' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect(await depth()).toBe(0)
+})
+
+test('Back from the Shop tab returns to Home', async ({ page }) => {
+  await start(page)
+  await page.getByRole('button', { name: /Shop/ }).click()
+  await expect(title(page)).toHaveText('Shopping')
+  await page.goBack()
+  await expect(title(page)).toHaveText('At home')
 })

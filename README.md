@@ -32,6 +32,8 @@ account, so use Manage → Export JSON for backups.
   amounts like "2 Milch", "500 g Mehl", "Butter 6". A new name opens a small
   sheet to pick department and location (optional).
 - **Edit** (long-press or ⋯): rename, amount and unit, tags, delete.
+- **Back button**: closes sheets, Manage and the Shop tab (in that order)
+  before leaving the app.
 - **Manage** (⚙): rename, reorder, add and delete departments/locations;
   sub-grouping of long Home sections; language; JSON export and import.
 - Undo instead of confirmation dialogs everywhere; no drag-and-drop (no
