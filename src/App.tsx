@@ -11,6 +11,7 @@ import { ToastProvider } from './ui/Toast'
 import { WelcomeView } from './ui/WelcomeView'
 import { CountBadge, IconButton } from './ui/kit'
 import { TopBar } from './ui/TopBar'
+import { SpotlightContext, spotlightOn, type Spotlight } from './ui/spotlight'
 import { seedDatabase } from './data/init'
 import { useI18n } from './i18n'
 
@@ -23,54 +24,75 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
   const [newItemId, setNewItemId] = useState<string | null>(null)
   const [editItemId, setEditItemId] = useState<string | null>(null)
   const [manage, setManage] = useState(false)
+  const [spotlight, setSpotlight] = useState<Spotlight | null>(null)
+  const show = (itemId: string) => setSpotlight(spotlightOn(itemId))
   const neededCount = useItems().filter((i) => i.needed).length
 
   return (
     <ToastProvider>
-      <div className="mx-auto min-h-dvh max-w-[640px] pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+16px)]">
-        {welcome ? (
-          <WelcomeView
-            onStart={(withExample) => {
-              seedDatabase(lang, withExample)
-              setWelcome(false)
-            }}
-          />
-        ) : manage ? (
-          <ManageView onClose={() => setManage(false)} />
-        ) : (
-          <>
-            <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
-              <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
-                ⚙
-              </IconButton>
-            </TopBar>
-            <div data-sticky-top data-testid="sticky-top" className="sticky top-0 z-10 bg-bg">
-              <QuickAdd onCreated={setNewItemId} />
-              {tab === 'home' && <JumpBar />}
-            </div>
-            <main>
-              {tab === 'home' ? (
-                <HomeView onEdit={setEditItemId} />
-              ) : (
-                <ShopView onEdit={setEditItemId} />
-              )}
-            </main>
-            <nav className="fixed inset-x-0 bottom-0 z-20 flex justify-center border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
-              <TabButton current={tab === 'home'} onClick={() => setTab('home')}>
-                <span aria-hidden="true">🏠</span> {t.tabHome}
-              </TabButton>
-              <TabButton current={tab === 'shop'} onClick={() => setTab('shop')}>
-                <span aria-hidden="true">🛒</span> {t.tabShop}
-                {neededCount > 0 && <CountBadge data-testid="shop-count">{neededCount}</CountBadge>}
-              </TabButton>
-            </nav>
-          </>
-        )}
-        {newItemId && <NewItemSheet itemId={newItemId} onClose={() => setNewItemId(null)} />}
-        {editItemId && (
-          <EditItemSheet key={editItemId} itemId={editItemId} onClose={() => setEditItemId(null)} />
-        )}
-      </div>
+      <SpotlightContext value={spotlight}>
+        <div className="mx-auto min-h-dvh max-w-[640px] pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+88px)]">
+          {welcome ? (
+            <WelcomeView
+              onStart={(withExample) => {
+                seedDatabase(lang, withExample)
+                setWelcome(false)
+              }}
+            />
+          ) : manage ? (
+            <ManageView onClose={() => setManage(false)} />
+          ) : (
+            <>
+              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
+                <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
+                  ⚙
+                </IconButton>
+              </TopBar>
+              <div data-sticky-top data-testid="sticky-top" className="sticky top-0 z-10 bg-bg">
+                <QuickAdd onCreated={setNewItemId} onPicked={show} />
+                {tab === 'home' && <JumpBar />}
+              </div>
+              <main>
+                {tab === 'home' ? (
+                  <HomeView onEdit={setEditItemId} />
+                ) : (
+                  <ShopView onEdit={setEditItemId} />
+                )}
+              </main>
+              <nav
+                data-tabbar
+                className="fixed inset-x-0 bottom-0 z-20 flex justify-center border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+              >
+                <TabButton current={tab === 'home'} onClick={() => setTab('home')}>
+                  <span aria-hidden="true">🏠</span> {t.tabHome}
+                </TabButton>
+                <TabButton current={tab === 'shop'} onClick={() => setTab('shop')}>
+                  <span aria-hidden="true">🛒</span> {t.tabShop}
+                  {neededCount > 0 && (
+                    <CountBadge data-testid="shop-count">{neededCount}</CountBadge>
+                  )}
+                </TabButton>
+              </nav>
+            </>
+          )}
+          {newItemId && (
+            <NewItemSheet
+              itemId={newItemId}
+              onClose={() => {
+                setNewItemId(null)
+                show(newItemId)
+              }}
+            />
+          )}
+          {editItemId && (
+            <EditItemSheet
+              key={editItemId}
+              itemId={editItemId}
+              onClose={() => setEditItemId(null)}
+            />
+          )}
+        </div>
+      </SpotlightContext>
     </ToastProvider>
   )
 }

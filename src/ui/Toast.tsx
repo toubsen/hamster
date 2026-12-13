@@ -45,6 +45,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         <div
           key={toast.id}
           aria-live="polite"
+          data-toast
           className="fixed inset-x-3 bottom-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+12px)] z-40 mx-auto flex min-h-14 max-w-[616px] animate-toast-in items-center gap-2 rounded-card bg-toast py-1 pr-1 pl-4 text-white shadow-[0_8px_24px_rgb(0_0_0/0.3)]"
         >
           <span data-testid="toast" className="min-w-0 flex-1">

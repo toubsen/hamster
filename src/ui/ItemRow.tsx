@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { useFormatAmount, useT } from '../i18n'
 import type { Item } from '../data/types'
 import { AmountBadge, IconButton, cx } from './kit'
+import { useSpotlight } from './spotlight'
 import { useLongPress } from './useLongPress'
 
 /** A big tappable row. Long-press or the ⋯ button opens the editor. */
@@ -24,9 +25,13 @@ export function ItemRow({
   const press = useLongPress(onTap, onMore)
   const t = useT()
   const amount = useFormatAmount()(showAmount ? item : undefined)
+  const ref = useRef<HTMLLIElement>(null)
+  useSpotlight(ref, item.id)
   return (
     <li
+      ref={ref}
       data-testid="item-row"
+      data-item-id={item.id}
       className={cx(
         'flex items-stretch border-t border-line first:border-t-0',
         highlight && 'bg-needed shadow-[inset_5px_0_0_var(--color-needed-line)]',

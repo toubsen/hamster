@@ -179,3 +179,38 @@ test('works offline after the first visit', async ({ page, context, browserName 
   await page.reload()
   await expect(row(page, 'Milk')).toBeVisible()
 })
+
+test('picking a search result closes the keyboard and shows the item (#4)', async ({ page }) => {
+  await start(page)
+  const input = page.getByRole('textbox', { name: 'Add item' })
+  const zest = row(page, 'Grated lemon zest')
+  await expect(zest).not.toBeInViewport()
+
+  await input.fill('zest')
+  await page
+    .getByTestId('suggestions')
+    .getByRole('button', { name: /^Grated lemon zest/ })
+    .click()
+  await expect(input).not.toBeFocused()
+  await expect(page.getByTestId('toast')).toBeInViewport()
+  await expect(toggle(page, 'Grated lemon zest')).toHaveAttribute('aria-pressed', 'true')
+  await expect(zest).toBeInViewport({ ratio: 1 })
+  // fully visible between the sticky search bar and the toast
+  const stickyBottom = await page
+    .getByTestId('sticky-top')
+    .evaluate((el) => el.getBoundingClientRect().bottom)
+  const toastTop = (await page.locator('[data-toast]').boundingBox())!.y
+  const box = (await zest.boundingBox())!
+  expect(box.y).toBeGreaterThanOrEqual(stickyBottom - 1)
+  expect(box.y + box.height).toBeLessThanOrEqual(toastTop + 1)
+})
+
+test('a new item is shown once its location is picked', async ({ page }) => {
+  await start(page)
+  await page.getByRole('textbox', { name: 'Add item' }).fill('Mystery thing')
+  await page.keyboard.press('Enter')
+  const sheet = page.getByRole('dialog')
+  await sheet.getByRole('button', { name: 'Cupboard', exact: true }).click()
+  await sheet.getByRole('button', { name: 'Done' }).click()
+  await expect(row(page, 'Mystery thing')).toBeInViewport({ ratio: 1 })
+})

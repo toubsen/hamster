@@ -8,7 +8,14 @@ import { AmountBadge, IconButton, cx } from './kit'
 import { useToast } from './Toast'
 
 /** Sticky input: autocomplete existing items, or create a new one. */
-export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void }) {
+export function QuickAdd({
+  onCreated,
+  onPicked,
+}: {
+  onCreated: (itemId: string) => void
+  /** An existing item was put on the list. */
+  onPicked: (itemId: string) => void
+}) {
   const [text, setText] = useState('')
   const [focused, setFocused] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -34,13 +41,14 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
     const result = addOrNeed(name, amount)
     if (!result) return
     setText('')
+    // Close the keyboard: it would hide the toast and the item's row.
+    inputRef.current?.blur()
     if (result.created) {
-      inputRef.current?.blur()
       onCreated(result.item.id)
     } else {
       const label = fmt(amount ?? result.item)
       toast(t.addedToList(label ? `${result.item.name} (${label})` : result.item.name))
-      inputRef.current?.focus()
+      onPicked(result.item.id)
     }
   }
 
