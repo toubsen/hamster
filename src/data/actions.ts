@@ -230,6 +230,16 @@ export async function importSnapshot(s: Snapshot): Promise<Undo> {
   }
 }
 
+/**
+ * Delete every item, tag and tag set (start over: the app shows the welcome
+ * screen again). Deliberately no undo: the UI gates it behind a typed
+ * confirmation and offers an export first.
+ */
+export async function deleteAllData(): Promise<void> {
+  await settled()
+  await replaceAllData({ tagSets: [], tags: [], items: [], itemTags: [] })
+}
+
 /** Current data as a pretty-printed backup JSON string. */
 export function exportJson(): string {
   return JSON.stringify(toBackup(snapshot()), null, 2)

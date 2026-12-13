@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { addTag, deleteTag, exportJson, importJson, moveTag, renameTag } from '../data/actions'
+import { addTag, deleteTag, importJson, moveTag, renameTag } from '../data/actions'
+import { downloadBackup } from './downloadBackup'
 import { useItems, useTagSets, useTags } from '../data/hooks'
 import type { Tag, TagSet } from '../data/types'
 import { useToast } from './Toast'
@@ -9,7 +10,13 @@ import { TopBar } from './TopBar'
 import { useHomeGrouping } from './useHomeGrouping'
 import { SUBGROUP_MIN_ITEMS, type SubgroupMode } from '../data/queries'
 
-export function ManageView({ onClose }: { onClose: () => void }) {
+export function ManageView({
+  onClose,
+  onDeleteAll,
+}: {
+  onClose: () => void
+  onDeleteAll: () => void
+}) {
   const tagSets = useTagSets()
   const t = useT()
   return (
@@ -21,7 +28,7 @@ export function ManageView({ onClose }: { onClose: () => void }) {
         ))}
         <SubgroupSection />
         <LanguageSection />
-        <DataSection />
+        <DataSection onDeleteAll={onDeleteAll} />
         <p className="text-center text-xs text-muted">Hamster v{__APP_VERSION__}</p>
       </div>
     </div>
@@ -142,23 +149,11 @@ function TagRow({
   )
 }
 
-function DataSection() {
+function DataSection({ onDeleteAll }: { onDeleteAll: () => void }) {
   const toast = useToast()
   const fileRef = useRef<HTMLInputElement>(null)
   const itemCount = useItems().length
   const t = useT()
-
-  const doExport = () => {
-    const blob = new Blob([exportJson()], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `hamster-${new Date().toISOString().slice(0, 10)}.json`
-    document.body.append(a)
-    a.click()
-    a.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 10_000)
-  }
 
   const doImport = async (file: File) => {
     try {
@@ -173,7 +168,7 @@ function DataSection() {
     <section className="mb-[18px]">
       <SectionHeader title={t.data} sub={t.dataSummary(itemCount)} />
       <div className="flex flex-wrap gap-2 px-1">
-        <Button onClick={doExport}>{t.exportJson}</Button>
+        <Button onClick={downloadBackup}>{t.exportJson}</Button>
         <Button onClick={() => fileRef.current?.click()}>{t.importJson}</Button>
         <input
           ref={fileRef}
@@ -188,6 +183,11 @@ function DataSection() {
         />
       </div>
       <p className="mx-1 mt-2 text-sm text-muted">{t.importNote}</p>
+      <div className="mt-4 px-1">
+        <Button variant="danger" onClick={onDeleteAll}>
+          {t.deleteAll}
+        </Button>
+      </div>
     </section>
   )
 }

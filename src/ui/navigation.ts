@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /**
  * What is on screen, kept in the browser history so the system Back button
@@ -12,6 +12,8 @@ export interface View {
   manage: boolean
   editItemId: string | null
   newItemId: string | null
+  /** The "delete all data" confirmation (over Manage). */
+  deleteAll: boolean
   /** Entries this app pushed below the current one. */
   depth: number
 }
@@ -21,6 +23,7 @@ export const HOME: View = {
   manage: false,
   editItemId: null,
   newItemId: null,
+  deleteAll: false,
   depth: 0,
 }
 
@@ -51,8 +54,19 @@ export function useNavigation() {
     return v
   })
 
+  // Set while reset() unwinds our entries; the popstate that ends it lands on Home.
+  const resetting = useRef(false)
+
   useEffect(() => {
-    const onPop = (e: PopStateEvent) => setView(initialSheets(e.state))
+    const onPop = (e: PopStateEvent) => {
+      if (resetting.current) {
+        resetting.current = false
+        history.replaceState(HOME, '')
+        setView(HOME)
+        return
+      }
+      setView(initialSheets(e.state))
+    }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
@@ -85,7 +99,18 @@ export function useNavigation() {
     [view],
   )
 
-  return { view, open, close }
+  /** Back to plain Home, dropping every entry this app pushed (e.g. after deleting all data). */
+  const reset = useCallback(() => {
+    if (view.depth > 0) {
+      resetting.current = true
+      history.go(-view.depth)
+      return
+    }
+    history.replaceState(HOME, '')
+    setView(HOME)
+  }, [view.depth])
+
+  return { view, open, close, reset }
 }
 
 /** Like initialView, but keeps open sheets: used when moving through history. */
@@ -97,5 +122,6 @@ function initialSheets(state: unknown): View {
     ...v,
     editItemId: typeof s.editItemId === 'string' ? s.editItemId : null,
     newItemId: typeof s.newItemId === 'string' ? s.newItemId : null,
+    deleteAll: s.deleteAll === true,
   }
 }

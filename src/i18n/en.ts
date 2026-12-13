@@ -86,6 +86,14 @@ export const en = {
   subgroupsNote: (n: number) => `Home sections with more than ${n} items get sub-headers.`,
   subgroupsNone: 'Off',
   subgroupsLetter: 'A–Z',
+  deleteAll: 'Delete all data…',
+  deleteAllTitle: 'Delete all data?',
+  deleteAllText:
+    'This removes every item, department and location on this device and starts over with the welcome screen. It cannot be undone.',
+  deleteAllExportHint: 'Save a backup first if you might want it back.',
+  deleteAllWord: 'DELETE',
+  deleteAllConfirmLabel: (word: string) => `Type ${word} to confirm`,
+  deleteAllConfirm: 'Delete everything',
   language: 'Language',
   languageNote: 'Changes the app’s texts only; your items and tags keep their names.',
 

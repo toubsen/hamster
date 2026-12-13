@@ -12,7 +12,8 @@ import { WelcomeView } from './ui/WelcomeView'
 import { CountBadge, IconButton } from './ui/kit'
 import { TopBar } from './ui/TopBar'
 import { GroupBySwitch } from './ui/GroupBySwitch'
-import { useHomeGrouping } from './ui/useHomeGrouping'
+import { resetHomeGrouping, useHomeGrouping } from './ui/useHomeGrouping'
+import { DeleteAllSheet } from './ui/DeleteAllSheet'
 import { useNavigation } from './ui/navigation'
 import { SpotlightContext, spotlightOn, type Spotlight } from './ui/spotlight'
 import { seedDatabase } from './data/init'
@@ -21,8 +22,8 @@ import { useI18n } from './i18n'
 export function App({ isEmpty }: { isEmpty: boolean }) {
   const { t, lang } = useI18n()
   const [welcome, setWelcome] = useState(isEmpty)
-  const { view, open, close } = useNavigation()
-  const { tab, manage, editItemId, newItemId } = view
+  const { view, open, close, reset } = useNavigation()
+  const { tab, manage, editItemId, newItemId, deleteAll } = view
   const openEdit = (id: string) => open({ editItemId: id })
   const [spotlight, setSpotlight] = useState<Spotlight | null>(null)
   const show = (itemId: string) => setSpotlight(spotlightOn(itemId))
@@ -41,7 +42,10 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
               }}
             />
           ) : manage ? (
-            <ManageView onClose={() => close({ manage: false })} />
+            <ManageView
+              onClose={() => close({ manage: false })}
+              onDeleteAll={() => open({ deleteAll: true })}
+            />
           ) : (
             <>
               <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
@@ -105,6 +109,16 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
               onClose={() => {
                 close({ newItemId: null })
                 show(newItemId)
+              }}
+            />
+          )}
+          {deleteAll && (
+            <DeleteAllSheet
+              onClose={() => close({ deleteAll: false })}
+              onDeleted={() => {
+                resetHomeGrouping()
+                reset()
+                setWelcome(true)
               }}
             />
           )}

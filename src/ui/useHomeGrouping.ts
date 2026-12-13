@@ -1,7 +1,13 @@
 import { useTagSets } from '../data/hooks'
 import { isSubgroupMode, type SubgroupMode } from '../data/queries'
 import type { TagSet } from '../data/types'
-import { useStoredState } from './useStoredState'
+import { clearStoredState, useStoredState } from './useStoredState'
+
+const GROUP_BY_KEY = 'hamster.homeGroupBy'
+const SUBGROUP_KEY = 'hamster.homeSubgroup'
+
+/** Back to the default Home grouping. */
+export const resetHomeGrouping = () => clearStoredState([GROUP_BY_KEY, SUBGROUP_KEY])
 
 /**
  * How Home is grouped, as per-device preferences: the primary tag set (by
@@ -9,9 +15,9 @@ import { useStoredState } from './useStoredState'
  */
 export function useHomeGrouping() {
   const tagSets = useTagSets()
-  const [groupByKey, setGroupByKey] = useStoredState<string>('hamster.homeGroupBy', 'location')
+  const [groupByKey, setGroupByKey] = useStoredState<string>(GROUP_BY_KEY, 'location')
   const [subgroupMode, setSubgroupMode] = useStoredState<SubgroupMode>(
-    'hamster.homeSubgroup',
+    SUBGROUP_KEY,
     'tagset',
     isSubgroupMode,
   )
