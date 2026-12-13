@@ -110,3 +110,7 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
   the cache name; bump `CACHE` in `sw.js` only when its asset list changes.
 - `base: './'` in Vite: the app is served from `/hamster/` on Pages; keep all
   asset and manifest paths relative.
+- App icons: `public/icon.svg` is the only source. After editing it run
+  `node scripts/render-icons.mjs` to regenerate the PNGs (incl. the
+  full-bleed `apple-touch-icon` and the maskable one, art scaled into the
+  safe zone); commit both.

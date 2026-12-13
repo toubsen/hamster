@@ -1,6 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#2f6f4f"/>
-  <path d="M120 196h272l-30 170a32 32 0 0 1-31 26H181a32 32 0 0 1-31-26z" fill="#fff1c9"/>
-  <path d="M184 196l52-84M328 196l-52-84" stroke="#fff1c9" stroke-width="28" stroke-linecap="round" fill="none"/>
-  <path d="M196 290l44 44 84-92" stroke="#2f6f4f" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Source of all app icons: run `node scripts/render-icons.mjs` after editing. -->
+  <rect id="bg" width="512" height="512" rx="112" fill="#2f6f4f"/>
+  <g id="art">
+    <!-- basket handle (behind) -->
+    <path d="M116 330 C116 40 396 40 396 330" stroke="#fff1c9" stroke-width="24" fill="none" stroke-linecap="round"/>
+    <!-- ears -->
+    <circle cx="184" cy="168" r="40" fill="#c98a4b"/>
+    <circle cx="328" cy="168" r="40" fill="#c98a4b"/>
+    <circle cx="186" cy="172" r="22" fill="#f2a7a0"/>
+    <circle cx="326" cy="172" r="22" fill="#f2a7a0"/>
+    <!-- head -->
+    <ellipse cx="256" cy="262" rx="124" ry="110" fill="#dfa363"/>
+    <!-- cheek pouches + muzzle -->
+    <ellipse cx="178" cy="292" rx="58" ry="50" fill="#f7e3c4"/>
+    <ellipse cx="334" cy="292" rx="58" ry="50" fill="#f7e3c4"/>
+    <ellipse cx="256" cy="300" rx="52" ry="46" fill="#f7e3c4"/>
+    <!-- blaze -->
+    <path d="M256 160 C240 200 240 240 256 262 C272 240 272 200 256 160z" fill="#f7e3c4"/>
+    <!-- eyes -->
+    <circle cx="206" cy="242" r="17" fill="#2a1d14"/>
+    <circle cx="306" cy="242" r="17" fill="#2a1d14"/>
+    <circle cx="212" cy="236" r="6" fill="#fff"/>
+    <circle cx="312" cy="236" r="6" fill="#fff"/>
+    <!-- nose + mouth -->
+    <ellipse cx="256" cy="282" rx="13" ry="9" fill="#e07f86"/>
+    <path d="M256 291v10 M256 301c-6 9-16 9-20 3 M256 301c6 9 16 9 20 3" stroke="#2a1d14" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- basket -->
+    <path d="M104 334h304l-30 112a24 24 0 0 1-23 18H157a24 24 0 0 1-23-18z" fill="#fff1c9"/>
+    <path d="M190 350l10 100 M256 350v100 M322 350l-10 100 M122 392h268" stroke="#e3c98e" stroke-width="10" stroke-linecap="round"/>
+    <!-- paws on the rim -->
+    <rect x="88" y="318" width="336" height="30" rx="15" fill="#fff1c9"/>
+    <ellipse cx="200" cy="320" rx="26" ry="17" fill="#e9b47a"/>
+    <ellipse cx="312" cy="320" rx="26" ry="17" fill="#e9b47a"/>
+    <path d="M190 312v12 M200 310v14 M210 312v12 M302 312v12 M312 310v14 M322 312v12" stroke="#b97c42" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>
