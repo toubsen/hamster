@@ -52,6 +52,9 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
 - Touch targets ≥ 48px, no drag-and-drop anywhere, must fit 360px width
   (E2E checks horizontal overflow).
 - Instant UI; nothing waits on storage after startup.
+- Screens and sheets go through `useNavigation()` (`src/ui/navigation.ts`):
+  `open(patch)` pushes a history entry, `close(fallback)` goes back one, so
+  the system Back button closes them. Don't keep screen state in `useState`.
 - Every `<button>` declares `type` (lint rule `react/button-has-type`).
 
 ## Styling
