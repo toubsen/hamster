@@ -19,17 +19,17 @@ account, so use Manage → Export JSON for backups.
 
 ## Features
 
-- **Home**: every item, grouped by where it lives at home (location, in your
-  shelf order). Tap to put it on the list; needed items are highlighted. A
-  jump bar under the input field scrolls to a location, shows how many
-  items there are needed and marks the section you are in.
+- **Home**: every item, grouped by where it lives at home (location) or, via
+  the switch in the title row, by department; A–Z inside each group. Tap to
+  put it on the list; needed items are highlighted. A jump bar under the
+  input field scrolls to a section, shows how many items there are needed
+  and marks the section you are in.
 - **Shop**: only needed items, grouped by store department in your walking
   route; items without a department come last. Tap = bought, with a 5 s undo.
 - **Quick add** (Home and Shop): autocomplete over all items; understands
   amounts like "2 Milch", "500 g Mehl", "Butter 6". A new name opens a small
   sheet to pick department and location (optional).
-- **Edit** (long-press or ⋯): rename, amount and unit, tags, move up/down
-  within its location, delete.
+- **Edit** (long-press or ⋯): rename, amount and unit, tags, delete.
 - **Manage** (⚙): rename, reorder, add and delete departments/locations;
   language; JSON export and import.
 - Undo instead of confirmation dialogs everywhere; no drag-and-drop (no
@@ -45,8 +45,8 @@ UUIDs and every row has `updatedAt`, ready for server sync.
 - `tags`: `tagSetId`, `label`, `sortOrder` (department order = walking route)
 - `items`: `name` (unique, case-insensitive), `needed`, `qty?`, `unit?`
   (amount for next time, kept after buying), `lastBought?`
-- `itemTags`: `itemId`, `tagId`, `tagSetId`, `position` (order within the
-  tag, e.g. shelf order in a location); one tag per single-valued tag set
+- `itemTags`: `itemId`, `tagId`, `tagSetId`, `position` (stored but
+  unused: items sort A–Z); one tag per single-valued tag set
 
 ## Roadmap
 

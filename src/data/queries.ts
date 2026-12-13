@@ -43,7 +43,8 @@ export interface GroupOptions {
 
 /**
  * Group items by the tags of one tag set.
- * Groups follow tag order; inside a group items follow `position`, then name.
+ * Groups follow tag order; inside a group items are sorted by name (A–Z,
+ * case- and accent-insensitive, so "Äpfel" sorts with A).
  * Items without a tag in the set end up in a trailing `tag: null` group
  * (only present when non-empty). An item linked to several tags of a
  * multi-valued set appears in each of those groups.
@@ -75,8 +76,7 @@ export function groupByTag(opts: GroupOptions): Group[] {
     for (const link of links) byTag.get(link.tagId)!.push({ item, link })
   }
 
-  const cmp = (a: GroupEntry, b: GroupEntry) =>
-    (a.link?.position ?? 0) - (b.link?.position ?? 0) || byLabel(a.item.name, b.item.name)
+  const cmp = (a: GroupEntry, b: GroupEntry) => byLabel(a.item.name, b.item.name)
 
   const groups: Group[] = []
   for (const tag of tags) {

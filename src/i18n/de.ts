@@ -24,6 +24,7 @@ export const de: Messages = {
 
   neededSummary: (n) => (n === 0 ? 'Nichts auf der Liste' : `${n} auf der Liste`),
   noLocation: 'Ohne Ort',
+  groupBy: 'Gruppieren nach',
   emptyGroup: 'Noch keine Artikel',
   jumpTo: 'Zu Bereich springen',
   editItemLabel: (name) => `${name} bearbeiten`,
@@ -37,9 +38,6 @@ export const de: Messages = {
   name: 'Name',
   none: 'Keine',
   onShoppingList: 'Auf der Einkaufsliste',
-  position: (index, count, label) => `Position ${index} von ${count} in ${label}`,
-  moveUp: 'Nach oben',
-  moveDown: 'Nach unten',
   delete: 'Löschen',
   deleted: (name) => `${name} gelöscht`,
   errEmptyName: 'Der Name darf nicht leer sein',
@@ -62,7 +60,7 @@ export const de: Messages = {
   clearAmount: 'Keine Menge',
 
   hintShopping: 'Reihenfolge = dein Weg durch den Laden.',
-  hintHome: 'Gruppiert die Ansicht Zuhause.',
+  hintHome: 'Standard-Gruppierung für Zuhause.',
   newTag: (setLabel) => `${setLabel} hinzufügen…`,
   add: 'Hinzufügen',
   renameTag: (label) => `${label} umbenennen`,

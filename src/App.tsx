@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { useItems } from './data/hooks'
+import { useItems, useTagSets } from './data/hooks'
 import { EditItemSheet } from './ui/EditItemSheet'
 import { HomeView } from './ui/HomeView'
 import { JumpBar } from './ui/JumpBar'
@@ -11,6 +11,8 @@ import { ToastProvider } from './ui/Toast'
 import { WelcomeView } from './ui/WelcomeView'
 import { CountBadge, IconButton } from './ui/kit'
 import { TopBar } from './ui/TopBar'
+import { GroupBySwitch } from './ui/GroupBySwitch'
+import { useStoredState } from './ui/useStoredState'
 import { SpotlightContext, spotlightOn, type Spotlight } from './ui/spotlight'
 import { seedDatabase } from './data/init'
 import { useI18n } from './i18n'
@@ -27,6 +29,13 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
   const [spotlight, setSpotlight] = useState<Spotlight | null>(null)
   const show = (itemId: string) => setSpotlight(spotlightOn(itemId))
   const neededCount = useItems().filter((i) => i.needed).length
+  // Home grouping: a tag set key, per device. Falls back to the set meant for Home.
+  const tagSets = useTagSets()
+  const [groupByKey, setGroupByKey] = useStoredState('hamster.homeGroupBy', 'location')
+  const groupBy =
+    tagSets.find((s) => s.key === groupByKey) ??
+    tagSets.find((s) => s.ui.groupsView === 'home') ??
+    tagSets[0]
 
   return (
     <ToastProvider>
@@ -43,7 +52,15 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
             <ManageView onClose={() => setManage(false)} />
           ) : (
             <>
-              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop} />
+              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
+                {tab === 'home' && (
+                  <GroupBySwitch
+                    tagSets={tagSets}
+                    value={groupBy}
+                    onChange={(s) => setGroupByKey(s.key)}
+                  />
+                )}
+              </TopBar>
               <div data-sticky-top data-testid="sticky-top" className="sticky top-0 z-10 bg-bg">
                 {/* Settings sit in the sticky bar so they stay reachable while scrolling. */}
                 <div className="flex items-center pr-1">
@@ -54,11 +71,11 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
                     ⚙
                   </IconButton>
                 </div>
-                {tab === 'home' && <JumpBar />}
+                {tab === 'home' && <JumpBar groupBy={groupBy} />}
               </div>
               <main>
                 {tab === 'home' ? (
-                  <HomeView onEdit={setEditItemId} />
+                  <HomeView groupBy={groupBy} onEdit={setEditItemId} />
                 ) : (
                   <ShopView onEdit={setEditItemId} />
                 )}

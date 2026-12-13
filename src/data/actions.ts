@@ -145,25 +145,6 @@ export function setItemTag(itemId: string, tagSetId: string, tagId: string | nul
   )
 }
 
-/** Move an item up (-1) or down (+1) inside one of its tags. */
-export function moveItemInTag(itemId: string, tagId: string, dir: -1 | 1) {
-  const links = [...itemTagsCollection.values()].filter((l) => l.tagId === tagId)
-  const names = new Map<string, string>()
-  for (const l of links) names.set(l.id, itemsCollection.get(l.itemId)?.name ?? '')
-  links.sort((a, b) => a.position - b.position || (names.get(a.id)! < names.get(b.id)! ? -1 : 1))
-  const link = links.find((l) => l.itemId === itemId)
-  if (!link) return
-  const t = now()
-  for (const { id, position } of moveInList(links, link.id, dir)) {
-    track(
-      itemTagsCollection.update(id, (d) => {
-        d.position = position
-        d.updatedAt = t
-      }),
-    )
-  }
-}
-
 /** Delete an item and its tag links. Returns undo. */
 export function deleteItem(id: string): Undo {
   const item = itemsCollection.get(id)

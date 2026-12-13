@@ -36,15 +36,18 @@ export function useTags(tagSetId: string | undefined): Tag[] {
   return useMemo(() => sortTags(tags.filter((t) => t.tagSetId === tagSetId)), [tags, tagSetId])
 }
 
-/** Home: every item grouped by location (empty locations included). */
-export function useHomeGroups(): Group[] {
+/**
+ * Home: every item grouped by the given tag set. Empty groups are kept for
+ * the tag set meant for Home (locations), so a new list shows its places.
+ */
+export function useHomeGroups(groupBy: TagSet | undefined): Group[] {
   const items = useItems()
   const itemTags = useItemTags()
   const tags = useAllTags()
-  const location = useTagSet('location')
+  const includeEmpty = groupBy?.ui.groupsView === 'home'
   return useMemo(
-    () => groupByTag({ items, itemTags, tags, tagSetId: location?.id, includeEmpty: true }),
-    [items, itemTags, tags, location?.id],
+    () => groupByTag({ items, itemTags, tags, tagSetId: groupBy?.id, includeEmpty }),
+    [items, itemTags, tags, groupBy?.id, includeEmpty],
   )
 }
 

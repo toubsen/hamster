@@ -70,18 +70,6 @@ describe('actions', () => {
     expect([...itemTagsCollection.values()].filter((l) => l.itemId === item.id)).toHaveLength(0)
   })
 
-  it('moveItemInTag reorders within a location', () => {
-    const fridge = tagId('Fridge')
-    const order = () =>
-      [...itemTagsCollection.values()]
-        .filter((l) => l.tagId === fridge)
-        .sort((a, b) => a.position - b.position)
-        .map((l) => itemsCollection.get(l.itemId)!.name)
-    expect(order().slice(0, 2)).toEqual(['Tomatoes', 'Milk'])
-    A.moveItemInTag(byName('Milk').id, fridge, -1)
-    expect(order().slice(0, 2)).toEqual(['Milk', 'Tomatoes'])
-  })
-
   it('deleteItem removes links and undo restores them', () => {
     const cheese = byName('Cheese')
     const before = [...itemTagsCollection.values()].filter((l) => l.itemId === cheese.id).length

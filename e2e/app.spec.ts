@@ -236,3 +236,32 @@ test('jump bar marks the current section; settings stay reachable (#7)', async (
   await expect(chip('Fridge')).toHaveAttribute('aria-current', 'true')
   await noHorizontalOverflow(page)
 })
+
+test('Home can be grouped by department; the choice survives a reload (#8)', async ({ page }) => {
+  await start(page)
+  const groupBy = page.getByRole('group', { name: 'Group by' })
+  await expect(groupBy.getByRole('button', { name: 'Location' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  expect(await groupNames(page)).toEqual(['Fridge', 'Freezer', 'Cupboard'])
+  // items are A–Z inside a group
+  const freezer = page.locator('section', {
+    has: page.getByRole('heading', { level: 2, name: 'Freezer' }),
+  })
+  await expect(freezer.getByTestId('item-name')).toHaveText(['Fish fingers', 'Ice cream'])
+
+  await groupBy.getByRole('button', { name: 'Department' }).click()
+  const departments = await groupNames(page)
+  expect(departments.slice(0, 3)).toEqual(['Bakery', 'Pets', 'Produce'])
+  const bar = page.getByRole('navigation', { name: 'Jump to section' })
+  await expect(bar.getByRole('button').first()).toHaveText('Bakery')
+  await noHorizontalOverflow(page)
+
+  await page.reload()
+  await expect(groupBy.getByRole('button', { name: 'Department' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  expect(await groupNames(page)).toEqual(departments)
+})
