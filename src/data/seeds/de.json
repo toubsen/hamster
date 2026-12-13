@@ -32,7 +32,7 @@
       "tags": [
         "Kühlschrank",
         "Tiefkühler",
-        "Vorratskammer"
+        "Vorratsschrank"
       ]
     }
   ],
@@ -40,52 +40,52 @@
     {
       "name": "Semmeln",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Brezen",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Brot",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Aufbackbrötchen",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Toastbrot",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Käsestange",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Simit",
       "department": "Frisches Brot",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Leckerli Buddy",
       "department": "Tiere",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Äpfel",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Bananen",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Gurken",
@@ -100,17 +100,17 @@
     {
       "name": "Cherrytomaten",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Tomaten",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Bio Kartoffeln",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Salat",
@@ -130,7 +130,7 @@
     {
       "name": "Zitronen",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Zucchini",
@@ -141,17 +141,17 @@
     {
       "name": "Pflaumen",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Kartoffeln",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Zwiebeln",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Karotten",
@@ -177,7 +177,7 @@
     {
       "name": "Rote Zwiebeln",
       "department": "Gemüse",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Rotkohl",
@@ -202,68 +202,68 @@
     {
       "name": "Nutella",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Honig",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Würfelzucker",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Chips",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Kaffee Espresso",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Kaffee Prodomo",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Schokokränze",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Schokokekse",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Schoko-Creme-Kuchen",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Schoko-Eier",
       "department": "Cerealien",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 3
     },
     {
       "name": "Schokostäbchen",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Nüsse in Schoko",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Cappuccino",
       "department": "Cerealien",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Bio Joghurt",
@@ -410,214 +410,214 @@
     {
       "name": "H-Milch",
       "department": "Vorräte",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 2
     },
     {
       "name": "H-Sahne",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Eiswaffeln",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Rote Linsen",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Salz",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Erbsen & Möhren (Glas)",
       "department": "Vorräte",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 2,
       "unit": "jar"
     },
     {
       "name": "Essiggurken",
       "department": "Vorräte",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 4,
       "unit": "jar"
     },
     {
       "name": "Nudeln",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Spaghetti",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Lasagneplatten",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Reisnudeln",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Curry",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Tomatensauce",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Mehl Bio Weizen",
       "department": "Vorräte",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 2,
       "unit": "kg"
     },
     {
       "name": "Mehl Bio Roggen",
       "department": "Vorräte",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 2,
       "unit": "kg"
     },
     {
       "name": "Vanillinzucker",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Senf scharf",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Süßer Senf",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Kartoffelbrei",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Sonnenblumenöl",
       "department": "Vorräte",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 2,
       "unit": "bottle"
     },
     {
       "name": "Brotgewürz",
       "department": "Vorräte",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Kukident",
       "department": "Drogerie",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Wattestäbchen",
       "department": "Drogerie",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Gummibärchen",
       "department": "Süßes",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Yogurette",
       "department": "Süßes",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Weiße Crisp-Schoko",
       "department": "Süßes",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Spülmittel",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Handseife",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Toilettenpapier",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Küchenrolle",
       "department": "Putzmittel",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 3,
       "unit": "pack"
     },
     {
       "name": "Müllbeutel 35 l",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Bio-Mülltüten",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Taschentücher",
       "department": "Putzmittel",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Wasser still",
       "department": "Getränke",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 3
     },
     {
       "name": "Sprudel",
       "department": "Getränke",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 3
     },
     {
       "name": "Pfirsichsaft",
       "department": "Getränke",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Apfelsaft",
       "department": "Getränke",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Capri-Sonne",
       "department": "Getränke",
-      "location": "Vorratskammer",
+      "location": "Vorratsschrank",
       "qty": 4,
       "unit": "pack"
     },
     {
       "name": "Spezi / Cola",
       "department": "Getränke",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Eis",
@@ -632,12 +632,12 @@
     {
       "name": "Tortenguss rot",
       "department": "Backen",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     },
     {
       "name": "Geriebene Zitronenschale",
       "department": "Backen",
-      "location": "Vorratskammer"
+      "location": "Vorratsschrank"
     }
   ]
 }
