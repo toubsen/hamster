@@ -70,7 +70,9 @@ function reveal(el: HTMLElement): boolean {
   const below =
     document.querySelector<HTMLElement>('[data-toast]') ??
     document.querySelector<HTMLElement>('[data-tabbar]')
-  const top = sticky?.getBoundingClientRect().bottom ?? 0
+  // The row's own section header sticks below the sticky bar, so stay below it too.
+  const header = el.closest('section')?.querySelector<HTMLElement>('[data-section-header]')
+  const top = (sticky?.getBoundingClientRect().bottom ?? 0) + (header?.offsetHeight ?? 0)
   const bottom = below?.getBoundingClientRect().top ?? window.innerHeight
   const rect = el.getBoundingClientRect()
   if (rect.top >= top && rect.bottom <= bottom) return false

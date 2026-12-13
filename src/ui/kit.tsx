@@ -132,18 +132,29 @@ export function Field({ legend, children }: { legend: ReactNode; children: React
   )
 }
 
-/** Uppercase section header row. */
+/**
+ * Uppercase section header row. `sticky` pins it under the app's sticky top
+ * bar (whose height App publishes as --sticky-h) while its section scrolls.
+ */
 export function SectionHeader({
   title,
   sub,
   aside,
+  sticky,
 }: {
   title: ReactNode
   sub?: ReactNode
   aside?: ReactNode
+  sticky?: boolean
 }) {
   return (
-    <header className="flex min-h-11 items-center gap-2 px-1">
+    <header
+      data-section-header
+      className={cx(
+        'flex min-h-11 items-center gap-2 px-1',
+        sticky && 'sticky top-(--sticky-h) z-[5] bg-bg',
+      )}
+    >
       <div className="flex min-w-0 flex-1 flex-col py-1">
         <h2 className="truncate text-base font-bold tracking-[0.04em] text-muted uppercase">
           {title}

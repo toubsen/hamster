@@ -22,7 +22,8 @@ account, so use Manage → Export JSON for backups.
 - **Home**: every item, grouped by where it lives at home (location, in your
   shelf order). Tap to put it on the list; needed items are highlighted. A
   jump bar under the input field scrolls to a location and shows how many
-  items there are needed.
+  items there are needed. Section headers stay pinned while you scroll; their
+  **+** adds an item straight into that location.
 - **Shop**: only needed items, grouped by store department in your walking
   route; items without a department come last. Tap = bought, with a 5 s undo.
 - **Quick add** (Home and Shop): autocomplete over all items; understands

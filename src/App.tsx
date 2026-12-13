@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useItems } from './data/hooks'
+import type { Tag } from './data/types'
 import { EditItemSheet } from './ui/EditItemSheet'
 import { HomeView } from './ui/HomeView'
 import { JumpBar } from './ui/JumpBar'
@@ -27,11 +28,19 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
   const [spotlight, setSpotlight] = useState<Spotlight | null>(null)
   const show = (itemId: string) => setSpotlight(spotlightOn(itemId))
   const neededCount = useItems().filter((i) => i.needed).length
+  // Tag preset by a Home section's "+" for the next new item.
+  const [addTarget, setAddTarget] = useState<Tag | undefined>()
+  const quickAddRef = useRef<HTMLInputElement>(null)
+  const [stickyHeight, stickyRef] = useHeight()
 
   return (
     <ToastProvider>
       <SpotlightContext value={spotlight}>
-        <div className="mx-auto min-h-dvh max-w-[640px] pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+88px)]">
+        <div
+          // Section headers stick right below the sticky bar.
+          style={{ '--sticky-h': `${stickyHeight}px` } as CSSProperties}
+          className="mx-auto min-h-dvh max-w-[640px] pb-[calc(var(--spacing-tabbar)+env(safe-area-inset-bottom)+88px)]"
+        >
           {welcome ? (
             <WelcomeView
               onStart={(withExample) => {
@@ -43,18 +52,40 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
             <ManageView onClose={() => setManage(false)} />
           ) : (
             <>
-              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop}>
-                <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
-                  ⚙
-                </IconButton>
-              </TopBar>
-              <div data-sticky-top data-testid="sticky-top" className="sticky top-0 z-10 bg-bg">
-                <QuickAdd onCreated={setNewItemId} onPicked={show} />
+              <TopBar title={tab === 'home' ? t.titleHome : t.titleShop} />
+              <div
+                ref={stickyRef}
+                data-sticky-top
+                data-testid="sticky-top"
+                className="sticky top-0 z-10 bg-bg"
+              >
+                {/* Settings sit in the sticky bar so they stay reachable while scrolling. */}
+                <div className="flex items-center pr-1">
+                  <div className="min-w-0 flex-1">
+                    <QuickAdd
+                      inputRef={quickAddRef}
+                      target={addTarget}
+                      onTargetDone={() => setAddTarget(undefined)}
+                      onCreated={setNewItemId}
+                      onPicked={show}
+                    />
+                  </div>
+                  <IconButton aria-label={t.manage} onClick={() => setManage(true)}>
+                    ⚙
+                  </IconButton>
+                </div>
                 {tab === 'home' && <JumpBar />}
               </div>
               <main>
                 {tab === 'home' ? (
-                  <HomeView onEdit={setEditItemId} />
+                  <HomeView
+                    onEdit={setEditItemId}
+                    onAddTo={(tag) => {
+                      setAddTarget(tag ?? undefined)
+                      // Focus within the tap, or mobile browsers won't open the keyboard.
+                      quickAddRef.current?.focus()
+                    }}
+                  />
                 ) : (
                   <ShopView onEdit={setEditItemId} />
                 )}
@@ -116,4 +147,17 @@ function TabButton({
       {children}
     </button>
   )
+}
+
+/** Live height of the element given the returned callback ref (0 while unmounted). */
+function useHeight() {
+  const [el, setEl] = useState<HTMLElement | null>(null)
+  const [height, setHeight] = useState(0)
+  useEffect(() => {
+    if (!el) return undefined
+    const ro = new ResizeObserver(() => setHeight(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [el])
+  return [height, setEl] as const
 }

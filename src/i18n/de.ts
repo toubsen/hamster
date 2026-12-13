@@ -20,6 +20,9 @@ export const de: Messages = {
   clear: 'Leeren',
   onList: 'auf der Liste',
   addNew: (name) => `+ „${name}“ hinzufügen`,
+  addNewTo: (name, place) => `+ „${name}“ hinzufügen (${place})`,
+  addToPlaceholder: (place) => `${place}: hinzufügen…`,
+  addToLabel: (place) => `Artikel zu ${place} hinzufügen`,
   addedToList: (name) => `${name} steht auf der Liste`,
 
   neededSummary: (n) => (n === 0 ? 'Nichts auf der Liste' : `${n} auf der Liste`),
