@@ -62,10 +62,10 @@ describe('groupByTag', () => {
     link('batteries', 'loc1', 0, 'location'),
   ]
 
-  it('groups in tag (route) order and positions within a group', () => {
+  it('groups in tag (route) order, items A–Z within a group', () => {
     const groups = groupByTag({ items, itemTags, tags, tagSetId: 'dept' })
     expect(groups.map((g) => g.tag?.label ?? null)).toEqual(['Produce', 'Bakery', 'Dairy', null])
-    expect(names(groups[2]!)).toEqual(['Milk', 'Butter'])
+    expect(names(groups[2]!)).toEqual(['Butter', 'Milk'])
   })
 
   it('puts untagged items last, alphabetically (case-insensitive)', () => {
@@ -92,14 +92,14 @@ describe('groupByTag', () => {
     expect(groups.every((g) => g.entries.length === 0)).toBe(true)
   })
 
-  it('falls back to name order when positions tie', () => {
+  it('sorts by name ignoring case, accents and stored positions', () => {
     const groups = groupByTag({
-      items: [item('b', 'Banana'), item('a', 'apple')],
-      itemTags: [link('b', 'produce', 0), link('a', 'produce', 0)],
+      items: [item('b', 'Banana'), item('a', 'apple'), item('c', 'Äpfel')],
+      itemTags: [link('b', 'produce', 0), link('a', 'produce', 5), link('c', 'produce', 9)],
       tags,
       tagSetId: 'dept',
     })
-    expect(names(groups[0]!)).toEqual(['apple', 'Banana'])
+    expect(names(groups[0]!)).toEqual(['Äpfel', 'apple', 'Banana'])
   })
 
   it('treats links to deleted tags as untagged', () => {

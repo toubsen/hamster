@@ -1,15 +1,26 @@
-import { useT } from '../i18n'
+import { useT, type Messages } from '../i18n'
 import { toggleNeeded } from '../data/actions'
 import { useHomeGroups } from '../data/hooks'
 import type { Group } from '../data/queries'
+import type { TagSet } from '../data/types'
 import { ItemRow } from './ItemRow'
 import { Card, SectionHeader } from './kit'
 
 /** DOM id of a Home section, used by the jump bar. */
 export const sectionId = (g: Group) => `section-${g.tag?.id ?? 'none'}`
 
-export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
-  const groups = useHomeGroups()
+/** Header of the group of items without a tag in `groupBy`. */
+export const untaggedLabel = (t: Messages, groupBy: TagSet | undefined) =>
+  groupBy?.key === 'location' ? t.noLocation : t.otherDepartment
+
+export function HomeView({
+  groupBy,
+  onEdit,
+}: {
+  groupBy: TagSet | undefined
+  onEdit: (itemId: string) => void
+}) {
+  const groups = useHomeGroups(groupBy)
   const t = useT()
   const neededCount = new Set(
     groups.flatMap((g) => g.entries.filter((e) => e.item.needed).map((e) => e.item.id)),
@@ -20,7 +31,7 @@ export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
       <p className="mx-1 mt-1 mb-2 text-sm text-muted">{t.neededSummary(neededCount)}</p>
       {groups.map((g) => (
         <section key={sectionId(g)} id={sectionId(g)} className="mb-[18px]">
-          <SectionHeader title={g.tag?.label ?? t.noLocation} />
+          <SectionHeader title={g.tag?.label ?? untaggedLabel(t, groupBy)} />
           {g.entries.length ? (
             <Card>
               {g.entries.map(({ item }) => (

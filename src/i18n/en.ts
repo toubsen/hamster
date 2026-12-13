@@ -28,6 +28,7 @@ export const en = {
   // home
   neededSummary: (n: number) => (n === 0 ? 'Nothing on the list' : `${n} on the list`),
   noLocation: 'No location',
+  groupBy: 'Group by',
   emptyGroup: 'No items here yet',
   jumpTo: 'Jump to section',
   editItemLabel: (name: string) => `Edit ${name}`,
@@ -43,10 +44,6 @@ export const en = {
   name: 'Name',
   none: 'None',
   onShoppingList: 'On the shopping list',
-  position: (index: number, count: number, label: string) =>
-    `Position ${index} of ${count} in ${label}`,
-  moveUp: 'Move up',
-  moveDown: 'Move down',
   delete: 'Delete',
   deleted: (name: string) => `Deleted ${name}`,
   errEmptyName: 'Name cannot be empty',
@@ -71,7 +68,7 @@ export const en = {
 
   // manage
   hintShopping: 'Order = your walking route through the store.',
-  hintHome: 'Groups the Home view.',
+  hintHome: 'Default grouping for the Home view.',
   newTag: (setLabel: string) => `New ${setLabel.toLowerCase()}…`,
   add: 'Add',
   renameTag: (label: string) => `Rename ${label}`,

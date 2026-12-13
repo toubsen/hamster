@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useHomeGroups } from '../data/hooks'
 import { useT } from '../i18n'
-import { sectionId } from './HomeView'
+import type { TagSet } from '../data/types'
+import { sectionId, untaggedLabel } from './HomeView'
 import { Chip, CountBadge, cx } from './kit'
 
 /**
@@ -9,8 +10,8 @@ import { Chip, CountBadge, cx } from './kit'
  * scroll to its section. The badge counts the needed items in it; the chip
  * of the section currently at the top is marked (aria-current).
  */
-export function JumpBar() {
-  const groups = useHomeGroups()
+export function JumpBar({ groupBy }: { groupBy: TagSet | undefined }) {
+  const groups = useHomeGroups(groupBy)
   const t = useT()
   const ids = groups.map(sectionId)
   const current = useCurrentSection(ids)
@@ -63,7 +64,7 @@ export function JumpBar() {
             )}
             onClick={() => jump(id)}
           >
-            {g.tag?.label ?? t.noLocation}
+            {g.tag?.label ?? untaggedLabel(t, groupBy)}
             {needed > 0 && (
               <CountBadge tone="needed" data-testid="jump-count">
                 {needed}

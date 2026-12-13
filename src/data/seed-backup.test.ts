@@ -24,12 +24,14 @@ describe('seed', () => {
     },
   )
 
-  it('keeps seed order as position inside a tag', () => {
+  it('groups seed items by location, A–Z inside', () => {
     const loc = findTagSet(s.tagSets, 'location')!
     const fridge = groupByTag({ ...s, tagSetId: loc.id }).find((g) => g.tag?.label === 'Fridge')!
-    expect(fridge.entries.map((e) => e.item.name)).toEqual(
-      seeds.en!.items.filter((i) => i.location === 'Fridge').map((i) => i.name),
-    )
+    const expected = seeds
+      .en!.items.filter((i) => i.location === 'Fridge')
+      .map((i) => i.name)
+      .sort((a, b) => a.localeCompare(b))
+    expect(fridge.entries.map((e) => e.item.name)).toEqual(expected)
   })
 
   it('rejects unknown tag labels', () => {
