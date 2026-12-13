@@ -67,7 +67,9 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: [checks, e2e]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # also on a manual run of main: retries a failed deploy with fresh artifacts
+    # (re-running only the failed job leaves a duplicate "github-pages" artifact)
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
