@@ -39,7 +39,7 @@ export function CheckView({ tagId, onDone }: { tagId: string; onDone: () => void
   return (
     <div className="check">
       <header className="topbar">
-        <button className="icon-btn" aria-label={t.cancel} onClick={onDone}>
+        <button type="button" className="icon-btn" aria-label={t.cancel} onClick={onDone}>
           ←
         </button>
         <div className="check-title">
@@ -54,7 +54,12 @@ export function CheckView({ tagId, onDone }: { tagId: string; onDone: () => void
             const on = missing.has(item.id)
             return (
               <li key={item.id}>
-                <button className="check-toggle" aria-pressed={on} onClick={() => toggle(item.id)}>
+                <button
+                  type="button"
+                  className="check-toggle"
+                  aria-pressed={on}
+                  onClick={() => toggle(item.id)}
+                >
                   <span className="check-box" aria-hidden="true">
                     {on ? '✓' : ''}
                   </span>
@@ -69,10 +74,10 @@ export function CheckView({ tagId, onDone }: { tagId: string; onDone: () => void
         <p className="empty-view">{t.noItemsIn(label)}</p>
       )}
       <div className="check-footer">
-        <button className="btn" onClick={onDone}>
+        <button type="button" className="btn" onClick={onDone}>
           {t.cancel}
         </button>
-        <button className="btn btn-primary" onClick={finish}>
+        <button type="button" className="btn btn-primary" onClick={finish}>
           {t.checkDone(missing.size)}
         </button>
       </div>

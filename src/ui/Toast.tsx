@@ -46,6 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <span className="toast-msg">{toast.message}</span>
           {toast.undo && (
             <button
+              type="button"
               className="toast-undo"
               onClick={() => {
                 toast.undo?.()

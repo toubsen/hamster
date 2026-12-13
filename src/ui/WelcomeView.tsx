@@ -10,10 +10,10 @@ export function WelcomeView({ onStart }: { onStart: (withExample: boolean) => vo
       <LanguageChips value={lang} onChange={setLang} />
       <p>{t.welcomeText}</p>
       <div className="welcome-actions">
-        <button className="btn btn-primary" onClick={() => onStart(true)}>
+        <button type="button" className="btn btn-primary" onClick={() => onStart(true)}>
           {t.startExample}
         </button>
-        <button className="btn" onClick={() => onStart(false)}>
+        <button type="button" className="btn" onClick={() => onStart(false)}>
           {t.startEmpty}
         </button>
       </div>

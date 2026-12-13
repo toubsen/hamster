@@ -97,6 +97,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
         <div className="move">
           <span>{t.position(placement.index + 1, placement.count, placement.label)}</span>
           <button
+            type="button"
             className="icon-btn"
             aria-label={t.moveUp}
             disabled={placement.index <= 0}
@@ -105,6 +106,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
             ▲
           </button>
           <button
+            type="button"
             className="icon-btn"
             aria-label={t.moveDown}
             disabled={placement.index >= placement.count - 1}
@@ -117,6 +119,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
 
       <div className="sheet-actions">
         <button
+          type="button"
           className="btn btn-danger"
           onClick={() => {
             const undo = deleteItem(item.id)
@@ -127,7 +130,7 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
           {t.delete}
         </button>
         <span className="spacer" />
-        <button className="btn btn-primary" onClick={() => saveName() && onClose()}>
+        <button type="button" className="btn btn-primary" onClick={() => saveName() && onClose()}>
           {t.done}
         </button>
       </div>

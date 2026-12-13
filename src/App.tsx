@@ -42,7 +42,12 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
           <>
             <header className="topbar">
               <h1>{tab === 'home' ? t.titleHome : t.titleShop}</h1>
-              <button className="icon-btn" aria-label={t.manage} onClick={() => setManage(true)}>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={t.manage}
+                onClick={() => setManage(true)}
+              >
                 ⚙
               </button>
             </header>
@@ -56,12 +61,14 @@ export function App({ isEmpty }: { isEmpty: boolean }) {
             </main>
             <nav className="tabbar">
               <button
+                type="button"
                 aria-current={tab === 'home' ? 'page' : undefined}
                 onClick={() => setTab('home')}
               >
                 <span aria-hidden="true">🏠</span> {t.tabHome}
               </button>
               <button
+                type="button"
                 aria-current={tab === 'shop' ? 'page' : undefined}
                 onClick={() => setTab('shop')}
               >

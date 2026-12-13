@@ -33,7 +33,7 @@ export function HomeView({
               )}
             </div>
             {g.tag && g.entries.length > 0 && (
-              <button className="btn btn-small" onClick={() => onCheck(g.tag!.id)}>
+              <button type="button" className="btn btn-small" onClick={() => onCheck(g.tag!.id)}>
                 {t.check}
               </button>
             )}

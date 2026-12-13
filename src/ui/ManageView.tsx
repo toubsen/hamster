@@ -11,7 +11,7 @@ export function ManageView({ onClose }: { onClose: () => void }) {
   return (
     <div className="manage">
       <header className="topbar">
-        <button className="icon-btn" aria-label={t.back} onClick={onClose}>
+        <button type="button" className="icon-btn" aria-label={t.back} onClick={onClose}>
           ←
         </button>
         <h1 className="grow">{t.manage}</h1>
@@ -75,7 +75,7 @@ function TagSetSection({ tagSet }: { tagSet: TagSet }) {
               enterKeyHint="done"
               onChange={(e) => setLabel(e.target.value)}
             />
-            <button className="btn" disabled={!label.trim()}>
+            <button type="submit" className="btn" disabled={!label.trim()}>
               {t.add}
             </button>
           </form>
@@ -121,6 +121,7 @@ function TagRow({
         />
       </form>
       <button
+        type="button"
         className="icon-btn"
         aria-label={t.moveTagUp(tag.label)}
         disabled={first}
@@ -129,6 +130,7 @@ function TagRow({
         ▲
       </button>
       <button
+        type="button"
         className="icon-btn"
         aria-label={t.moveTagDown(tag.label)}
         disabled={last}
@@ -136,7 +138,12 @@ function TagRow({
       >
         ▼
       </button>
-      <button className="icon-btn danger" aria-label={t.deleteTag(tag.label)} onClick={onDelete}>
+      <button
+        type="button"
+        className="icon-btn danger"
+        aria-label={t.deleteTag(tag.label)}
+        onClick={onDelete}
+      >
         🗑
       </button>
     </li>
@@ -179,10 +186,10 @@ function DataSection() {
         </div>
       </header>
       <div className="data-actions">
-        <button className="btn" onClick={doExport}>
+        <button type="button" className="btn" onClick={doExport}>
           {t.exportJson}
         </button>
-        <button className="btn" onClick={() => fileRef.current?.click()}>
+        <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
           {t.importJson}
         </button>
         <input
@@ -228,6 +235,7 @@ export function LanguageChips({
     <div className="chips">
       {LANG_CODES.map((code) => (
         <button
+          type="button"
           key={code}
           className="chip"
           lang={code}

@@ -23,7 +23,7 @@ export function NewItemSheet({ itemId, onClose }: { itemId: string; onClose: () 
         />
       ))}
       <div className="sheet-actions">
-        <button className="btn btn-primary" onClick={onClose}>
+        <button type="button" className="btn btn-primary" onClick={onClose}>
           {t.done}
         </button>
       </div>

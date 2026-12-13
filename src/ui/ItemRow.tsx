@@ -26,7 +26,7 @@ export function ItemRow({
   const amount = useFormatAmount()(showAmount ? item : undefined)
   return (
     <li className={`row${highlight ? ' row-needed' : ''}`}>
-      <button className="row-main" aria-pressed={highlight} {...press}>
+      <button type="button" className="row-main" aria-pressed={highlight} {...press}>
         <span className="row-mark" aria-hidden="true">
           {highlight ? '●' : '○'}
         </span>
@@ -36,6 +36,7 @@ export function ItemRow({
       </button>
       {onMore && (
         <button
+          type="button"
           className="row-more icon-btn"
           aria-label={t.editItemLabel(item.name)}
           onClick={onMore}

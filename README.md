@@ -17,13 +17,14 @@ npm run typecheck
 npm test
 npm run build      # -> dist/index.html
 npm run lint       # oxlint (type-aware, warnings fail)
-npm run format     # prettier --write (format:check in CI)
+npm run format     # oxfmt (format:check in CI)
 npm run test:e2e   # Playwright against the production build (run `npm run build` first)
 npm run check      # lint + format check + typecheck + unit tests + build
 ```
 
 Linting uses [oxlint](https://oxc.rs) with type-aware rules, because
-typescript-eslint does not support TypeScript 7 yet. E2E tests run in
+typescript-eslint does not support TypeScript 7 yet. Formatting uses
+oxfmt (Prettier-compatible output, config in `.oxfmtrc.json`). E2E tests run in
 Chromium and Firefox on a 360px touch viewport; locally
 `npx playwright test --project=chromium` is enough.
 
