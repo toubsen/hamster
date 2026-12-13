@@ -104,6 +104,7 @@ src/i18n/                UI strings (en.ts is the reference, de.ts must match)
 src/ui/                  screens and components (Tailwind); shared controls in kit.tsx
 src/styles.css           Tailwind theme tokens (colours, light/dark, type scale)
 public/                  manifest, icons, service worker (offline)
+scripts/                 seed-from-backup.mjs, render-icons.mjs (PNGs from public/icon.svg)
 ```
 
 In v2 the collections become server-backed QueryCollections; only
