@@ -11,7 +11,8 @@ import {
   setNeeded,
 } from '../data/actions'
 import { useHomeGroups, useItemTagMap, useItems, useTagSets } from '../data/hooks'
-import { Sheet } from './Sheet'
+import { Button, IconButton, TextInput } from './kit'
+import { Sheet, SheetActions } from './Sheet'
 import { TagPicker } from './TagPicker'
 import { useToast } from './Toast'
 
@@ -47,13 +48,13 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
   return (
     <Sheet title={t.editItem} onClose={() => saveName() && onClose()}>
       <form
-        className="field"
+        className="mb-3 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault()
           saveName()
         }}
       >
-        <input
+        <TextInput
           aria-label={t.name}
           value={name}
           enterKeyHint="done"
@@ -65,14 +66,15 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
         />
       </form>
       {error && (
-        <p className="error">
+        <p role="alert" className="-mt-1 mb-3 text-sm text-danger">
           {error.kind === 'empty' ? t.errEmptyName : t.errNameExists(error.name)}
         </p>
       )}
 
-      <label className="switch-row">
+      <label className="mb-3 flex min-h-12 items-center gap-3">
         <input
           type="checkbox"
+          className="size-6 accent-accent"
           checked={item.needed}
           onChange={(e) => setNeeded(item.id, e.target.checked)}
         />
@@ -94,33 +96,30 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
       ))}
 
       {placement && locationLink && (
-        <div className="move">
-          <span>{t.position(placement.index + 1, placement.count, placement.label)}</span>
-          <button
-            type="button"
-            className="icon-btn"
+        <div className="flex items-center gap-1 rounded-card border border-line bg-surface py-1 pr-1 pl-3">
+          <span className="min-w-0 flex-1">
+            {t.position(placement.index + 1, placement.count, placement.label)}
+          </span>
+          <IconButton
             aria-label={t.moveUp}
             disabled={placement.index <= 0}
             onClick={() => moveItemInTag(item.id, locationLink.tagId, -1)}
           >
             ▲
-          </button>
-          <button
-            type="button"
-            className="icon-btn"
+          </IconButton>
+          <IconButton
             aria-label={t.moveDown}
             disabled={placement.index >= placement.count - 1}
             onClick={() => moveItemInTag(item.id, locationLink.tagId, 1)}
           >
             ▼
-          </button>
+          </IconButton>
         </div>
       )}
 
-      <div className="sheet-actions">
-        <button
-          type="button"
-          className="btn btn-danger"
+      <SheetActions>
+        <Button
+          variant="danger"
           onClick={() => {
             const undo = deleteItem(item.id)
             toast(t.deleted(item.name), undo)
@@ -128,12 +127,12 @@ export function EditItemSheet({ itemId, onClose }: { itemId: string; onClose: ()
           }}
         >
           {t.delete}
-        </button>
-        <span className="spacer" />
-        <button type="button" className="btn btn-primary" onClick={() => saveName() && onClose()}>
+        </Button>
+        <span className="flex-1" />
+        <Button variant="primary" onClick={() => saveName() && onClose()}>
           {t.done}
-        </button>
-      </div>
+        </Button>
+      </SheetActions>
     </Sheet>
   )
 }

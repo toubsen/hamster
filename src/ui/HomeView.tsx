@@ -3,6 +3,7 @@ import { toggleNeeded } from '../data/actions'
 import { useHomeGroups } from '../data/hooks'
 import type { Group } from '../data/queries'
 import { ItemRow } from './ItemRow'
+import { Card, SectionHeader } from './kit'
 
 /** DOM id of a Home section, used by the jump bar. */
 export const sectionId = (g: Group) => `section-${g.tag?.id ?? 'none'}`
@@ -15,15 +16,13 @@ export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
   ).size
 
   return (
-    <div className="view">
-      <p className="summary">{t.neededSummary(neededCount)}</p>
+    <div className="px-3">
+      <p className="mx-1 mt-1 mb-2 text-sm text-muted">{t.neededSummary(neededCount)}</p>
       {groups.map((g) => (
-        <section key={sectionId(g)} id={sectionId(g)} className="group">
-          <header className="group-head">
-            <h2>{g.tag?.label ?? t.noLocation}</h2>
-          </header>
+        <section key={sectionId(g)} id={sectionId(g)} className="mb-[18px]">
+          <SectionHeader title={g.tag?.label ?? t.noLocation} />
           {g.entries.length ? (
-            <ul className="rows">
+            <Card>
               {g.entries.map(({ item }) => (
                 <ItemRow
                   key={item.id}
@@ -34,9 +33,9 @@ export function HomeView({ onEdit }: { onEdit: (itemId: string) => void }) {
                   onMore={() => onEdit(item.id)}
                 />
               ))}
-            </ul>
+            </Card>
           ) : (
-            <p className="empty-group">{t.emptyGroup}</p>
+            <p className="mx-1 text-sm text-muted">{t.emptyGroup}</p>
           )}
         </section>
       ))}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { UNIT_KEYS, changeUnit, stepAmount, type Amount } from '../data/amount'
 import type { UnitKey } from '../data/types'
 import { useI18n } from '../i18n'
+import { Button, Chip, ChipRow, Field, IconButton, TextInput } from './kit'
 
 /** − [qty] + plus unit chips. Emits undefined for "no amount". */
 export function AmountEditor({
@@ -29,20 +30,18 @@ export function AmountEditor({
   const setUnit = (unit: UnitKey | undefined) => onChange(changeUnit(value, unit))
 
   return (
-    <fieldset className="picker">
-      <legend>{t.amount}</legend>
-      <div className="stepper">
-        <button
-          type="button"
-          className="icon-btn"
+    <Field legend={t.amount}>
+      <div className="mb-2.5 flex items-center gap-1.5">
+        <IconButton
+          className="border border-line bg-surface text-[1.4rem]!"
           aria-label={t.less}
           disabled={!value}
           onClick={() => onChange(stepAmount(value, -1))}
         >
           −
-        </button>
-        <input
-          className="text-input qty-input"
+        </IconButton>
+        <TextInput
+          className="flex-[0_0_88px]! text-center text-lg"
           inputMode="decimal"
           enterKeyHint="done"
           aria-label={t.amount}
@@ -53,41 +52,29 @@ export function AmountEditor({
           onBlur={(e) => commit(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
         />
-        <button
-          type="button"
-          className="icon-btn"
+        <IconButton
+          className="border border-line bg-surface text-[1.4rem]!"
           aria-label={t.more}
           onClick={() => onChange(stepAmount(value, 1))}
         >
           +
-        </button>
+        </IconButton>
         {value && (
-          <button type="button" className="btn btn-small" onClick={() => onChange(undefined)}>
+          <Button size="sm" onClick={() => onChange(undefined)}>
             {t.clearAmount}
-          </button>
+          </Button>
         )}
       </div>
-      <div className="chips">
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={!!value && !value.unit}
-          onClick={() => setUnit(undefined)}
-        >
+      <ChipRow>
+        <Chip aria-pressed={!!value && !value.unit} onClick={() => setUnit(undefined)}>
           {t.pieces}
-        </button>
+        </Chip>
         {UNIT_KEYS.map((u) => (
-          <button
-            key={u}
-            type="button"
-            className="chip"
-            aria-pressed={value?.unit === u}
-            onClick={() => setUnit(u)}
-          >
+          <Chip key={u} aria-pressed={value?.unit === u} onClick={() => setUnit(u)}>
             {t.units[u]}
-          </button>
+          </Chip>
         ))}
-      </div>
-    </fieldset>
+      </ChipRow>
+    </Field>
   )
 }

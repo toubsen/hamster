@@ -1,9 +1,10 @@
 import { useFormatAmount, useT } from '../i18n'
 import { parseQuickAdd, type Amount } from '../data/amount'
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { addOrNeed } from '../data/actions'
 import { useItems } from '../data/hooks'
 import { findByName, matchItems } from '../data/queries'
+import { AmountBadge, IconButton, cx } from './kit'
 import { useToast } from './Toast'
 
 /** Sticky input: autocomplete existing items, or create a new one. */
@@ -46,8 +47,9 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
   const open = focused && trimmed.length > 0
 
   return (
-    <div className="quickadd">
+    <div className="relative px-3 py-2">
       <form
+        className="flex items-center rounded-card border-2 border-line bg-surface focus-within:border-accent"
         onSubmit={(e) => {
           e.preventDefault()
           // Enter picks an exact match, else the single suggestion, else creates.
@@ -63,6 +65,7 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
           autoCapitalize="sentences"
           placeholder={t.addPlaceholder}
           aria-label={t.addLabel}
+          className="h-tap min-w-0 flex-1 bg-transparent px-3.5 text-[1.05rem] outline-none"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onFocus={() => setFocused(true)}
@@ -70,48 +73,64 @@ export function QuickAdd({ onCreated }: { onCreated: (itemId: string) => void })
           onBlur={() => setTimeout(() => setFocused(false), 150)}
         />
         {text && (
-          <button
-            type="button"
-            className="icon-btn"
-            aria-label={t.clear}
-            onClick={() => setText('')}
-          >
+          <IconButton aria-label={t.clear} onClick={() => setText('')}>
             ✕
-          </button>
+          </IconButton>
         )}
       </form>
       {open && (
-        <ul className="suggestions">
+        <ul
+          data-testid="suggestions"
+          className="absolute inset-x-3 mt-1 max-h-[55dvh] overflow-y-auto rounded-card border border-line bg-surface py-1 shadow-[0_8px_24px_rgb(0_0_0/0.18)]"
+        >
           {suggestions.map((s) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => submit(s.name)}
-              >
-                <span>
-                  {s.name}
-                  {amountLabel && <span className="amount">{amountLabel}</span>}
+            <Suggestion key={s.id} onPick={() => submit(s.name)}>
+              <span>
+                {s.name}
+                {amountLabel && <AmountBadge>{amountLabel}</AmountBadge>}
+              </span>
+              {s.needed && (
+                <span className="rounded-full border border-needed-line bg-needed px-2 py-0.5 text-xs whitespace-nowrap">
+                  {t.onList}
                 </span>
-                {s.needed && <span className="badge">{t.onList}</span>}
-              </button>
-            </li>
+              )}
+            </Suggestion>
           ))}
           {!exact && (
-            <li>
-              <button
-                type="button"
-                className="suggest-new"
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => submit(parsed.name)}
-              >
-                {t.addNew(trimmed)}
-                {amountLabel && <span className="amount">{amountLabel}</span>}
-              </button>
-            </li>
+            <Suggestion accent onPick={() => submit(parsed.name)}>
+              <span>{t.addNew(trimmed)}</span>
+              {amountLabel && <AmountBadge>{amountLabel}</AmountBadge>}
+            </Suggestion>
           )}
         </ul>
       )}
     </div>
+  )
+}
+
+function Suggestion({
+  onPick,
+  accent,
+  children,
+}: {
+  onPick: () => void
+  accent?: boolean
+  children: ReactNode
+}) {
+  return (
+    <li>
+      <button
+        type="button"
+        // keep focus in the input so the list stays open until the tap lands
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={onPick}
+        className={cx(
+          'flex min-h-tap w-full items-center justify-between gap-2 px-4 text-left active:bg-line',
+          accent && 'font-semibold text-accent',
+        )}
+      >
+        {children}
+      </button>
+    </li>
   )
 }

@@ -1,7 +1,8 @@
 import { useT } from '../i18n'
 import { setItemTag } from '../data/actions'
 import { useItemTagMap, useItems, useTagSets } from '../data/hooks'
-import { Sheet } from './Sheet'
+import { Button } from './kit'
+import { Sheet, SheetActions } from './Sheet'
 import { TagPicker } from './TagPicker'
 
 /** Shown after quick-adding a brand-new item: pick department + location (optional). */
@@ -22,11 +23,11 @@ export function NewItemSheet({ itemId, onClose }: { itemId: string; onClose: () 
           onChange={(tagId) => setItemTag(itemId, ts.id, tagId)}
         />
       ))}
-      <div className="sheet-actions">
-        <button type="button" className="btn btn-primary" onClick={onClose}>
+      <SheetActions>
+        <Button variant="primary" onClick={onClose}>
           {t.done}
-        </button>
-      </div>
+        </Button>
+      </SheetActions>
     </Sheet>
   )
 }

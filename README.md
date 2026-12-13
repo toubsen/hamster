@@ -4,7 +4,7 @@ A minimal, mobile-first shopping list PWA. One master list of everything you
 buy: at home you mark what you need, in the store you walk through it in
 department order and tick things off. It replaces a Google Keep checklist.
 
-- Vite + React + TypeScript, TanStack DB persisted to IndexedDB
+- Vite + React + TypeScript + Tailwind CSS, TanStack DB persisted to IndexedDB
 - No backend (v1); all data lives in the browser
 - Builds to a single self-contained `dist/index.html`
 
@@ -55,7 +55,6 @@ UUIDs and every row has `updatedAt`, ready for server sync.
   single-file, static-only build.
 - **v2 sync** on top of that: Cloudflare D1 behind the server functions. The
   collections become server-backed; the UI should not change.
-- **Styling**: likely move from plain CSS to Tailwind.
 - Not planned for now: accounts, photo recognition, tag hierarchies,
   multiple lists.
 
@@ -96,7 +95,8 @@ src/data/queries.ts      pure grouping/sorting logic (unit tested)
 src/data/seeds/*.json    first-run example lists per language (empty DB only)
 src/data/backup.ts       JSON export/import format + validation
 src/i18n/                UI strings (en.ts is the reference, de.ts must match)
-src/ui/                  screens and components; styles in src/styles.css
+src/ui/                  screens and components (Tailwind); shared controls in kit.tsx
+src/styles.css           Tailwind theme tokens (colours, light/dark, type scale)
 public/                  manifest, icons, service worker (offline)
 ```
 

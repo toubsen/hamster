@@ -62,7 +62,7 @@ export const de: Messages = {
   clearAmount: 'Keine Menge',
 
   hintShopping: 'Reihenfolge = dein Weg durch den Laden.',
-  hintHome: 'Gruppiert die Ansichten Zuhause und Prüfen.',
+  hintHome: 'Gruppiert die Ansicht Zuhause.',
   newTag: (setLabel) => `${setLabel} hinzufügen…`,
   add: 'Hinzufügen',
   renameTag: (label) => `${label} umbenennen`,

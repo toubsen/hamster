@@ -8,9 +8,8 @@ Guidance for coding agents working on Hamster. Read [README.md](README.md)
 - Mobile browsers, portrait first, must work offline.
 - TypeScript, Vite + React, TanStack DB. Keep runtime dependencies minimal;
   ask before adding one.
-- Styling is plain CSS in `src/styles.css` today. Tailwind is the likely
-  direction: don't add other CSS frameworks or CSS-in-JS, and don't migrate
-  to Tailwind unasked.
+- Styling is Tailwind v4 (`@tailwindcss/vite`), utility classes in the
+  components. No other CSS frameworks or CSS-in-JS.
 - No backend in v1, so the build is **one self-contained `index.html`**
   (plus manifest, icons and service worker). The planned next step is
   **TanStack Start** (on Cloudflare Workers, then D1 for sync), which will
@@ -54,6 +53,21 @@ Run `npm run format` (oxfmt) instead of hand-formatting.
   (E2E checks horizontal overflow).
 - Instant UI; nothing waits on storage after startup.
 - Every `<button>` declares `type` (lint rule `react/button-has-type`).
+
+## Styling
+
+- Design tokens live in the `@theme` block of `src/styles.css`: the default
+  palette is cleared, so only the app's colours exist (`bg`, `surface`,
+  `ink`, `muted`, `line`, `accent`, `needed`, `danger`, …). Dark mode
+  overrides the same variables in `@layer base`; components need no `dark:`.
+  `--spacing` is 4px (`p-3` = 12px, `min-h-12` = 48px); root font is 17px.
+- Repeated controls are components in `src/ui/kit.tsx` (`Button`,
+  `IconButton`, `Chip`, `TextInput`, `Field`, `SectionHeader`, `Card`, …),
+  not `@apply`. They give the 48px touch sizes; use them before writing new
+  button styles.
+- `className` overrides on kit components don't merge conflicting
+  utilities; mark the override with `!` (e.g. `text-base!`).
+- E2E tests select by role, label or `data-testid`, never by class name.
 
 ## i18n
 

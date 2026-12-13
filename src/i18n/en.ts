@@ -71,7 +71,7 @@ export const en = {
 
   // manage
   hintShopping: 'Order = your walking route through the store.',
-  hintHome: 'Groups the Home and Check views.',
+  hintHome: 'Groups the Home view.',
   newTag: (setLabel: string) => `New ${setLabel.toLowerCase()}…`,
   add: 'Add',
   renameTag: (label: string) => `Rename ${label}`,
